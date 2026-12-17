@@ -35,7 +35,7 @@
 <meta property="og:description" content="问题Given two binary strings, return their sum (also a binary string). The input strings are both non-empty and contains only characters 1 or 0. Example 1: 12Input: a = &amp;quot;11&amp;quot;, b = &amp;quot;1&amp;quot;">
 <meta property="og:locale" content="zh-CN">
 <meta property="og:image" content="http://www.allenmistake.top/2019/03/07/leetcode67/pool.jpg">
-<meta property="og:updated_time" content="2019-07-16T13:56:31.192Z">
+<meta property="og:updated_time" content="2019-07-16T13:56:32.000Z">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Leetcode日记：67.二进制数相加&amp;字符串相关操作总结">
 <meta name="twitter:description" content="问题Given two binary strings, return their sum (also a binary string). The input strings are both non-empty and contains only characters 1 or 0. Example 1: 12Input: a = &amp;quot;11&amp;quot;, b = &amp;quot;1&amp;quot;">
@@ -145,7 +145,7 @@
         <h1 class="title">Leetcode日记：67.二进制数相加&amp;字符串相关操作总结</h1>
         <h5 class="subtitle">
             
-                <time datetime="2019-03-07T13:15:20.000Z" itemprop="datePublished" class="page-time">
+                <time datetime="2019-03-07T12:15:20.000Z" itemprop="datePublished" class="page-time">
   2019-03-07
 </time>
 
@@ -178,7 +178,7 @@
     <div class="post-card">
         <h1 class="post-card-title">Leetcode日记：67.二进制数相加&字符串相关操作总结</h1>
         <div class="post-meta">
-            <time class="post-time" title="2019-03-07 20:15:20" datetime="2019-03-07T13:15:20.000Z"  itemprop="datePublished">2019-03-07</time>
+            <time class="post-time" title="2019-03-07 20:15:20" datetime="2019-03-07T12:15:20.000Z"  itemprop="datePublished">2019-03-07</time>
 
             
 	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/Leetcode/">Leetcode</a><ul class="article-category-list-child"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/Leetcode/easy/">easy</a></li></ul></li></ul>
@@ -221,7 +221,7 @@
 <li><p>字符串常量池的需要<br> 字符串常量池(String pool, String intern pool, String保留池) 是Java堆内存中一个特殊的存储区域, 当创建一个String对象时,假如此字符串值已经存在于常量池中,则不会创建一个新的对象,而是引用已经存在的对象。还可以使用 String 的 intern() 方法在运行过程中将字符串添加到 String Pool 中。</p>
 <p> 如下面的代码所示,将会在堆内存中只创建一个实际String对象.</p>
  <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">String s1 = <span class="string">"abcd"</span>;</span><br><span class="line">String s2 = <span class="string">"abcd"</span>;</span><br></pre></td></tr></table></figure>
-<p> 示意图如下所示:<br> <img src="/2019/03/07/leetcode67/pool.jpg" alt="string 常量池"><br> 假若字符串对象允许改变,那么将会导致各种逻辑错误,比如改变一个对象会影响到另一个独立对象. 严格来说，这种常量池的思想,是一种优化手段.</p>
+<p> 示意图如下所示:<br> <img src="pool.jpg" alt="string 常量池"><br> 假若字符串对象允许改变,那么将会导致各种逻辑错误,比如改变一个对象会影响到另一个独立对象. 严格来说，这种常量池的思想,是一种优化手段.</p>
 <p> String 不可变性天生具备线程安全，可以在多个线程中安全地使用。</p>
 </li>
 <li><p>允许String对象缓存HashCode<br> Java中String对象的哈希码被频繁地使用, 比如在hashMap 等容器中。<br> 字符串不变性保证了hash码的唯一性,因此可以放心地进行缓存.这也是一种性能优化手段,意味着不必每次都去计算新的哈希码. 在String类的定义中有如下代码:</p>
@@ -238,10 +238,6 @@
     
     <div class="content">
         
-<span class="post-time">
-    最后更新时间：<time datetime="2019-07-16T13:56:31.192Z" itemprop="dateUpdated">2019-07-16 20:56:31</time>
-</span><br>
-
 
         
         让我们一起加油啊！本文链接：<a href="/2019/03/07/leetcode67/" target="_blank" rel="external">http://www.allenmistake.top/2019/03/07/leetcode67/</a>
@@ -410,7 +406,7 @@
         </p>
     </div>
     <div class="bottom">
-        <p><span>weitanori &copy; 2015 - 2024</span>
+        <p><span>weitanori &copy; 2015 - 2026</span>
             <span>
                 
                 Power by <a href="http://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>

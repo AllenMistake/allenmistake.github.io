@@ -38,7 +38,7 @@
 <meta property="og:image" content="http://www.allenmistake.top/2019/05/13/hashmap/resize1.bmp">
 <meta property="og:image" content="http://www.allenmistake.top/2019/05/13/hashmap/resize2.bmp">
 <meta property="og:image" content="http://www.allenmistake.top/2019/05/13/hashmap/resize3.bmp">
-<meta property="og:updated_time" content="2019-05-14T07:00:42.086Z">
+<meta property="og:updated_time" content="2019-05-14T07:00:44.000Z">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="从 JDK7 与 JDK8 对比详细分析 HashMap 的原理与优化">
 <meta name="twitter:description" content="概述从本文你可以学习到：  什么时候会使用 HashMap ？他有什么特点？ 你知道 HashMap 的工作原理吗？ 你知道 get 和 put 的原理吗？equals() 和 hashCode() 的都有什么作用？ 你知道 hash 的实现吗？为什么要这样实现？ 如果 HashMap 的大小超过了负载因子 (load factor) 定义的容量，怎么办？ 为什么 HashMap 的容量是 2 的">
@@ -148,7 +148,7 @@
         <h1 class="title">从 JDK7 与 JDK8 对比详细分析 HashMap 的原理与优化</h1>
         <h5 class="subtitle">
             
-                <time datetime="2019-05-13T13:05:26.000Z" itemprop="datePublished" class="page-time">
+                <time datetime="2019-05-13T12:05:26.000Z" itemprop="datePublished" class="page-time">
   2019-05-13
 </time>
 
@@ -181,7 +181,7 @@
     <div class="post-card">
         <h1 class="post-card-title">从 JDK7 与 JDK8 对比详细分析 HashMap 的原理与优化</h1>
         <div class="post-meta">
-            <time class="post-time" title="2019-05-13 20:05:26" datetime="2019-05-13T13:05:26.000Z"  itemprop="datePublished">2019-05-13</time>
+            <time class="post-time" title="2019-05-13 20:05:26" datetime="2019-05-13T12:05:26.000Z"  itemprop="datePublished">2019-05-13</time>
 
             
 	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/数据结构/">数据结构</a></li></ul>
@@ -226,7 +226,7 @@
 <h2 id="hash-与-hashCode"><a href="#hash-与-hashCode" class="headerlink" title="hash 与 hashCode()"></a>hash 与 hashCode()</h2><p>在 get 和 put 的过程中，计算下标时，先对 hashCode 进行 hash 操作，然后再通过 hash 值进一步计算下标，如下图所示：<br><figure class="image-bubble">
                 <div class="img-lightbox">
                     <div class="overlay"></div>
-                    <img src="/2019/05/13/hashmap/hash.bmp" alt="hash计算下标" title>
+                    <img src="hash.bmp" alt="hash计算下标" title>
                 </div>
                 <div class="image-caption">hash计算下标</div>
             </figure></p>
@@ -244,19 +244,19 @@
 <h3 id="JDK8-的扩容分析"><a href="#JDK8-的扩容分析" class="headerlink" title="JDK8 的扩容分析"></a>JDK8 的扩容分析</h3><p>例如我们从 16 扩展为 32 时，具体的变化如下所示：<br><figure class="image-bubble">
                 <div class="img-lightbox">
                     <div class="overlay"></div>
-                    <img src="/2019/05/13/hashmap/resize1.bmp" alt="resize引起的hash" title>
+                    <img src="resize1.bmp" alt="resize引起的hash" title>
                 </div>
                 <div class="image-caption">resize引起的hash</div>
             </figure><br>因此元素在重新计算 hash 之后，因为 n 变为 2 倍，那么 n-1 的 mask 范围在高位多 1bit (红色)，因此新的 index就会发生这样的变化：<br><figure class="image-bubble">
                 <div class="img-lightbox">
                     <div class="overlay"></div>
-                    <img src="/2019/05/13/hashmap/resize2.bmp" alt="index" title>
+                    <img src="resize2.bmp" alt="index" title>
                 </div>
                 <div class="image-caption">index</div>
             </figure><br>因此，我们在扩充 HashMap 的时候，不需要重新计算 hash ，只需要看看原来的 hash 值新增的那个 bit 是 1 还是 0 就好了，是0的话索引没变，是 1 的话索引变成 “原索引 + oldCap”。可以看看下图为 16 扩充为 32 的 resize 示意图：<br><figure class="image-bubble">
                 <div class="img-lightbox">
                     <div class="overlay"></div>
-                    <img src="/2019/05/13/hashmap/resize3.bmp" alt="resize" title>
+                    <img src="resize3.bmp" alt="resize" title>
                 </div>
                 <div class="image-caption">resize</div>
             </figure><br>这个设计确实非常的巧妙，既省去了重新计算 hash 值的时间，而且同时，<strong>由于新增的 1bit 是 0 还是 1 可以认为是随机的，因此 resize 的过程，均匀的把之前的冲突的节点分散到新的 bucket 了</strong>。</p>
@@ -286,10 +286,6 @@
     
     <div class="content">
         
-<span class="post-time">
-    最后更新时间：<time datetime="2019-05-14T07:00:42.086Z" itemprop="dateUpdated">2019-05-14 14:00:42</time>
-</span><br>
-
 
         
         让我们一起加油啊！本文链接：<a href="/2019/05/13/hashmap/" target="_blank" rel="external">http://www.allenmistake.top/2019/05/13/hashmap/</a>
@@ -458,7 +454,7 @@
         </p>
     </div>
     <div class="bottom">
-        <p><span>weitanori &copy; 2015 - 2024</span>
+        <p><span>weitanori &copy; 2015 - 2026</span>
             <span>
                 
                 Power by <a href="http://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>

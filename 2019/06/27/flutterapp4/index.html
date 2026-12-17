@@ -35,7 +35,7 @@
 <meta property="og:description" content="概述Dart是一个单线程的语言，遇到有延迟的运算（比如IO操作、延时执行）时，线程中按顺序执行的运算就会阻塞，用户就会感觉到卡顿，于是通常用异步处理来解决这个问题。当遇到有需要延迟的运算（async）时，将其放入到延迟运算的队列（await）中去，把不需要延迟运算的部分先执行掉，最后再来处理延迟运算的部分。和 Java 中的多线程不同，dart 采用的基于事件的异步模型。简单说就是在某个单线程中存">
 <meta property="og:locale" content="zh-CN">
 <meta property="og:image" content="http://www.allenmistake.top/2019/06/27/flutterapp4/async-await.png">
-<meta property="og:updated_time" content="2019-06-27T12:17:22.289Z">
+<meta property="og:updated_time" content="2019-06-27T12:17:24.000Z">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="dart中的异步初级+获取firebase数据">
 <meta name="twitter:description" content="概述Dart是一个单线程的语言，遇到有延迟的运算（比如IO操作、延时执行）时，线程中按顺序执行的运算就会阻塞，用户就会感觉到卡顿，于是通常用异步处理来解决这个问题。当遇到有需要延迟的运算（async）时，将其放入到延迟运算的队列（await）中去，把不需要延迟运算的部分先执行掉，最后再来处理延迟运算的部分。和 Java 中的多线程不同，dart 采用的基于事件的异步模型。简单说就是在某个单线程中存">
@@ -145,7 +145,7 @@
         <h1 class="title">dart中的异步初级+获取firebase数据</h1>
         <h5 class="subtitle">
             
-                <time datetime="2019-06-27T13:14:19.000Z" itemprop="datePublished" class="page-time">
+                <time datetime="2019-06-27T12:14:19.000Z" itemprop="datePublished" class="page-time">
   2019-06-27
 </time>
 
@@ -178,7 +178,7 @@
     <div class="post-card">
         <h1 class="post-card-title">dart中的异步初级+获取firebase数据</h1>
         <div class="post-meta">
-            <time class="post-time" title="2019-06-27 20:14:19" datetime="2019-06-27T13:14:19.000Z"  itemprop="datePublished">2019-06-27</time>
+            <time class="post-time" title="2019-06-27 20:14:19" datetime="2019-06-27T12:14:19.000Z"  itemprop="datePublished">2019-06-27</time>
 
             
 	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/跨平台/">跨平台</a></li></ul>
@@ -200,7 +200,7 @@
 <figure class="image-bubble">
                 <div class="img-lightbox">
                     <div class="overlay"></div>
-                    <img src="/2019/06/27/flutterapp4/async-await.png" alt="异步程序执行顺序" title>
+                    <img src="async-await.png" alt="异步程序执行顺序" title>
                 </div>
                 <div class="image-caption">异步程序执行顺序</div>
             </figure>
@@ -239,7 +239,7 @@
 <p>首先我们定义了DocumentSnapshot类型变量，随后核心代码</p>
 <figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">l = snapshot.map((data) =&gt; ds = data).toList();</span><br></pre></td></tr></table></figure>
 <p>(data)相当于一个迭代器(这个语法查了半天才知道)，随后我们将snapshot中存储的DocumentSnapshot 转换为 List 类型，方便我们读取。<br>在此之前，我们要定义一个接受数据的类型，在我的项目里定义了一个 Record 类型，来存储 firestore 中的数据类型 userName 和 passWord，代码如下</p>
-<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Record</span> </span>&#123;</span><br><span class="line">  <span class="keyword">final</span> <span class="built_in">String</span> name;</span><br><span class="line">  <span class="keyword">final</span> <span class="built_in">String</span> pw;</span><br><span class="line">  <span class="keyword">final</span> DocumentReference reference;</span><br><span class="line">  Record.fromMap(<span class="built_in">Map</span>&lt;<span class="built_in">String</span>, <span class="keyword">dynamic</span>&gt; map, &#123;<span class="keyword">this</span>.reference&#125;)</span><br><span class="line">      : <span class="keyword">assert</span>(map[<span class="string">'userName'</span>] != <span class="keyword">null</span>),</span><br><span class="line">        <span class="keyword">assert</span>(map[<span class="string">'passWord'</span>] != <span class="keyword">null</span>),</span><br><span class="line">        name = map[<span class="string">'userName'</span>],</span><br><span class="line">        pw = map[<span class="string">'passWord'</span>];</span><br><span class="line">  Record.fromSnapshot(DocumentSnapshot snapshot)</span><br><span class="line">      : <span class="keyword">this</span>.fromMap(snapshot.data, reference: snapshot.reference);</span><br><span class="line"></span><br><span class="line">  <span class="meta">@override</span></span><br><span class="line">  <span class="built_in">String</span> toString() =&gt; <span class="string">"Record&lt;<span class="subst">$name</span>:<span class="subst">$pw</span>&gt;"</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Record</span> </span>&#123;</span><br><span class="line">  <span class="keyword">final</span> <span class="built_in">String</span> name;</span><br><span class="line">  <span class="keyword">final</span> <span class="built_in">String</span> pw;</span><br><span class="line">  <span class="keyword">final</span> DocumentReference reference;</span><br><span class="line">  Record.fromMap(<span class="built_in">Map</span>&lt;<span class="built_in">String</span>, <span class="built_in">dynamic</span>&gt; map, &#123;<span class="keyword">this</span>.reference&#125;)</span><br><span class="line">      : <span class="keyword">assert</span>(map[<span class="string">'userName'</span>] != <span class="keyword">null</span>),</span><br><span class="line">        <span class="keyword">assert</span>(map[<span class="string">'passWord'</span>] != <span class="keyword">null</span>),</span><br><span class="line">        name = map[<span class="string">'userName'</span>],</span><br><span class="line">        pw = map[<span class="string">'passWord'</span>];</span><br><span class="line">  Record.fromSnapshot(DocumentSnapshot snapshot)</span><br><span class="line">      : <span class="keyword">this</span>.fromMap(snapshot.data, reference: snapshot.reference);</span><br><span class="line"></span><br><span class="line">  <span class="meta">@override</span></span><br><span class="line">  <span class="built_in">String</span> toString() =&gt; <span class="string">"Record&lt;<span class="subst">$name</span>:<span class="subst">$pw</span>&gt;"</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>最后，为了方便在程序中使用，我们建立了一个 Map ，首先将我们需要的数据（在这个项目中是用户名和密码）加入 Map ，来使得数据之间通过映射关系可以相互查找，</p>
 <p>码那么多字好累啊，加油干！</p>
 
@@ -249,10 +249,6 @@
     
     <div class="content">
         
-<span class="post-time">
-    最后更新时间：<time datetime="2019-06-27T12:17:22.289Z" itemprop="dateUpdated">2019-06-27 19:17:22</time>
-</span><br>
-
 
         
         让我们一起加油啊！本文链接：<a href="/2019/06/27/flutterapp4/" target="_blank" rel="external">http://www.allenmistake.top/2019/06/27/flutterapp4/</a>
@@ -421,7 +417,7 @@
         </p>
     </div>
     <div class="bottom">
-        <p><span>weitanori &copy; 2015 - 2024</span>
+        <p><span>weitanori &copy; 2015 - 2026</span>
             <span>
                 
                 Power by <a href="http://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>

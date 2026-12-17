@@ -35,7 +35,7 @@
 <meta property="og:description" content="代理模式为其它对象提供一种代理以控制这个对象的访问。 简单的举个例子，可以看作一个玩家自己不打游戏，而是通过找代练让代练去操作游戏。诸如Windows上的快捷方式，其实都是一种代理模式。 优缺点优点 职责清晰。真实的角色就是实现实际的业务逻辑，不用担心其他非本职责的事务。 高扩展性。代理类完全可以在不做任何修改的情况下使用。 智能化。比如动态代理。  缺点 有些类型的代理模式可能会造成请求的处理速">
 <meta property="og:locale" content="zh-CN">
 <meta property="og:image" content="http://www.allenmistake.top/2020/03/06/proxy/UML.png">
-<meta property="og:updated_time" content="2020-03-06T10:35:50.996Z">
+<meta property="og:updated_time" content="2020-03-06T10:35:52.000Z">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="代理模式的几点总结">
 <meta name="twitter:description" content="代理模式为其它对象提供一种代理以控制这个对象的访问。 简单的举个例子，可以看作一个玩家自己不打游戏，而是通过找代练让代练去操作游戏。诸如Windows上的快捷方式，其实都是一种代理模式。 优缺点优点 职责清晰。真实的角色就是实现实际的业务逻辑，不用担心其他非本职责的事务。 高扩展性。代理类完全可以在不做任何修改的情况下使用。 智能化。比如动态代理。  缺点 有些类型的代理模式可能会造成请求的处理速">
@@ -145,7 +145,7 @@
         <h1 class="title">代理模式的几点总结</h1>
         <h5 class="subtitle">
             
-                <time datetime="2020-03-06T07:16:59.000Z" itemprop="datePublished" class="page-time">
+                <time datetime="2020-03-06T06:16:59.000Z" itemprop="datePublished" class="page-time">
   2020-03-06
 </time>
 
@@ -176,7 +176,7 @@
     <div class="post-card">
         <h1 class="post-card-title">代理模式的几点总结</h1>
         <div class="post-meta">
-            <time class="post-time" title="2020-03-06 14:16:59" datetime="2020-03-06T07:16:59.000Z"  itemprop="datePublished">2020-03-06</time>
+            <time class="post-time" title="2020-03-06 14:16:59" datetime="2020-03-06T06:16:59.000Z"  itemprop="datePublished">2020-03-06</time>
 
             
 
@@ -203,7 +203,7 @@
 <h2 id="结构图"><a href="#结构图" class="headerlink" title="结构图"></a>结构图</h2><figure class="image-bubble">
                 <div class="img-lightbox">
                     <div class="overlay"></div>
-                    <img src="/2020/03/06/proxy/UML.png" alt="UML框图" title>
+                    <img src="UML.png" alt="UML框图" title>
                 </div>
                 <div class="image-caption">UML框图</div>
             </figure>
@@ -233,7 +233,7 @@
 <p>写一个代理类实现 <code>InvocationHandler</code> 接口，通过构造函数把代理对象（具体目标类）传入到此处理器中，在<code>invoke()</code>方法中增加<code>method.invoke(realSubject, args)</code>。在调用方法时，通过<code>java.lang.reflect.Proxy</code> 和<code>newProxyInstance()</code> 来获取代理实现类，生成代理对象时，直接调用方法即可。真实主题类发生变化时，由于它实现了公用的接口，因此代理类不需要修改。</p>
 <p>改写静态代理的代理类和客户端类，如下所示：</p>
 <h3 id="动态代理类"><a href="#动态代理类" class="headerlink" title="动态代理类"></a>动态代理类</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="class"><span class="keyword">class</span> <span class="title">DynamicPurchasing</span> <span class="keyword">implements</span> <span class="title">InvocationHandler</span> </span>&#123;</span><br><span class="line">    <span class="keyword">private</span> Object obj;</span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="title">DynamicPurchasing</span><span class="params">(Object obj)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">this</span>.obj = obj;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="function"><span class="keyword">public</span> Object <span class="title">invoke</span><span class="params">(Object proxy, Method method, Object[] args)</span> <span class="keyword">throws</span> Throwable </span>&#123;</span><br><span class="line">        <span class="keyword">return</span> method.invoke(obj, args);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<h3 id="客户端类"><a href="#客户端类" class="headerlink" title="客户端类"></a>客户端类</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="class"><span class="keyword">class</span> <span class="title">Clent</span> </span>&#123;</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title">main</span><span class="params">(String[] args)</span> </span>&#123;</span><br><span class="line">        IShop jsonChao = <span class="keyword">new</span> JsonChao();</span><br><span class="line">        DynamicPurchasing mDynamicPurchasing = <span class="keyword">new</span> DynamicPurchasing(jsonChao);</span><br><span class="line">        ClassLoader cl = jsonChao.getClass.getClassLoader();</span><br><span class="line">        <span class="comment">// 生成代理类对象</span></span><br><span class="line">        IShop purchasing = Proxy.newProxyInstance(cl, <span class="keyword">new</span> Class[]&#123;IShop.class&#125;, mDynamicPurchasing);</span><br><span class="line">        purchasing.buy();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="客户端类"><a href="#客户端类" class="headerlink" title="客户端类"></a>客户端类</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="class"><span class="keyword">class</span> <span class="title">Clent</span> </span>&#123;</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title">main</span><span class="params">(String[] args)</span> </span>&#123;</span><br><span class="line">        IShop jsonChao = <span class="keyword">new</span> JsonChao();</span><br><span class="line">        DynamicPurchasing mDynamicPurchasing = <span class="keyword">new</span> DynamicPurchasing(jsonChao);</span><br><span class="line">        ClassLoader cl = jsonChao.getClass.getClassLoader();</span><br><span class="line">        <span class="comment">// 生成代理类对象</span></span><br><span class="line">        IShop purchasing = Proxy.newProxyInstance(cl, <span class="keyword">new</span> Class[]&#123;IShop<span class="class">.<span class="keyword">class</span>&#125;, <span class="title">mDynamicPurchasing</span>)</span>;</span><br><span class="line">        purchasing.buy();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
         </div>
 
@@ -241,10 +241,6 @@
     
     <div class="content">
         
-<span class="post-time">
-    最后更新时间：<time datetime="2020-03-06T10:35:50.996Z" itemprop="dateUpdated">2020-03-06 17:35:50</time>
-</span><br>
-
 
         
         让我们一起加油啊！本文链接：<a href="/2020/03/06/proxy/" target="_blank" rel="external">http://www.allenmistake.top/2020/03/06/proxy/</a>
@@ -413,7 +409,7 @@
         </p>
     </div>
     <div class="bottom">
-        <p><span>weitanori &copy; 2015 - 2024</span>
+        <p><span>weitanori &copy; 2015 - 2026</span>
             <span>
                 
                 Power by <a href="http://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>

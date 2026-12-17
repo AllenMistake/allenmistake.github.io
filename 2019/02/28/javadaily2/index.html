@@ -34,7 +34,7 @@
 <meta property="og:site_name" content="AllenMistake的小屋">
 <meta property="og:description" content="类构造器 一个对象变量并没有实际包含一个对象，而仅仅引用一个对象。在Java 中，任何对象变量的值都是对存储在另外一个地方的一个对象的引用。new 操作符的返回值也是一个引用。  构造器产生机制很多人错误地认为Java 对象变量与C++ 的引用类似。然而，在C++中没有空引用， 并且引用不能被赋值。可以将Java 的对象变量看作C++ 的对象指针。例如，  1Date birthday; // J">
 <meta property="og:locale" content="zh-CN">
-<meta property="og:updated_time" content="2019-05-15T14:10:42.240Z">
+<meta property="og:updated_time" content="2019-05-15T14:10:44.000Z">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Java日常学习总结之类与对象篇">
 <meta name="twitter:description" content="类构造器 一个对象变量并没有实际包含一个对象，而仅仅引用一个对象。在Java 中，任何对象变量的值都是对存储在另外一个地方的一个对象的引用。new 操作符的返回值也是一个引用。  构造器产生机制很多人错误地认为Java 对象变量与C++ 的引用类似。然而，在C++中没有空引用， 并且引用不能被赋值。可以将Java 的对象变量看作C++ 的对象指针。例如，  1Date birthday; // J">
@@ -143,7 +143,7 @@
         <h1 class="title">Java日常学习总结之类与对象篇</h1>
         <h5 class="subtitle">
             
-                <time datetime="2019-02-27T17:00:00.000Z" itemprop="datePublished" class="page-time">
+                <time datetime="2019-02-27T16:00:00.000Z" itemprop="datePublished" class="page-time">
   2019-02-28
 </time>
 
@@ -176,7 +176,7 @@
     <div class="post-card">
         <h1 class="post-card-title">Java日常学习总结之类与对象篇</h1>
         <div class="post-meta">
-            <time class="post-time" title="2019-02-28 00:00:00" datetime="2019-02-27T17:00:00.000Z"  itemprop="datePublished">2019-02-28</time>
+            <time class="post-time" title="2019-02-28 00:00:00" datetime="2019-02-27T16:00:00.000Z"  itemprop="datePublished">2019-02-28</time>
 
             
 	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/Java/">Java</a></li></ul>
@@ -212,7 +212,7 @@
  <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> <span class="title">Employee</span><span class="params">(St ring n, <span class="keyword">double</span> s, . .</span></span></span><br><span class="line"><span class="function"><span class="params">&#123;</span></span></span><br><span class="line"><span class="function"><span class="params">    String name = n; // Error</span></span></span><br><span class="line"><span class="function"><span class="params">    <span class="keyword">double</span> salary = s; // Error</span></span></span><br><span class="line"><span class="function"><span class="params">...</span></span></span><br><span class="line"><span class="function"><span class="params">&#125;</span></span></span><br></pre></td></tr></table></figure>
 </li>
 <li><p>this与隐式参数<br>在每一个方法中， 关键字 this 表示隐式参数。<br><strong>C++ 注释</strong>： 在 C++ 中， 通常在类的外面定义方法：</p>
- <figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">void</span> Employee::raiseSalary(<span class="keyword">double</span> byPercent) <span class="comment">// C++, not Java</span></span><br><span class="line">&#123;</span><br><span class="line">    ...</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+ <figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">void</span> <span class="title">Employee::raiseSalary</span><span class="params">(<span class="keyword">double</span> byPercent)</span> <span class="comment">// C++, not Java</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">    ...</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p> 如果在类的内部定义方法，这个方法将自动地成为内联（inline)方法</p>
  <figure class="highlight c++"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Employee</span></span></span><br><span class="line"><span class="class">&#123;</span></span><br><span class="line"><span class="keyword">int</span> getNameQ&#123;</span><br><span class="line">    <span class="keyword">return</span> name; </span><br><span class="line">&#125; <span class="comment">// inline in C++</span></span><br></pre></td></tr></table></figure>
 <p> 在 Java 中，<strong>所有的方法都必须在类的内部定义，但并不表示它们是内联方法。是否将某个方法设置为内联方法是Java 虚拟机的任务。即时编译器会监视调用那些简洁、经常被调用、没有被重载以及可优化的方法。</strong></p>
@@ -272,10 +272,6 @@
     
     <div class="content">
         
-<span class="post-time">
-    最后更新时间：<time datetime="2019-05-15T14:10:42.240Z" itemprop="dateUpdated">2019-05-15 21:10:42</time>
-</span><br>
-
 
         
         让我们一起加油啊！本文链接：<a href="/2019/02/28/javadaily2/" target="_blank" rel="external">http://www.allenmistake.top/2019/02/28/javadaily2/</a>
@@ -444,7 +440,7 @@
         </p>
     </div>
     <div class="bottom">
-        <p><span>weitanori &copy; 2015 - 2024</span>
+        <p><span>weitanori &copy; 2015 - 2026</span>
             <span>
                 
                 Power by <a href="http://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
