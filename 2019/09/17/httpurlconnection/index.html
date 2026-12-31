@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     
 
     
@@ -18,6 +18,8 @@
     
     
     
+    <link rel="canonical" href="https://allenmistake.top/2019/09/17/httpurlconnection/">
+    
     
     <title>Android网络库之HttpURLConnection与数据解析 | AllenMistake的小屋 | The world changed so fast，Update everyday！</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -26,32 +28,32 @@
     
     
     <meta name="keywords" content="网络">
-    <meta name="description" content="网络连接基本对于 Android 中的网络问题， 我们要着重学习其中的工作原理，这篇文章主要来说一说 Android 自己的库中，是怎样利用 Http 协议请求数据的。 12345678910111213141516171819202122public byte[] getUrlBytes(String urlSpec) throws IOException&amp;#123;    URL url =">
-<meta name="keywords" content="网络">
+    <meta name="description" content="对于 Android 中的网络问题， 我们要着重学习其中的工作原理，这篇文章主要来说一说 Android 自己的库中，是怎样利用 Http 协议请求数据的。 getUrlBytes（String）方法能从指定URL获取原始数据并返回一个字节流数组。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Android网络库之HttpURLConnection与数据解析">
-<meta property="og:url" content="http://www.allenmistake.top/2019/09/17/httpurlconnection/index.html">
+<meta property="og:url" content="https://allenmistake.top/2019/09/17/httpurlconnection/index.html">
 <meta property="og:site_name" content="AllenMistake的小屋">
-<meta property="og:description" content="网络连接基本对于 Android 中的网络问题， 我们要着重学习其中的工作原理，这篇文章主要来说一说 Android 自己的库中，是怎样利用 Http 协议请求数据的。 12345678910111213141516171819202122public byte[] getUrlBytes(String urlSpec) throws IOException&amp;#123;    URL url =">
-<meta property="og:locale" content="zh-CN">
-<meta property="og:image" content="http://www.allenmistake.top/2019/09/17/httpurlconnection/线程.png">
-<meta property="og:image" content="http://www.allenmistake.top/2019/09/17/httpurlconnection/json解析.png">
-<meta property="og:updated_time" content="2019-09-19T15:18:28.000Z">
+<meta property="og:description" content="对于 Android 中的网络问题， 我们要着重学习其中的工作原理，这篇文章主要来说一说 Android 自己的库中，是怎样利用 Http 协议请求数据的。 getUrlBytes（String）方法能从指定URL获取原始数据并返回一个字节流数组。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://allenmistake.top/2019/09/17/httpurlconnection/%E7%BA%BF%E7%A8%8B.png">
+<meta property="og:image" content="https://allenmistake.top/2019/09/17/httpurlconnection/json%E8%A7%A3%E6%9E%90.png">
+<meta property="article:published_time" content="2019-09-17T09:13:06.000Z">
+<meta property="article:modified_time" content="2019-09-19T15:18:28.000Z">
+<meta property="article:author" content="weitanori">
+<meta property="article:tag" content="网络">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Android网络库之HttpURLConnection与数据解析">
-<meta name="twitter:description" content="网络连接基本对于 Android 中的网络问题， 我们要着重学习其中的工作原理，这篇文章主要来说一说 Android 自己的库中，是怎样利用 Http 协议请求数据的。 12345678910111213141516171819202122public byte[] getUrlBytes(String urlSpec) throws IOException&amp;#123;    URL url =">
-<meta name="twitter:image" content="http://www.allenmistake.top/2019/09/17/httpurlconnection/线程.png">
+<meta name="twitter:image" content="https://allenmistake.top/2019/09/17/httpurlconnection/%E7%BA%BF%E7%A8%8B.png">
     
         <link rel="alternate" type="application/atom+xml" title="AllenMistake的小屋" href="/atom.xml">
     
     <link rel="shortcut icon" href="/img/favicon.ico">
-    <link rel="stylesheet" href="//unpkg.com/hexo-theme-material-indigo@latest/css/style.css">
+    <link rel="stylesheet" href="/css/style.css?v=1.7.2">
     <script>window.lazyScripts=[]</script>
 
     <!-- custom head -->
     
 
-</head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -106,7 +108,7 @@
             <li class="waves-block waves-effect">
               <a href="https://github.com/AllenMistake" target="_blank" >
                 <i class="icon icon-lg icon-github"></i>
-                Github
+                github
               </a>
             </li>
         
@@ -151,7 +153,7 @@
 </time>
 
 
-	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/Android/">Android</a><ul class="article-category-list-child"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/Android/Android基础/">Android基础</a></li></ul></li></ul>
+	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/Android/">Android</a><ul class="article-category-list-child"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/Android/Android%E5%9F%BA%E7%A1%80/">Android基础</a></li></ul></li></ul>
 
             
         </h5>
@@ -168,7 +170,7 @@
     <aside class="post-widget">
         <nav class="post-toc-wrap post-toc-shrink" id="post-toc">
             <h4>TOC</h4>
-            <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#网络连接基本"><span class="post-toc-number">1.</span> <span class="post-toc-text">网络连接基本</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#AsyncTask-在后台线程上运行代码"><span class="post-toc-number">2.</span> <span class="post-toc-text">AsyncTask 在后台线程上运行代码</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#Android中的线程"><span class="post-toc-number">3.</span> <span class="post-toc-text">Android中的线程</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#网络中-JSON-解析"><span class="post-toc-number">4.</span> <span class="post-toc-text">网络中 JSON 解析</span></a></li></ol>
+            <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E7%BD%91%E7%BB%9C%E8%BF%9E%E6%8E%A5%E5%9F%BA%E6%9C%AC"><span class="post-toc-number">1.</span> <span class="post-toc-text">网络连接基本</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#AsyncTask-%E5%9C%A8%E5%90%8E%E5%8F%B0%E7%BA%BF%E7%A8%8B%E4%B8%8A%E8%BF%90%E8%A1%8C%E4%BB%A3%E7%A0%81"><span class="post-toc-number">2.</span> <span class="post-toc-text">AsyncTask 在后台线程上运行代码</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#Android%E4%B8%AD%E7%9A%84%E7%BA%BF%E7%A8%8B"><span class="post-toc-number">3.</span> <span class="post-toc-text">Android中的线程</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E7%BD%91%E7%BB%9C%E4%B8%AD-JSON-%E8%A7%A3%E6%9E%90"><span class="post-toc-number">4.</span> <span class="post-toc-text">网络中 JSON 解析</span></a></li></ol>
         </nav>
     </aside>
 
@@ -182,7 +184,7 @@
             <time class="post-time" title="2019-09-17 17:13:06" datetime="2019-09-17T09:13:06.000Z"  itemprop="datePublished">2019-09-17</time>
 
             
-	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/Android/">Android</a><ul class="article-category-list-child"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/Android/Android基础/">Android基础</a></li></ul></li></ul>
+	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/Android/">Android</a><ul class="article-category-list-child"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/Android/Android%E5%9F%BA%E7%A1%80/">Android基础</a></li></ul></li></ul>
 
 
 
@@ -195,35 +197,28 @@
         </div>
         <div class="post-content" id="post-content" itemprop="postContent">
             <h2 id="网络连接基本"><a href="#网络连接基本" class="headerlink" title="网络连接基本"></a>网络连接基本</h2><p>对于 Android 中的网络问题， 我们要着重学习其中的工作原理，这篇文章主要来说一说 Android 自己的库中，是怎样利用 Http 协议请求数据的。</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">byte</span>[] getUrlBytes(String urlSpec) <span class="keyword">throws</span> IOException&#123;</span><br><span class="line">    URL url = <span class="keyword">new</span> URL(urlSpec);</span><br><span class="line">    HttpURLConnection connection = (HttpURLConnection) url.openConnection();</span><br><span class="line">    <span class="keyword">try</span>&#123;</span><br><span class="line">        ByteArrayOutputStream out = <span class="keyword">new</span> ByteArrayOutputStream();</span><br><span class="line">        InputStream in = connection.getInputStream();</span><br><span class="line">        <span class="keyword">if</span>(connection.getResponseCode() != HttpURLConnection.HTTP_OK)&#123;</span><br><span class="line">            <span class="keyword">throw</span> <span class="keyword">new</span> IOException(connection.getResponseMessage() +</span><br><span class="line">                    <span class="string">":with "</span> +</span><br><span class="line">                    urlSpec);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">int</span> bytesRead = <span class="number">0</span>;</span><br><span class="line">        <span class="keyword">byte</span>[] buffer = <span class="keyword">new</span> <span class="keyword">byte</span>[<span class="number">1024</span>];</span><br><span class="line">        <span class="keyword">while</span>((bytesRead = in.read(buffer)) &gt; <span class="number">0</span>)&#123;</span><br><span class="line">            out.write(buffer, <span class="number">0</span>, bytesRead);</span><br><span class="line">        &#125;</span><br><span class="line">        out.close();</span><br><span class="line">        <span class="keyword">return</span> out.toByteArray();</span><br><span class="line">    &#125;<span class="keyword">finally</span> &#123;</span><br><span class="line">        connection.disconnect();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">byte</span>[] <span class="title function_">getUrlBytes</span><span class="params">(String urlSpec)</span> <span class="keyword">throws</span> IOException&#123;</span><br><span class="line">    <span class="type">URL</span> <span class="variable">url</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">URL</span>(urlSpec);</span><br><span class="line">    <span class="type">HttpURLConnection</span> <span class="variable">connection</span> <span class="operator">=</span> (HttpURLConnection) url.openConnection();</span><br><span class="line">    <span class="keyword">try</span>&#123;</span><br><span class="line">        <span class="type">ByteArrayOutputStream</span> <span class="variable">out</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ByteArrayOutputStream</span>();</span><br><span class="line">        <span class="type">InputStream</span> <span class="variable">in</span> <span class="operator">=</span> connection.getInputStream();</span><br><span class="line">        <span class="keyword">if</span>(connection.getResponseCode() != HttpURLConnection.HTTP_OK)&#123;</span><br><span class="line">            <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">IOException</span>(connection.getResponseMessage() +</span><br><span class="line">                    <span class="string">&quot;:with &quot;</span> +</span><br><span class="line">                    urlSpec);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="type">int</span> <span class="variable">bytesRead</span> <span class="operator">=</span> <span class="number">0</span>;</span><br><span class="line">        <span class="type">byte</span>[] <span class="variable">buffer</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">byte</span>[<span class="number">1024</span>];</span><br><span class="line">        <span class="keyword">while</span>((bytesRead = in.read(buffer)) &gt; <span class="number">0</span>)&#123;</span><br><span class="line">            out.write(buffer, <span class="number">0</span>, bytesRead);</span><br><span class="line">        &#125;</span><br><span class="line">        out.close();</span><br><span class="line">        <span class="keyword">return</span> out.toByteArray();</span><br><span class="line">    &#125;<span class="keyword">finally</span> &#123;</span><br><span class="line">        connection.disconnect();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
 <p>getUrlBytes（String）方法能从指定URL获取原始数据并返回一个字节流数组。getUrlString<br>（String）方法则将getUrlBytes（String）方法返回的结果转换为String。</p>
-<p> 在 getUrlBytes( String ) 方法中，首先<strong>根据传入的字符串参数</strong>，如 <a href="https://www.baidu.com" target="_blank" rel="noopener">https://www.baidu.com</a> （顺带提一句，http后面的s时一定要加的），<strong>创建一个 URL对象</strong>。然后调用 openConnection() 方法创建一个<strong>指向要访问URL的连接对象</strong>。URL.openConnection() 方法默认返回的是 URLConnection 对象， 但要链接的是http URL， 因此需将其强制类型转换为 HttpURLConnection 对象。这让我们得以调用他的 <code>getInputStream()</code> 、<code>getResponseCode()</code> 方法。</p>
+<p> 在 getUrlBytes( String ) 方法中，首先<strong>根据传入的字符串参数</strong>，如 <a target="_blank" rel="noopener" href="https://www.baidu.com/">https://www.baidu.com</a> （顺带提一句，http后面的s时一定要加的），<strong>创建一个 URL对象</strong>。然后调用 openConnection() 方法创建一个<strong>指向要访问URL的连接对象</strong>。URL.openConnection() 方法默认返回的是 URLConnection 对象， 但要链接的是http URL， 因此需将其强制类型转换为 HttpURLConnection 对象。这让我们得以调用他的 <code>getInputStream()</code> 、<code>getResponseCode()</code> 方法。</p>
 <p>虽然 HttpURLConnection 对象提供了一个连接欸， 但只有调用 getInputStream() 方法时（如果是 POST 请求， 则调用 getOutputStream() 方法）， 它才会真正连接到指定的URL地址，才会给你反馈代码。</p>
 <h2 id="AsyncTask-在后台线程上运行代码"><a href="#AsyncTask-在后台线程上运行代码" class="headerlink" title="AsyncTask 在后台线程上运行代码"></a>AsyncTask 在后台线程上运行代码</h2><p>首先在主程序中创建一个内部类来声明 AsyncTask 工具类，定义自己要在线程中做什么耗时操作</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="class"><span class="keyword">class</span> <span class="title">FetchItemsTask</span> <span class="keyword">extends</span> <span class="title">AsyncTask</span>&lt;<span class="title">Void</span>, <span class="title">Void</span>, <span class="title">Void</span>&gt;</span>&#123;</span><br><span class="line">    <span class="meta">@Override</span> </span><br><span class="line">    <span class="function"><span class="keyword">protected</span> Void <span class="title">doInBackground</span><span class="params">(Void... params)</span></span>&#123;</span><br><span class="line">        <span class="keyword">try</span>&#123;</span><br><span class="line">            String result = <span class="keyword">new</span> FlickrFetchr().getUrlString(<span class="string">"https://www.baidu.com"</span>); </span><br><span class="line">            Log.i(TAG,<span class="string">"Fetched contents of URL:"</span> + result);</span><br><span class="line">        &#125; <span class="keyword">catch</span>(IOException ioe)&#123;</span><br><span class="line">            Log.e(TAG,<span class="string">"Failed to fetch URL:"</span>, ioe);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> <span class="keyword">null</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="keyword">class</span> <span class="title class_">FetchItemsTask</span> <span class="keyword">extends</span> <span class="title class_">AsyncTask</span>&lt;Void, Void, Void&gt;&#123;</span><br><span class="line">    <span class="meta">@Override</span> </span><br><span class="line">    <span class="keyword">protected</span> <span class="type">Void</span> <span class="title function_">doInBackground</span><span class="params">(Void... params)</span>&#123;</span><br><span class="line">        <span class="keyword">try</span>&#123;</span><br><span class="line">            <span class="type">String</span> <span class="variable">result</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">FlickrFetchr</span>().getUrlString(<span class="string">&quot;https://www.baidu.com&quot;</span>); </span><br><span class="line">            Log.i(TAG,<span class="string">&quot;Fetched contents of URL:&quot;</span> + result);</span><br><span class="line">        &#125; <span class="keyword">catch</span>(IOException ioe)&#123;</span><br><span class="line">            Log.e(TAG,<span class="string">&quot;Failed to fetch URL:&quot;</span>, ioe);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">null</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
 <p>随后，我们在 fragnment 主程序中调用 让AsyncTask在后台运行</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Override</span></span><br><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title">onCreate</span><span class="params">(@Nullable Bundle savedInstanceState)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">super</span>.onCreate(savedInstanceState);</span><br><span class="line">    setRetainInstance(<span class="keyword">true</span>);</span><br><span class="line">    <span class="keyword">new</span> FetchItemsTask().execute();</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Override</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">void</span> <span class="title function_">onCreate</span><span class="params">(<span class="meta">@Nullable</span> Bundle savedInstanceState)</span> &#123;</span><br><span class="line">    <span class="built_in">super</span>.onCreate(savedInstanceState);</span><br><span class="line">    setRetainInstance(<span class="literal">true</span>);</span><br><span class="line">    <span class="keyword">new</span> <span class="title class_">FetchItemsTask</span>().execute();</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
 <p>调用 <code>execute()</code> 方法会启动 AsyncTask， 进而触发后台线程并调用 <code>doInBackground(...)</code>方法。</p>
-<h2 id="Android中的线程"><a href="#Android中的线程" class="headerlink" title="Android中的线程"></a>Android中的线程</h2><figure class="image-bubble">
-                <div class="img-lightbox">
-                    <div class="overlay"></div>
-                    <img src="线程.png" alt="Android中的线程" title>
-                </div>
-                <div class="image-caption">Android中的线程</div>
-            </figure>
+<h2 id="Android中的线程"><a href="#Android中的线程" class="headerlink" title="Android中的线程"></a>Android中的线程</h2><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/09/17/httpurlconnection/%E7%BA%BF%E7%A8%8B.png" alt="Android中的线程"></div><div class="image-caption">Android中的线程</div></figure>
 <p>关于线程的详细说明，会在下一篇中展开介绍，JSON解析有待补充</p>
 <h2 id="网络中-JSON-解析"><a href="#网络中-JSON-解析" class="headerlink" title="网络中 JSON 解析"></a>网络中 JSON 解析</h2><p>当浏览器向服务器请求数据时，成功之后服务器会返回数据，这个数据的格式多种多样，其中有XML，HTML，JSON，在这里面我们用 JSON 举个例子。请看下面代码</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> List&lt;GalleryItem&gt; <span class="title">fetchItems</span><span class="params">()</span></span>&#123;</span><br><span class="line">    List&lt;GalleryItem&gt; items = <span class="keyword">new</span> ArrayList&lt;&gt;();</span><br><span class="line">    <span class="keyword">try</span>&#123;</span><br><span class="line">        String url = Uri.parse(<span class="string">"https://api.flickr.com/services/rest/"</span>)</span><br><span class="line">                .buildUpon()</span><br><span class="line">                .appendQueryParameter(<span class="string">"method"</span>, <span class="string">"flickr.photos.getRecent"</span>)</span><br><span class="line">                .appendQueryParameter(<span class="string">"api_key"</span>, API_KEY)</span><br><span class="line">                .appendQueryParameter(<span class="string">"format"</span>, <span class="string">"json"</span>)</span><br><span class="line">                .appendQueryParameter(<span class="string">"nojsoncallback"</span>, <span class="string">"1"</span>)</span><br><span class="line">                .appendQueryParameter(<span class="string">"extras"</span>, <span class="string">"url_s"</span>)</span><br><span class="line">                .build().toString();</span><br><span class="line">        String jsonString = getUrlString(url);</span><br><span class="line">        Log.i(TAG, <span class="string">"Received JSON: "</span> + jsonString);</span><br><span class="line">        JSONObject jsonBody = <span class="keyword">new</span> JSONObject(jsonString);</span><br><span class="line">        parseItems(items, jsonBody);</span><br><span class="line">    &#125;<span class="keyword">catch</span> (IOException ioe)&#123;</span><br><span class="line">        Log.e(TAG, <span class="string">"Failed to fetch items？？？"</span>, ioe);</span><br><span class="line">    &#125; <span class="keyword">catch</span> (JSONException je) &#123;</span><br><span class="line">        Log.e(TAG, <span class="string">"Failed to parse"</span>, je);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> items;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">List</span>&lt;GalleryItem&gt; <span class="title function_">fetchItems</span><span class="params">()</span>&#123;</span><br><span class="line">    <span class="type">List</span>&lt;GalleryItem&gt; <span class="variable">items</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;();</span><br><span class="line">    <span class="keyword">try</span>&#123;</span><br><span class="line">        <span class="type">String</span> <span class="variable">url</span> <span class="operator">=</span> Uri.parse(<span class="string">&quot;https://api.flickr.com/services/rest/&quot;</span>)</span><br><span class="line">                .buildUpon()</span><br><span class="line">                .appendQueryParameter(<span class="string">&quot;method&quot;</span>, <span class="string">&quot;flickr.photos.getRecent&quot;</span>)</span><br><span class="line">                .appendQueryParameter(<span class="string">&quot;api_key&quot;</span>, API_KEY)</span><br><span class="line">                .appendQueryParameter(<span class="string">&quot;format&quot;</span>, <span class="string">&quot;json&quot;</span>)</span><br><span class="line">                .appendQueryParameter(<span class="string">&quot;nojsoncallback&quot;</span>, <span class="string">&quot;1&quot;</span>)</span><br><span class="line">                .appendQueryParameter(<span class="string">&quot;extras&quot;</span>, <span class="string">&quot;url_s&quot;</span>)</span><br><span class="line">                .build().toString();</span><br><span class="line">        <span class="type">String</span> <span class="variable">jsonString</span> <span class="operator">=</span> getUrlString(url);</span><br><span class="line">        Log.i(TAG, <span class="string">&quot;Received JSON: &quot;</span> + jsonString);</span><br><span class="line">        <span class="type">JSONObject</span> <span class="variable">jsonBody</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">JSONObject</span>(jsonString);</span><br><span class="line">        parseItems(items, jsonBody);</span><br><span class="line">    &#125;<span class="keyword">catch</span> (IOException ioe)&#123;</span><br><span class="line">        Log.e(TAG, <span class="string">&quot;Failed to fetch items？？？&quot;</span>, ioe);</span><br><span class="line">    &#125; <span class="keyword">catch</span> (JSONException je) &#123;</span><br><span class="line">        Log.e(TAG, <span class="string">&quot;Failed to parse&quot;</span>, je);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> items;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
 <p>从程序上来看，我们首先构建了请求URL，随后 <code>getURLString()</code> 来获取返回的数据，官方的API中含有getRecent方法， 我们首先指定请求的具体方法，然后输入ID来获取请求资格， 注意，有些网页默认返回 XML 格式数据，我们需要指定 format 为 json。</p>
 <p>当然，我们现在获取的 JSON 是乱糟糟的一坨，我们需要从这里面找到我们真正需要的数据，请看下面代码</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//将读到的json分name解析</span></span><br><span class="line"><span class="function"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title">parseItems</span><span class="params">(List&lt;GalleryItem&gt; items, JSONObject jsonBody)</span></span></span><br><span class="line"><span class="function">    <span class="keyword">throws</span> IOException, JSONException</span>&#123;</span><br><span class="line">    <span class="comment">// 通过JSON解析，注意JSON获取的是对象树结构，详细结构参考下图</span></span><br><span class="line">    JSONObject photosJsonObject = jsonBody.getJSONObject(<span class="string">"photos"</span>);</span><br><span class="line">    JSONArray photoJsonArray = photosJsonObject.getJSONArray(<span class="string">"photo"</span>);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span>(<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; photoJsonArray.length(); i++)&#123;</span><br><span class="line">        <span class="comment">// 获取JSONArray中每一个成员，加入List</span></span><br><span class="line">        JSONObject photoJsonObject = photoJsonArray.getJSONObject(i);</span><br><span class="line"></span><br><span class="line">        GalleryItem item = <span class="keyword">new</span> GalleryItem();</span><br><span class="line">        item.setId(photoJsonObject.getString(<span class="string">"id"</span>));</span><br><span class="line">        item.setCaption(photoJsonObject.getString(<span class="string">"title"</span>));</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span>(!photoJsonObject.has(<span class="string">"url_s"</span>))&#123;</span><br><span class="line">            <span class="keyword">continue</span>;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        item.setUrl(photoJsonObject.getString(<span class="string">"url_s"</span>));</span><br><span class="line">        items.add(item);</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<figure class="image-bubble">
-                <div class="img-lightbox">
-                    <div class="overlay"></div>
-                    <img src="json解析.png" alt="JSON数据解析过程" title>
-                </div>
-                <div class="image-caption">JSON数据解析过程</div>
-            </figure>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//将读到的json分name解析</span></span><br><span class="line"><span class="keyword">private</span> <span class="type">void</span> <span class="title function_">parseItems</span><span class="params">(List&lt;GalleryItem&gt; items, JSONObject jsonBody)</span></span><br><span class="line">    <span class="keyword">throws</span> IOException, JSONException&#123;</span><br><span class="line">    <span class="comment">// 通过JSON解析，注意JSON获取的是对象树结构，详细结构参考下图</span></span><br><span class="line">    <span class="type">JSONObject</span> <span class="variable">photosJsonObject</span> <span class="operator">=</span> jsonBody.getJSONObject(<span class="string">&quot;photos&quot;</span>);</span><br><span class="line">    <span class="type">JSONArray</span> <span class="variable">photoJsonArray</span> <span class="operator">=</span> photosJsonObject.getJSONArray(<span class="string">&quot;photo&quot;</span>);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">0</span>; i &lt; photoJsonArray.length(); i++)&#123;</span><br><span class="line">        <span class="comment">// 获取JSONArray中每一个成员，加入List</span></span><br><span class="line">        <span class="type">JSONObject</span> <span class="variable">photoJsonObject</span> <span class="operator">=</span> photoJsonArray.getJSONObject(i);</span><br><span class="line"></span><br><span class="line">        <span class="type">GalleryItem</span> <span class="variable">item</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">GalleryItem</span>();</span><br><span class="line">        item.setId(photoJsonObject.getString(<span class="string">&quot;id&quot;</span>));</span><br><span class="line">        item.setCaption(photoJsonObject.getString(<span class="string">&quot;title&quot;</span>));</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span>(!photoJsonObject.has(<span class="string">&quot;url_s&quot;</span>))&#123;</span><br><span class="line">            <span class="keyword">continue</span>;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        item.setUrl(photoJsonObject.getString(<span class="string">&quot;url_s&quot;</span>));</span><br><span class="line">        items.add(item);</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/09/17/httpurlconnection/json%E8%A7%A3%E6%9E%90.png" alt="JSON数据解析过程"></div><div class="image-caption">JSON数据解析过程</div></figure>
 
         </div>
 
@@ -233,12 +228,12 @@
         
 
         
-        让我们一起加油啊！本文链接：<a href="/2019/09/17/httpurlconnection/" target="_blank" rel="external">http://www.allenmistake.top/2019/09/17/httpurlconnection/</a>
+        让我们一起加油啊！本文链接：<a href="https://allenmistake.top/2019/09/17/httpurlconnection/" target="_blank" rel="external noopener">https://allenmistake.top/2019/09/17/httpurlconnection/</a>
         
     </div>
     
     <footer>
-        <a href="http://www.allenmistake.top">
+        <a href="https://allenmistake.top">
             <img src="/img/avatar.jpg" alt="weitanori">
             weitanori
         </a>
@@ -250,7 +245,7 @@
 
         <div class="post-footer">
             
-	<ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/网络/">网络</a></li></ul>
+	<ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%BD%91%E7%BB%9C/" rel="tag">网络</a></li></ul>
 
 
             
@@ -260,7 +255,7 @@
 <div class="page-share" id="pageShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2019/09/17/httpurlconnection/&title=《Android网络库之HttpURLConnection与数据解析》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2019/09/17/httpurlconnection/&title=《Android网络库之HttpURLConnection与数据解析》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -270,22 +265,22 @@
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2019/09/17/httpurlconnection/&title=《Android网络库之HttpURLConnection与数据解析》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2019/09/17/httpurlconnection/&title=《Android网络库之HttpURLConnection与数据解析》 — AllenMistake的小屋&source=对于 Android 中的网络问题， 我们要着重学习其中的工作原理，这篇文章主要来说一说 Android 自己的库中，是怎样利用 Http 协议请求数据的。" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2019/09/17/httpurlconnection/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2019/09/17/httpurlconnection/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Android网络库之HttpURLConnection与数据解析》 — AllenMistake的小屋&url=http://www.allenmistake.top/2019/09/17/httpurlconnection/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Android网络库之HttpURLConnection与数据解析》 — AllenMistake的小屋&url=https://allenmistake.top/2019/09/17/httpurlconnection/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2019/09/17/httpurlconnection/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2019/09/17/httpurlconnection/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -345,29 +340,7 @@
 
 
 
-<section class="comments" id="comments">
-    <div id="gitalk-container"></div>
-    <link rel="stylesheet" href="https://unpkg.com/gitalk/dist/gitalk.css">
-    <script src="https://unpkg.com/gitalk/dist/gitalk.min.js"></script>
-    <script>
-        var id = location.pathname
-        if (location.pathname.length > 50) {
-          id = location.pathname.replace(/\/\d+\/\d+\/\d+\//, '').replace('/', '').substring(0, 50)
-        }
-        const gitalk = new Gitalk({
-          clientID: 'f2e7170563443c9d6dc6',
-          clientSecret: '4ea243a5d42f28c1df908257b38c4af96d0ff1cf',
-          repo: 'allenmistake.github.io',
-          owner: 'allenmistake',
-          admin: ['allenmistake'],
-          id: id,      // Ensure uniqueness and length less than 50
-          title: document.title.split('|')[0],
-          distractionFreeMode: false  // Facebook-like distraction free mode
-        })
-
-        gitalk.render('gitalk-container')
-    </script>
-</section>
+<section class="comments" id="comments"><a class="post-more" target="_blank" rel="noopener noreferrer" href="https://github.com/AllenMistake/allenmistake.github.io/issues/new?title=Android%E7%BD%91%E7%BB%9C%E5%BA%93%E4%B9%8BHttpURLConnection%E4%B8%8E%E6%95%B0%E6%8D%AE%E8%A7%A3%E6%9E%90&amp;body=https%3A%2F%2Fallenmistake.top%2F2019%2F09%2F17%2Fhttpurlconnection%2F%0A%0A">在 GitHub 查看或参与讨论 ↗</a></section>
 
 
 
@@ -395,14 +368,14 @@
             
                 <span><a href="/atom.xml" target="_blank" class="rss" title="rss"><i class="icon icon-lg icon-rss"></i></a></span>
             
-            <span>博客内容遵循 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
+            <span>博客内容遵循 <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
         </p>
     </div>
     <div class="bottom">
         <p><span>weitanori &copy; 2015 - 2026</span>
             <span>
                 
-                Power by <a href="http://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
+                Power by <a href="https://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
             </span>
         </p>
     </div>
@@ -417,7 +390,7 @@
 <div class="global-share" id="globalShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2019/09/17/httpurlconnection/&title=《Android网络库之HttpURLConnection与数据解析》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2019/09/17/httpurlconnection/&title=《Android网络库之HttpURLConnection与数据解析》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -427,22 +400,22 @@
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2019/09/17/httpurlconnection/&title=《Android网络库之HttpURLConnection与数据解析》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2019/09/17/httpurlconnection/&title=《Android网络库之HttpURLConnection与数据解析》 — AllenMistake的小屋&source=对于 Android 中的网络问题， 我们要着重学习其中的工作原理，这篇文章主要来说一说 Android 自己的库中，是怎样利用 Http 协议请求数据的。" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2019/09/17/httpurlconnection/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2019/09/17/httpurlconnection/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Android网络库之HttpURLConnection与数据解析》 — AllenMistake的小屋&url=http://www.allenmistake.top/2019/09/17/httpurlconnection/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Android网络库之HttpURLConnection与数据解析》 — AllenMistake的小屋&url=https://allenmistake.top/2019/09/17/httpurlconnection/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2019/09/17/httpurlconnection/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2019/09/17/httpurlconnection/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -453,20 +426,20 @@
 <div class="page-modal wx-share" id="wxShare">
     <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
     <p>扫一扫，分享到微信</p>
-    <img src="//api.qrserver.com/v1/create-qr-code/?data=http://www.allenmistake.top/2019/09/17/httpurlconnection/" alt="微信分享二维码">
+    <img src="//api.qrserver.com/v1/create-qr-code/?data=https://allenmistake.top/2019/09/17/httpurlconnection/" alt="微信分享二维码">
 </div>
 
 
 
 
-    <script src="//cdn.bootcss.com/node-waves/0.7.4/waves.min.js"></script>
+    <script src="/js/waves.min.js"></script>
 <script>
 var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 </script>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/main.min.js"></script>
+<script src="/js/main.min.js?v=1.7.2"></script>
 
 
 <div class="search-panel" id="search-panel">
@@ -486,7 +459,7 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 </li>
 </template>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/search.min.js" async></script>
+<script src="/js/search.min.js?v=1.7.2" async></script>
 
 
 
@@ -514,7 +487,7 @@ MathJax.Hub.Queue(function() {
 
 
 
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
 
 

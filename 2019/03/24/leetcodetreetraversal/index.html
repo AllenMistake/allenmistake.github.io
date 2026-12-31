@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     
 
     
@@ -18,6 +18,8 @@
     
     
     
+    <link rel="canonical" href="https://allenmistake.top/2019/03/24/leetcodetreetraversal/">
+    
     
     <title>Leetcode日记：94&amp;144&amp;145.前序、中序、后序遍历二叉树树（递归与非递归） | AllenMistake的小屋 | The world changed so fast，Update everyday！</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -26,33 +28,33 @@
     
     
     <meta name="keywords" content="树">
-    <meta name="description" content="Leetcode日记：94&amp;amp;144&amp;amp;145.前序、中序、后序遍历二叉树（递归与非递归）问题介绍这个不用多说，就是对二叉树的遍历，只用前序遍历举个例子。 12345678Input: [1,null,2,3]   1    \     2    /   3Output: [1,3,2] 基本就是按照遍历顺序打印结点。 递归解决方案递归前序12345678public List&amp;lt;">
-<meta name="keywords" content="树">
+    <meta name="description" content="这个不用多说，就是对二叉树的遍历，只用前序遍历举个例子。 基本就是按照遍历顺序打印结点。 其实就是打印语句或者说要求的操作摆放位置： 前序：先执行操作，再访问左，再访问右 中序：先访问左，再执行操作，再访问右 后序：先访问左，再访问右，最后执行操作 我们用中序遍历来做个图示：首先我们假定给定的树如…">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Leetcode日记：94&amp;144&amp;145.前序、中序、后序遍历二叉树树（递归与非递归）">
-<meta property="og:url" content="http://www.allenmistake.top/2019/03/24/leetcodetreetraversal/index.html">
+<meta property="og:url" content="https://allenmistake.top/2019/03/24/leetcodetreetraversal/index.html">
 <meta property="og:site_name" content="AllenMistake的小屋">
-<meta property="og:description" content="Leetcode日记：94&amp;amp;144&amp;amp;145.前序、中序、后序遍历二叉树（递归与非递归）问题介绍这个不用多说，就是对二叉树的遍历，只用前序遍历举个例子。 12345678Input: [1,null,2,3]   1    \     2    /   3Output: [1,3,2] 基本就是按照遍历顺序打印结点。 递归解决方案递归前序12345678public List&amp;lt;">
-<meta property="og:locale" content="zh-CN">
-<meta property="og:image" content="http://www.allenmistake.top/2019/03/24/leetcodetreetraversal/二叉树遍历.png">
-<meta property="og:image" content="http://www.allenmistake.top/2019/03/24/leetcodetreetraversal/stack.png">
-<meta property="og:image" content="http://www.allenmistake.top/2019/03/24/leetcodetreetraversal/result.png">
-<meta property="og:updated_time" content="2019-03-24T11:02:56.000Z">
+<meta property="og:description" content="这个不用多说，就是对二叉树的遍历，只用前序遍历举个例子。 基本就是按照遍历顺序打印结点。 其实就是打印语句或者说要求的操作摆放位置： 前序：先执行操作，再访问左，再访问右 中序：先访问左，再执行操作，再访问右 后序：先访问左，再访问右，最后执行操作 我们用中序遍历来做个图示：首先我们假定给定的树如…">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://allenmistake.top/2019/03/24/leetcodetreetraversal/%E4%BA%8C%E5%8F%89%E6%A0%91%E9%81%8D%E5%8E%86.png">
+<meta property="og:image" content="https://allenmistake.top/2019/03/24/leetcodetreetraversal/stack.png">
+<meta property="og:image" content="https://allenmistake.top/2019/03/24/leetcodetreetraversal/result.png">
+<meta property="article:published_time" content="2019-03-24T02:04:53.000Z">
+<meta property="article:modified_time" content="2019-03-24T11:02:56.000Z">
+<meta property="article:author" content="weitanori">
+<meta property="article:tag" content="树">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Leetcode日记：94&amp;144&amp;145.前序、中序、后序遍历二叉树树（递归与非递归）">
-<meta name="twitter:description" content="Leetcode日记：94&amp;amp;144&amp;amp;145.前序、中序、后序遍历二叉树（递归与非递归）问题介绍这个不用多说，就是对二叉树的遍历，只用前序遍历举个例子。 12345678Input: [1,null,2,3]   1    \     2    /   3Output: [1,3,2] 基本就是按照遍历顺序打印结点。 递归解决方案递归前序12345678public List&amp;lt;">
-<meta name="twitter:image" content="http://www.allenmistake.top/2019/03/24/leetcodetreetraversal/二叉树遍历.png">
+<meta name="twitter:image" content="https://allenmistake.top/2019/03/24/leetcodetreetraversal/%E4%BA%8C%E5%8F%89%E6%A0%91%E9%81%8D%E5%8E%86.png">
     
         <link rel="alternate" type="application/atom+xml" title="AllenMistake的小屋" href="/atom.xml">
     
     <link rel="shortcut icon" href="/img/favicon.ico">
-    <link rel="stylesheet" href="//unpkg.com/hexo-theme-material-indigo@latest/css/style.css">
+    <link rel="stylesheet" href="/css/style.css?v=1.7.2">
     <script>window.lazyScripts=[]</script>
 
     <!-- custom head -->
     
 
-</head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -107,7 +109,7 @@
             <li class="waves-block waves-effect">
               <a href="https://github.com/AllenMistake" target="_blank" >
                 <i class="icon icon-lg icon-github"></i>
-                Github
+                github
               </a>
             </li>
         
@@ -152,7 +154,7 @@
 </time>
 
 
-	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/数据结构/">数据结构</a></li></ul>
+	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></li></ul>
 
             
         </h5>
@@ -169,7 +171,7 @@
     <aside class="post-widget">
         <nav class="post-toc-wrap post-toc-shrink" id="post-toc">
             <h4>TOC</h4>
-            <ol class="post-toc"><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#Leetcode日记：94-amp-144-amp-145-前序、中序、后序遍历二叉树（递归与非递归）"><span class="post-toc-number">1.</span> <span class="post-toc-text">Leetcode日记：94&amp;144&amp;145.前序、中序、后序遍历二叉树（递归与非递归）</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#问题介绍"><span class="post-toc-number">1.1.</span> <span class="post-toc-text">问题介绍</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#递归解决方案"><span class="post-toc-number">1.2.</span> <span class="post-toc-text">递归解决方案</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#递归前序"><span class="post-toc-number">1.2.1.</span> <span class="post-toc-text">递归前序</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#递归中序"><span class="post-toc-number">1.2.2.</span> <span class="post-toc-text">递归中序</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#递归后序"><span class="post-toc-number">1.2.3.</span> <span class="post-toc-text">递归后序</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#递归总结"><span class="post-toc-number">1.2.4.</span> <span class="post-toc-text">递归总结</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#非递归（利用栈）"><span class="post-toc-number">1.3.</span> <span class="post-toc-text">非递归（利用栈）</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#非递归前序"><span class="post-toc-number">1.3.1.</span> <span class="post-toc-text">非递归前序</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#非递归中序"><span class="post-toc-number">1.3.2.</span> <span class="post-toc-text">非递归中序</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#非递归后序"><span class="post-toc-number">1.3.3.</span> <span class="post-toc-text">非递归后序</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#总结"><span class="post-toc-number">1.4.</span> <span class="post-toc-text">总结</span></a></li></ol></li></ol>
+            <ol class="post-toc"><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#Leetcode%E6%97%A5%E8%AE%B0%EF%BC%9A94-144-145-%E5%89%8D%E5%BA%8F%E3%80%81%E4%B8%AD%E5%BA%8F%E3%80%81%E5%90%8E%E5%BA%8F%E9%81%8D%E5%8E%86%E4%BA%8C%E5%8F%89%E6%A0%91%EF%BC%88%E9%80%92%E5%BD%92%E4%B8%8E%E9%9D%9E%E9%80%92%E5%BD%92%EF%BC%89"><span class="post-toc-number">1.</span> <span class="post-toc-text">Leetcode日记：94&amp;144&amp;145.前序、中序、后序遍历二叉树（递归与非递归）</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E9%97%AE%E9%A2%98%E4%BB%8B%E7%BB%8D"><span class="post-toc-number">1.1.</span> <span class="post-toc-text">问题介绍</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E9%80%92%E5%BD%92%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88"><span class="post-toc-number">1.2.</span> <span class="post-toc-text">递归解决方案</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E9%80%92%E5%BD%92%E5%89%8D%E5%BA%8F"><span class="post-toc-number">1.2.1.</span> <span class="post-toc-text">递归前序</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E9%80%92%E5%BD%92%E4%B8%AD%E5%BA%8F"><span class="post-toc-number">1.2.2.</span> <span class="post-toc-text">递归中序</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E9%80%92%E5%BD%92%E5%90%8E%E5%BA%8F"><span class="post-toc-number">1.2.3.</span> <span class="post-toc-text">递归后序</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E9%80%92%E5%BD%92%E6%80%BB%E7%BB%93"><span class="post-toc-number">1.2.4.</span> <span class="post-toc-text">递归总结</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E9%9D%9E%E9%80%92%E5%BD%92%EF%BC%88%E5%88%A9%E7%94%A8%E6%A0%88%EF%BC%89"><span class="post-toc-number">1.3.</span> <span class="post-toc-text">非递归（利用栈）</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E9%9D%9E%E9%80%92%E5%BD%92%E5%89%8D%E5%BA%8F"><span class="post-toc-number">1.3.1.</span> <span class="post-toc-text">非递归前序</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E9%9D%9E%E9%80%92%E5%BD%92%E4%B8%AD%E5%BA%8F"><span class="post-toc-number">1.3.2.</span> <span class="post-toc-text">非递归中序</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E9%9D%9E%E9%80%92%E5%BD%92%E5%90%8E%E5%BA%8F"><span class="post-toc-number">1.3.3.</span> <span class="post-toc-text">非递归后序</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E6%80%BB%E7%BB%93"><span class="post-toc-number">1.4.</span> <span class="post-toc-text">总结</span></a></li></ol></li></ol>
         </nav>
     </aside>
 
@@ -183,7 +185,7 @@
             <time class="post-time" title="2019-03-24 10:04:53" datetime="2019-03-24T02:04:53.000Z"  itemprop="datePublished">2019-03-24</time>
 
             
-	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/数据结构/">数据结构</a></li></ul>
+	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a></li></ul>
 
 
 
@@ -195,40 +197,29 @@
 
         </div>
         <div class="post-content" id="post-content" itemprop="postContent">
-            <h1 id="Leetcode日记：94-amp-144-amp-145-前序、中序、后序遍历二叉树（递归与非递归）"><a href="#Leetcode日记：94-amp-144-amp-145-前序、中序、后序遍历二叉树（递归与非递归）" class="headerlink" title="Leetcode日记：94&amp;144&amp;145.前序、中序、后序遍历二叉树（递归与非递归）"></a>Leetcode日记：94&amp;144&amp;145.前序、中序、后序遍历二叉树（递归与非递归）</h1><h2 id="问题介绍"><a href="#问题介绍" class="headerlink" title="问题介绍"></a>问题介绍</h2><p>这个不用多说，就是对二叉树的遍历，只用前序遍历举个例子。</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">Input: [1,null,2,3]</span><br><span class="line">   1</span><br><span class="line">    \</span><br><span class="line">     2</span><br><span class="line">    /</span><br><span class="line">   3</span><br><span class="line"></span><br><span class="line">Output: [1,3,2]</span><br></pre></td></tr></table></figure>
+            <h1 id="Leetcode日记：94-144-145-前序、中序、后序遍历二叉树（递归与非递归）"><a href="#Leetcode日记：94-144-145-前序、中序、后序遍历二叉树（递归与非递归）" class="headerlink" title="Leetcode日记：94&amp;144&amp;145.前序、中序、后序遍历二叉树（递归与非递归）"></a>Leetcode日记：94&amp;144&amp;145.前序、中序、后序遍历二叉树（递归与非递归）</h1><h2 id="问题介绍"><a href="#问题介绍" class="headerlink" title="问题介绍"></a>问题介绍</h2><p>这个不用多说，就是对二叉树的遍历，只用前序遍历举个例子。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">Input: [1,null,2,3]</span><br><span class="line">   1</span><br><span class="line">    \</span><br><span class="line">     2</span><br><span class="line">    /</span><br><span class="line">   3</span><br><span class="line"></span><br><span class="line">Output: [1,3,2]</span><br></pre></td></tr></table></figure>
+
 <p>基本就是按照遍历顺序打印结点。</p>
-<h2 id="递归解决方案"><a href="#递归解决方案" class="headerlink" title="递归解决方案"></a>递归解决方案</h2><h3 id="递归前序"><a href="#递归前序" class="headerlink" title="递归前序"></a>递归前序</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> List&lt;Integer&gt; <span class="title">preorderTraversal</span><span class="params">(TreeNode root)</span> </span>&#123;</span><br><span class="line">    List&lt;Integer&gt; pre = <span class="keyword">new</span> LinkedList&lt;Integer&gt;();</span><br><span class="line">    <span class="keyword">if</span>(root==<span class="keyword">null</span>) <span class="keyword">return</span> pre;</span><br><span class="line">    pre.add(root.val);</span><br><span class="line">    pre.addAll(preorderTraversal(root.left));</span><br><span class="line">    pre.addAll(preorderTraversal(root.right));</span><br><span class="line">    <span class="keyword">return</span> pre;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<h3 id="递归中序"><a href="#递归中序" class="headerlink" title="递归中序"></a>递归中序</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> List&lt;Integer&gt; <span class="title">inorderTraversal</span><span class="params">(TreeNode root)</span> </span>&#123;</span><br><span class="line">    List&lt;Integer&gt; res = <span class="keyword">new</span> ArrayList&lt;&gt;();</span><br><span class="line">    <span class="comment">// method 1: recursion</span></span><br><span class="line"></span><br><span class="line">    helper(root, res);</span><br><span class="line">    <span class="keyword">return</span> res;</span><br><span class="line"></span><br><span class="line">    <span class="comment">//helper function for method 1</span></span><br><span class="line">    <span class="function"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title">helper</span><span class="params">(TreeNode root, List&lt;Integer&gt; res)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">if</span> (root != <span class="keyword">null</span>) &#123;</span><br><span class="line">            <span class="keyword">if</span> (root.left != <span class="keyword">null</span>) &#123;</span><br><span class="line">                helper(root.left, res);</span><br><span class="line">            &#125;</span><br><span class="line">            res.add(root.val);</span><br><span class="line">            <span class="keyword">if</span> (root.right != <span class="keyword">null</span>) &#123;</span><br><span class="line">                helper(root.right, res);</span><br><span class="line">           &#125;</span><br><span class="line">       &#125;</span><br><span class="line">   &#125;</span><br></pre></td></tr></table></figure>
-<h3 id="递归后序"><a href="#递归后序" class="headerlink" title="递归后序"></a>递归后序</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> List&lt;Integer&gt; <span class="title">postorderTraversal1</span><span class="params">(TreeNode root)</span> </span>&#123;</span><br><span class="line">    List&lt;Integer&gt; ret = <span class="keyword">new</span> ArrayList&lt;&gt;();</span><br><span class="line">    dfs(root, ret);</span><br><span class="line">    <span class="keyword">return</span> ret;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title">dfs</span><span class="params">(TreeNode root, List&lt;Integer&gt; ret)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">if</span> (root != <span class="keyword">null</span>) &#123;</span><br><span class="line">        dfs(root.left, ret);</span><br><span class="line">        dfs(root.right, ret);</span><br><span class="line">        ret.add(root.val);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="递归解决方案"><a href="#递归解决方案" class="headerlink" title="递归解决方案"></a>递归解决方案</h2><h3 id="递归前序"><a href="#递归前序" class="headerlink" title="递归前序"></a>递归前序</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">List</span>&lt;Integer&gt; <span class="title function_">preorderTraversal</span><span class="params">(TreeNode root)</span> &#123;</span><br><span class="line">    <span class="type">List</span>&lt;Integer&gt; <span class="variable">pre</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">LinkedList</span>&lt;Integer&gt;();</span><br><span class="line">    <span class="keyword">if</span>(root==<span class="literal">null</span>) <span class="keyword">return</span> pre;</span><br><span class="line">    pre.add(root.val);</span><br><span class="line">    pre.addAll(preorderTraversal(root.left));</span><br><span class="line">    pre.addAll(preorderTraversal(root.right));</span><br><span class="line">    <span class="keyword">return</span> pre;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="递归中序"><a href="#递归中序" class="headerlink" title="递归中序"></a>递归中序</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">List</span>&lt;Integer&gt; <span class="title function_">inorderTraversal</span><span class="params">(TreeNode root)</span> &#123;</span><br><span class="line">    <span class="type">List</span>&lt;Integer&gt; <span class="variable">res</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;();</span><br><span class="line">    <span class="comment">// method 1: recursion</span></span><br><span class="line"></span><br><span class="line">    helper(root, res);</span><br><span class="line">    <span class="keyword">return</span> res;</span><br><span class="line"></span><br><span class="line">    <span class="comment">//helper function for method 1</span></span><br><span class="line">    <span class="keyword">private</span> <span class="type">void</span> <span class="title function_">helper</span><span class="params">(TreeNode root, List&lt;Integer&gt; res)</span> &#123;</span><br><span class="line">        <span class="keyword">if</span> (root != <span class="literal">null</span>) &#123;</span><br><span class="line">            <span class="keyword">if</span> (root.left != <span class="literal">null</span>) &#123;</span><br><span class="line">                helper(root.left, res);</span><br><span class="line">            &#125;</span><br><span class="line">            res.add(root.val);</span><br><span class="line">            <span class="keyword">if</span> (root.right != <span class="literal">null</span>) &#123;</span><br><span class="line">                helper(root.right, res);</span><br><span class="line">           &#125;</span><br><span class="line">       &#125;</span><br><span class="line">   &#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="递归后序"><a href="#递归后序" class="headerlink" title="递归后序"></a>递归后序</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">List</span>&lt;Integer&gt; <span class="title function_">postorderTraversal1</span><span class="params">(TreeNode root)</span> &#123;</span><br><span class="line">    <span class="type">List</span>&lt;Integer&gt; <span class="variable">ret</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;();</span><br><span class="line">    dfs(root, ret);</span><br><span class="line">    <span class="keyword">return</span> ret;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">private</span> <span class="type">void</span> <span class="title function_">dfs</span><span class="params">(TreeNode root, List&lt;Integer&gt; ret)</span> &#123;</span><br><span class="line">    <span class="keyword">if</span> (root != <span class="literal">null</span>) &#123;</span><br><span class="line">        dfs(root.left, ret);</span><br><span class="line">        dfs(root.right, ret);</span><br><span class="line">        ret.add(root.val);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
 <h3 id="递归总结"><a href="#递归总结" class="headerlink" title="递归总结"></a>递归总结</h3><p>其实就是打印语句或者说要求的操作摆放位置：</p>
 <ul>
 <li>前序：先执行操作，再访问左，再访问右</li>
 <li>中序：先访问左，再执行操作，再访问右</li>
 <li>后序：先访问左，再访问右，最后执行操作</li>
 </ul>
-<h2 id="非递归（利用栈）"><a href="#非递归（利用栈）" class="headerlink" title="非递归（利用栈）"></a>非递归（利用栈）</h2><h3 id="非递归前序"><a href="#非递归前序" class="headerlink" title="非递归前序"></a>非递归前序</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> List&lt;Integer&gt; <span class="title">preorderTraversal</span><span class="params">(TreeNode root)</span> </span>&#123;</span><br><span class="line">    List&lt;Integer&gt; result = <span class="keyword">new</span> ArrayList&lt;&gt;();</span><br><span class="line">    Deque&lt;TreeNode&gt; stack = <span class="keyword">new</span> ArrayDeque&lt;&gt;();</span><br><span class="line">    TreeNode p = root;</span><br><span class="line">    <span class="keyword">while</span>(!stack.isEmpty() || p != <span class="keyword">null</span>) &#123;</span><br><span class="line">        <span class="keyword">if</span>(p != <span class="keyword">null</span>) &#123;</span><br><span class="line">            stack.push(p);</span><br><span class="line">            result.add(p.val);  <span class="comment">// Add before going to children</span></span><br><span class="line">            p = p.left;</span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            TreeNode node = stack.pop();</span><br><span class="line">            p = node.right;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> result;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<h3 id="非递归中序"><a href="#非递归中序" class="headerlink" title="非递归中序"></a>非递归中序</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> List&lt;Integer&gt; <span class="title">inorderTraversal</span><span class="params">(TreeNode root)</span> </span>&#123;</span><br><span class="line">    List&lt;Integer&gt; result = <span class="keyword">new</span> ArrayList&lt;&gt;();</span><br><span class="line">    Deque&lt;TreeNode&gt; stack = <span class="keyword">new</span> ArrayDeque&lt;&gt;();</span><br><span class="line">    TreeNode p = root;</span><br><span class="line">    <span class="keyword">while</span>(!stack.isEmpty() || p != <span class="keyword">null</span>) &#123;</span><br><span class="line">        <span class="keyword">if</span>(p != <span class="keyword">null</span>) &#123;</span><br><span class="line">            stack.push(p);</span><br><span class="line">            p = p.left;</span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            TreeNode node = stack.pop();</span><br><span class="line">            result.add(node.val);  <span class="comment">// Add after all left children</span></span><br><span class="line">            p = node.right;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> result;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p>我们用中序遍历来做个图示：首先我们假定给定的树如下<br><figure class="image-bubble">
-                <div class="img-lightbox">
-                    <div class="overlay"></div>
-                    <img src="二叉树遍历.png" alt="二叉树遍历" title>
-                </div>
-                <div class="image-caption">二叉树遍历</div>
-            </figure><br>随后，代码用到了栈的数据结构，利用栈的性质来按顺序压栈出栈每一个结点。<br><figure class="image-bubble">
-                <div class="img-lightbox">
-                    <div class="overlay"></div>
-                    <img src="stack.png" alt="栈" title>
-                </div>
-                <div class="image-caption">栈</div>
-            </figure><br><figure class="image-bubble">
-                <div class="img-lightbox">
-                    <div class="overlay"></div>
-                    <img src="result.png" alt="结果" title>
-                </div>
-                <div class="image-caption">结果</div>
-            </figure><br>可以看出，主要思路是只要节点不为空，就压栈，当节点为空时，弹出当前栈顶端元素，然后访问其右节点。<br>顺序的改变在于操作位于压栈还是弹栈，前序遍历是先进行操作（打印），再访问左元素。</p>
-<h3 id="非递归后序"><a href="#非递归后序" class="headerlink" title="非递归后序"></a>非递归后序</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> List&lt;Integer&gt; <span class="title">postorderTraversal</span><span class="params">(TreeNode root)</span> </span>&#123;</span><br><span class="line">    LinkedList&lt;Integer&gt; result = <span class="keyword">new</span> LinkedList&lt;&gt;();</span><br><span class="line">    Deque&lt;TreeNode&gt; stack = <span class="keyword">new</span> ArrayDeque&lt;&gt;();</span><br><span class="line">    TreeNode p = root;</span><br><span class="line">    <span class="keyword">while</span>(!stack.isEmpty() || p != <span class="keyword">null</span>) &#123;</span><br><span class="line">        <span class="keyword">if</span>(p != <span class="keyword">null</span>) &#123;</span><br><span class="line">            stack.push(p);</span><br><span class="line">            result.addFirst(p.val);  <span class="comment">// Reverse the process of preorder</span></span><br><span class="line">            p = p.right;             <span class="comment">// Reverse the process of preorder</span></span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            TreeNode node = stack.pop();</span><br><span class="line">            p = node.left;           <span class="comment">// Reverse the process of preorder</span></span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> result;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="非递归（利用栈）"><a href="#非递归（利用栈）" class="headerlink" title="非递归（利用栈）"></a>非递归（利用栈）</h2><h3 id="非递归前序"><a href="#非递归前序" class="headerlink" title="非递归前序"></a>非递归前序</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">List</span>&lt;Integer&gt; <span class="title function_">preorderTraversal</span><span class="params">(TreeNode root)</span> &#123;</span><br><span class="line">    <span class="type">List</span>&lt;Integer&gt; <span class="variable">result</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;();</span><br><span class="line">    <span class="type">Deque</span>&lt;TreeNode&gt; <span class="variable">stack</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ArrayDeque</span>&lt;&gt;();</span><br><span class="line">    <span class="type">TreeNode</span> <span class="variable">p</span> <span class="operator">=</span> root;</span><br><span class="line">    <span class="keyword">while</span>(!stack.isEmpty() || p != <span class="literal">null</span>) &#123;</span><br><span class="line">        <span class="keyword">if</span>(p != <span class="literal">null</span>) &#123;</span><br><span class="line">            stack.push(p);</span><br><span class="line">            result.add(p.val);  <span class="comment">// Add before going to children</span></span><br><span class="line">            p = p.left;</span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            <span class="type">TreeNode</span> <span class="variable">node</span> <span class="operator">=</span> stack.pop();</span><br><span class="line">            p = node.right;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> result;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="非递归中序"><a href="#非递归中序" class="headerlink" title="非递归中序"></a>非递归中序</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">List</span>&lt;Integer&gt; <span class="title function_">inorderTraversal</span><span class="params">(TreeNode root)</span> &#123;</span><br><span class="line">    <span class="type">List</span>&lt;Integer&gt; <span class="variable">result</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;();</span><br><span class="line">    <span class="type">Deque</span>&lt;TreeNode&gt; <span class="variable">stack</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ArrayDeque</span>&lt;&gt;();</span><br><span class="line">    <span class="type">TreeNode</span> <span class="variable">p</span> <span class="operator">=</span> root;</span><br><span class="line">    <span class="keyword">while</span>(!stack.isEmpty() || p != <span class="literal">null</span>) &#123;</span><br><span class="line">        <span class="keyword">if</span>(p != <span class="literal">null</span>) &#123;</span><br><span class="line">            stack.push(p);</span><br><span class="line">            p = p.left;</span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            <span class="type">TreeNode</span> <span class="variable">node</span> <span class="operator">=</span> stack.pop();</span><br><span class="line">            result.add(node.val);  <span class="comment">// Add after all left children</span></span><br><span class="line">            p = node.right;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> result;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>我们用中序遍历来做个图示：首先我们假定给定的树如下<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/03/24/leetcodetreetraversal/%E4%BA%8C%E5%8F%89%E6%A0%91%E9%81%8D%E5%8E%86.png" alt="二叉树遍历"></div><div class="image-caption">二叉树遍历</div></figure><br>随后，代码用到了栈的数据结构，利用栈的性质来按顺序压栈出栈每一个结点。<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/03/24/leetcodetreetraversal/stack.png" alt="栈"></div><div class="image-caption">栈</div></figure><br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/03/24/leetcodetreetraversal/result.png" alt="结果"></div><div class="image-caption">结果</div></figure><br>可以看出，主要思路是只要节点不为空，就压栈，当节点为空时，弹出当前栈顶端元素，然后访问其右节点。<br>顺序的改变在于操作位于压栈还是弹栈，前序遍历是先进行操作（打印），再访问左元素。</p>
+<h3 id="非递归后序"><a href="#非递归后序" class="headerlink" title="非递归后序"></a>非递归后序</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">List</span>&lt;Integer&gt; <span class="title function_">postorderTraversal</span><span class="params">(TreeNode root)</span> &#123;</span><br><span class="line">    <span class="type">LinkedList</span>&lt;Integer&gt; <span class="variable">result</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">LinkedList</span>&lt;&gt;();</span><br><span class="line">    <span class="type">Deque</span>&lt;TreeNode&gt; <span class="variable">stack</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ArrayDeque</span>&lt;&gt;();</span><br><span class="line">    <span class="type">TreeNode</span> <span class="variable">p</span> <span class="operator">=</span> root;</span><br><span class="line">    <span class="keyword">while</span>(!stack.isEmpty() || p != <span class="literal">null</span>) &#123;</span><br><span class="line">        <span class="keyword">if</span>(p != <span class="literal">null</span>) &#123;</span><br><span class="line">            stack.push(p);</span><br><span class="line">            result.addFirst(p.val);  <span class="comment">// Reverse the process of preorder</span></span><br><span class="line">            p = p.right;             <span class="comment">// Reverse the process of preorder</span></span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            <span class="type">TreeNode</span> <span class="variable">node</span> <span class="operator">=</span> stack.pop();</span><br><span class="line">            p = node.left;           <span class="comment">// Reverse the process of preorder</span></span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> result;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
 <p>这里的后序遍历利用了一个很巧妙的转换，把它看作一个对于右子树的先序遍历，然后反转result。<br>具体实现方式即，优先访问右节点<code>p = p.right</code>，访问到的每个不为空的节点压入栈，当访问节点为空时，弹出栈的顶端元素。再访问其左节点。</p>
 <h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>树的遍历问题是非常基础的问题，这个要牢记，无论是递归还是非递归，之后做其他类的题目会很有帮助。</p>
 
@@ -240,12 +231,12 @@
         
 
         
-        让我们一起加油啊！本文链接：<a href="/2019/03/24/leetcodetreetraversal/" target="_blank" rel="external">http://www.allenmistake.top/2019/03/24/leetcodetreetraversal/</a>
+        让我们一起加油啊！本文链接：<a href="https://allenmistake.top/2019/03/24/leetcodetreetraversal/" target="_blank" rel="external noopener">https://allenmistake.top/2019/03/24/leetcodetreetraversal/</a>
         
     </div>
     
     <footer>
-        <a href="http://www.allenmistake.top">
+        <a href="https://allenmistake.top">
             <img src="/img/avatar.jpg" alt="weitanori">
             weitanori
         </a>
@@ -257,7 +248,7 @@
 
         <div class="post-footer">
             
-	<ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/树/">树</a></li></ul>
+	<ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%A0%91/" rel="tag">树</a></li></ul>
 
 
             
@@ -267,7 +258,7 @@
 <div class="page-share" id="pageShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2019/03/24/leetcodetreetraversal/&title=《Leetcode日记：94&144&145.前序、中序、后序遍历二叉树树（递归与非递归）》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2019/03/24/leetcodetreetraversal/&title=《Leetcode日记：94&144&145.前序、中序、后序遍历二叉树树（递归与非递归）》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -277,22 +268,22 @@
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2019/03/24/leetcodetreetraversal/&title=《Leetcode日记：94&144&145.前序、中序、后序遍历二叉树树（递归与非递归）》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2019/03/24/leetcodetreetraversal/&title=《Leetcode日记：94&144&145.前序、中序、后序遍历二叉树树（递归与非递归）》 — AllenMistake的小屋&source=这个不用多说，就是对二叉树的遍历，只用前序遍历举个例子。 基本就是按照遍历顺序打印结点。" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2019/03/24/leetcodetreetraversal/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2019/03/24/leetcodetreetraversal/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Leetcode日记：94&144&145.前序、中序、后序遍历二叉树树（递归与非递归）》 — AllenMistake的小屋&url=http://www.allenmistake.top/2019/03/24/leetcodetreetraversal/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Leetcode日记：94&144&145.前序、中序、后序遍历二叉树树（递归与非递归）》 — AllenMistake的小屋&url=https://allenmistake.top/2019/03/24/leetcodetreetraversal/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2019/03/24/leetcodetreetraversal/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2019/03/24/leetcodetreetraversal/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -352,29 +343,7 @@
 
 
 
-<section class="comments" id="comments">
-    <div id="gitalk-container"></div>
-    <link rel="stylesheet" href="https://unpkg.com/gitalk/dist/gitalk.css">
-    <script src="https://unpkg.com/gitalk/dist/gitalk.min.js"></script>
-    <script>
-        var id = location.pathname
-        if (location.pathname.length > 50) {
-          id = location.pathname.replace(/\/\d+\/\d+\/\d+\//, '').replace('/', '').substring(0, 50)
-        }
-        const gitalk = new Gitalk({
-          clientID: 'f2e7170563443c9d6dc6',
-          clientSecret: '4ea243a5d42f28c1df908257b38c4af96d0ff1cf',
-          repo: 'allenmistake.github.io',
-          owner: 'allenmistake',
-          admin: ['allenmistake'],
-          id: id,      // Ensure uniqueness and length less than 50
-          title: document.title.split('|')[0],
-          distractionFreeMode: false  // Facebook-like distraction free mode
-        })
-
-        gitalk.render('gitalk-container')
-    </script>
-</section>
+<section class="comments" id="comments"><a class="post-more" target="_blank" rel="noopener noreferrer" href="https://github.com/AllenMistake/allenmistake.github.io/issues/26">在 GitHub 查看或参与讨论 ↗</a></section>
 
 
 
@@ -402,14 +371,14 @@
             
                 <span><a href="/atom.xml" target="_blank" class="rss" title="rss"><i class="icon icon-lg icon-rss"></i></a></span>
             
-            <span>博客内容遵循 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
+            <span>博客内容遵循 <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
         </p>
     </div>
     <div class="bottom">
         <p><span>weitanori &copy; 2015 - 2026</span>
             <span>
                 
-                Power by <a href="http://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
+                Power by <a href="https://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
             </span>
         </p>
     </div>
@@ -424,7 +393,7 @@
 <div class="global-share" id="globalShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2019/03/24/leetcodetreetraversal/&title=《Leetcode日记：94&144&145.前序、中序、后序遍历二叉树树（递归与非递归）》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2019/03/24/leetcodetreetraversal/&title=《Leetcode日记：94&144&145.前序、中序、后序遍历二叉树树（递归与非递归）》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -434,22 +403,22 @@
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2019/03/24/leetcodetreetraversal/&title=《Leetcode日记：94&144&145.前序、中序、后序遍历二叉树树（递归与非递归）》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2019/03/24/leetcodetreetraversal/&title=《Leetcode日记：94&144&145.前序、中序、后序遍历二叉树树（递归与非递归）》 — AllenMistake的小屋&source=这个不用多说，就是对二叉树的遍历，只用前序遍历举个例子。 基本就是按照遍历顺序打印结点。" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2019/03/24/leetcodetreetraversal/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2019/03/24/leetcodetreetraversal/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Leetcode日记：94&144&145.前序、中序、后序遍历二叉树树（递归与非递归）》 — AllenMistake的小屋&url=http://www.allenmistake.top/2019/03/24/leetcodetreetraversal/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Leetcode日记：94&144&145.前序、中序、后序遍历二叉树树（递归与非递归）》 — AllenMistake的小屋&url=https://allenmistake.top/2019/03/24/leetcodetreetraversal/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2019/03/24/leetcodetreetraversal/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2019/03/24/leetcodetreetraversal/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -460,20 +429,20 @@
 <div class="page-modal wx-share" id="wxShare">
     <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
     <p>扫一扫，分享到微信</p>
-    <img src="//api.qrserver.com/v1/create-qr-code/?data=http://www.allenmistake.top/2019/03/24/leetcodetreetraversal/" alt="微信分享二维码">
+    <img src="//api.qrserver.com/v1/create-qr-code/?data=https://allenmistake.top/2019/03/24/leetcodetreetraversal/" alt="微信分享二维码">
 </div>
 
 
 
 
-    <script src="//cdn.bootcss.com/node-waves/0.7.4/waves.min.js"></script>
+    <script src="/js/waves.min.js"></script>
 <script>
 var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 </script>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/main.min.js"></script>
+<script src="/js/main.min.js?v=1.7.2"></script>
 
 
 <div class="search-panel" id="search-panel">
@@ -493,7 +462,7 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 </li>
 </template>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/search.min.js" async></script>
+<script src="/js/search.min.js?v=1.7.2" async></script>
 
 
 
@@ -521,7 +490,7 @@ MathJax.Hub.Queue(function() {
 
 
 
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
 
 

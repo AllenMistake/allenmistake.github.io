@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     
 
     
@@ -18,6 +18,8 @@
     
     
     
+    <link rel="canonical" href="https://allenmistake.top/2019/03/13/leetcode78-90/">
+    
     
     <title>Leetcode日记：78&amp;90.子集 | AllenMistake的小屋 | The world changed so fast，Update everyday！</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -26,31 +28,31 @@
     
     
     <meta name="keywords" content="回溯">
-    <meta name="description" content="Leetcode日记：78&amp;amp;90.子集78.子集问题1Given a set of distinct integers, nums, return all possible subsets (the power set). Note: The solution set must not contain duplicate subsets. Example: 123456789101112I">
-<meta name="keywords" content="回溯">
+    <meta name="description" content="Given a set of distinct integers, nums, return all possible subsets (the power set). Note: The solution set must not contain duplicate subsets. Examp…">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Leetcode日记：78&amp;90.子集">
-<meta property="og:url" content="http://www.allenmistake.top/2019/03/13/leetcode78-90/index.html">
+<meta property="og:url" content="https://allenmistake.top/2019/03/13/leetcode78-90/index.html">
 <meta property="og:site_name" content="AllenMistake的小屋">
-<meta property="og:description" content="Leetcode日记：78&amp;amp;90.子集78.子集问题1Given a set of distinct integers, nums, return all possible subsets (the power set). Note: The solution set must not contain duplicate subsets. Example: 123456789101112I">
-<meta property="og:locale" content="zh-CN">
-<meta property="og:image" content="http://www.allenmistake.top/2019/03/13/leetcode78-90/树形图.png">
-<meta property="og:updated_time" content="2019-03-13T12:17:22.000Z">
+<meta property="og:description" content="Given a set of distinct integers, nums, return all possible subsets (the power set). Note: The solution set must not contain duplicate subsets. Examp…">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://allenmistake.top/2019/03/13/leetcode78-90/%E6%A0%91%E5%BD%A2%E5%9B%BE.png">
+<meta property="article:published_time" content="2019-03-13T10:02:43.000Z">
+<meta property="article:modified_time" content="2019-03-13T12:17:22.000Z">
+<meta property="article:author" content="weitanori">
+<meta property="article:tag" content="回溯">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Leetcode日记：78&amp;90.子集">
-<meta name="twitter:description" content="Leetcode日记：78&amp;amp;90.子集78.子集问题1Given a set of distinct integers, nums, return all possible subsets (the power set). Note: The solution set must not contain duplicate subsets. Example: 123456789101112I">
-<meta name="twitter:image" content="http://www.allenmistake.top/2019/03/13/leetcode78-90/树形图.png">
+<meta name="twitter:image" content="https://allenmistake.top/2019/03/13/leetcode78-90/%E6%A0%91%E5%BD%A2%E5%9B%BE.png">
     
         <link rel="alternate" type="application/atom+xml" title="AllenMistake的小屋" href="/atom.xml">
     
     <link rel="shortcut icon" href="/img/favicon.ico">
-    <link rel="stylesheet" href="//unpkg.com/hexo-theme-material-indigo@latest/css/style.css">
+    <link rel="stylesheet" href="/css/style.css?v=1.7.2">
     <script>window.lazyScripts=[]</script>
 
     <!-- custom head -->
     
 
-</head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -105,7 +107,7 @@
             <li class="waves-block waves-effect">
               <a href="https://github.com/AllenMistake" target="_blank" >
                 <i class="icon icon-lg icon-github"></i>
-                Github
+                github
               </a>
             </li>
         
@@ -167,7 +169,7 @@
     <aside class="post-widget">
         <nav class="post-toc-wrap post-toc-shrink" id="post-toc">
             <h4>TOC</h4>
-            <ol class="post-toc"><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#Leetcode日记：78-amp-90-子集"><span class="post-toc-number">1.</span> <span class="post-toc-text">Leetcode日记：78&amp;90.子集</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#78-子集"><span class="post-toc-number">1.1.</span> <span class="post-toc-text">78.子集</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#问题1"><span class="post-toc-number">1.1.1.</span> <span class="post-toc-text">问题1</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#代码1"><span class="post-toc-number">1.1.2.</span> <span class="post-toc-text">代码1</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#90-有重复子集"><span class="post-toc-number">1.2.</span> <span class="post-toc-text">90.有重复子集</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#问题2"><span class="post-toc-number">1.2.1.</span> <span class="post-toc-text">问题2</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#代码2"><span class="post-toc-number">1.2.2.</span> <span class="post-toc-text">代码2</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#分析"><span class="post-toc-number">1.3.</span> <span class="post-toc-text">分析</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#树状图"><span class="post-toc-number">1.3.1.</span> <span class="post-toc-text">树状图</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#回溯算法"><span class="post-toc-number">1.3.2.</span> <span class="post-toc-text">回溯算法</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#更多回溯算法"><span class="post-toc-number">1.4.</span> <span class="post-toc-text">更多回溯算法</span></a></li></ol></li></ol>
+            <ol class="post-toc"><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#Leetcode%E6%97%A5%E8%AE%B0%EF%BC%9A78-90-%E5%AD%90%E9%9B%86"><span class="post-toc-number">1.</span> <span class="post-toc-text">Leetcode日记：78&amp;90.子集</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#78-%E5%AD%90%E9%9B%86"><span class="post-toc-number">1.1.</span> <span class="post-toc-text">78.子集</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E9%97%AE%E9%A2%981"><span class="post-toc-number">1.1.1.</span> <span class="post-toc-text">问题1</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E4%BB%A3%E7%A0%811"><span class="post-toc-number">1.1.2.</span> <span class="post-toc-text">代码1</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#90-%E6%9C%89%E9%87%8D%E5%A4%8D%E5%AD%90%E9%9B%86"><span class="post-toc-number">1.2.</span> <span class="post-toc-text">90.有重复子集</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E9%97%AE%E9%A2%982"><span class="post-toc-number">1.2.1.</span> <span class="post-toc-text">问题2</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E4%BB%A3%E7%A0%812"><span class="post-toc-number">1.2.2.</span> <span class="post-toc-text">代码2</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%88%86%E6%9E%90"><span class="post-toc-number">1.3.</span> <span class="post-toc-text">分析</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E6%A0%91%E7%8A%B6%E5%9B%BE"><span class="post-toc-number">1.3.1.</span> <span class="post-toc-text">树状图</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E5%9B%9E%E6%BA%AF%E7%AE%97%E6%B3%95"><span class="post-toc-number">1.3.2.</span> <span class="post-toc-text">回溯算法</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E6%9B%B4%E5%A4%9A%E5%9B%9E%E6%BA%AF%E7%AE%97%E6%B3%95"><span class="post-toc-number">1.4.</span> <span class="post-toc-text">更多回溯算法</span></a></li></ol></li></ol>
         </nav>
     </aside>
 
@@ -193,23 +195,21 @@
 
         </div>
         <div class="post-content" id="post-content" itemprop="postContent">
-            <h1 id="Leetcode日记：78-amp-90-子集"><a href="#Leetcode日记：78-amp-90-子集" class="headerlink" title="Leetcode日记：78&amp;90.子集"></a>Leetcode日记：78&amp;90.子集</h1><h2 id="78-子集"><a href="#78-子集" class="headerlink" title="78.子集"></a>78.子集</h2><h3 id="问题1"><a href="#问题1" class="headerlink" title="问题1"></a>问题1</h3><p>Given a set of <strong>distinct</strong> integers, nums, return all possible subsets (the power set).</p>
+            <h1 id="Leetcode日记：78-90-子集"><a href="#Leetcode日记：78-90-子集" class="headerlink" title="Leetcode日记：78&amp;90.子集"></a>Leetcode日记：78&amp;90.子集</h1><h2 id="78-子集"><a href="#78-子集" class="headerlink" title="78.子集"></a>78.子集</h2><h3 id="问题1"><a href="#问题1" class="headerlink" title="问题1"></a>问题1</h3><p>Given a set of <strong>distinct</strong> integers, nums, return all possible subsets (the power set).</p>
 <p>Note: The solution set must not contain duplicate subsets.</p>
 <p>Example:</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">Input: nums = [1,2,3]</span><br><span class="line">Output:</span><br><span class="line">[</span><br><span class="line">  [3],</span><br><span class="line">  [1],</span><br><span class="line">  [2],</span><br><span class="line">  [1,2,3],</span><br><span class="line">  [1,3],</span><br><span class="line">  [2,3],</span><br><span class="line">  [1,2],</span><br><span class="line">  []</span><br><span class="line">]</span><br></pre></td></tr></table></figure>
-<h3 id="代码1"><a href="#代码1" class="headerlink" title="代码1"></a>代码1</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> List&lt;List&lt;Integer&gt;&gt; subsets(<span class="keyword">int</span>[] nums) &#123;</span><br><span class="line">    List&lt;List&lt;Integer&gt;&gt; list = <span class="keyword">new</span> ArrayList&lt;&gt;();</span><br><span class="line">    Arrays.sort(nums);</span><br><span class="line">    backtrack(list, <span class="keyword">new</span> ArrayList&lt;&gt;(), nums, <span class="number">0</span>);</span><br><span class="line">    <span class="keyword">return</span> list;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title">backtrack</span><span class="params">(List&lt;List&lt;Integer&gt;&gt; list , List&lt;Integer&gt; tempList, <span class="keyword">int</span> [] nums, <span class="keyword">int</span> start)</span></span>&#123;</span><br><span class="line">    list.add(<span class="keyword">new</span> ArrayList&lt;&gt;(tempList));</span><br><span class="line">    <span class="keyword">for</span>(<span class="keyword">int</span> i = start; i &lt; nums.length; i++)&#123;</span><br><span class="line">        tempList.add(nums[i]);</span><br><span class="line">        backtrack(list, tempList, nums, i + <span class="number">1</span>);</span><br><span class="line">        tempList.remove(tempList.size() - <span class="number">1</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">Input: nums = [1,2,3]</span><br><span class="line">Output:</span><br><span class="line">[</span><br><span class="line">  [3],</span><br><span class="line">  [1],</span><br><span class="line">  [2],</span><br><span class="line">  [1,2,3],</span><br><span class="line">  [1,3],</span><br><span class="line">  [2,3],</span><br><span class="line">  [1,2],</span><br><span class="line">  []</span><br><span class="line">]</span><br></pre></td></tr></table></figure>
+
+<h3 id="代码1"><a href="#代码1" class="headerlink" title="代码1"></a>代码1</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">List</span>&lt;List&lt;Integer&gt;&gt; <span class="title function_">subsets</span><span class="params">(<span class="type">int</span>[] nums)</span> &#123;</span><br><span class="line">    <span class="type">List</span>&lt;List&lt;Integer&gt;&gt; <span class="variable">list</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;();</span><br><span class="line">    Arrays.sort(nums);</span><br><span class="line">    backtrack(list, <span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;(), nums, <span class="number">0</span>);</span><br><span class="line">    <span class="keyword">return</span> list;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">private</span> <span class="type">void</span> <span class="title function_">backtrack</span><span class="params">(List&lt;List&lt;Integer&gt;&gt; list , List&lt;Integer&gt; tempList, <span class="type">int</span> [] nums, <span class="type">int</span> start)</span>&#123;</span><br><span class="line">    list.add(<span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;(tempList));</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> start; i &lt; nums.length; i++)&#123;</span><br><span class="line">        tempList.add(nums[i]);</span><br><span class="line">        backtrack(list, tempList, nums, i + <span class="number">1</span>);</span><br><span class="line">        tempList.remove(tempList.size() - <span class="number">1</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
 <h2 id="90-有重复子集"><a href="#90-有重复子集" class="headerlink" title="90.有重复子集"></a>90.有重复子集</h2><h3 id="问题2"><a href="#问题2" class="headerlink" title="问题2"></a>问题2</h3><p>Given a collection of integers that might contain <strong>duplicates nums</strong>, return all possible subsets (the power set).</p>
 <p>Note: The solution set must not contain duplicate subsets.</p>
 <p>Example:</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Input: [1,2,2]</span><br><span class="line">Output:</span><br><span class="line">[</span><br><span class="line">  [2],</span><br><span class="line">  [1],</span><br><span class="line">  [1,2,2],</span><br><span class="line">  [2,2],</span><br><span class="line">  [1,2],</span><br><span class="line">  []</span><br><span class="line">]</span><br></pre></td></tr></table></figure>
-<h3 id="代码2"><a href="#代码2" class="headerlink" title="代码2"></a>代码2</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> List&lt;List&lt;Integer&gt;&gt; subsetsWithDup(<span class="keyword">int</span>[] nums) &#123;</span><br><span class="line">    List&lt;List&lt;Integer&gt;&gt; list = <span class="keyword">new</span> ArrayList&lt;&gt;();</span><br><span class="line">    Arrays.sort(nums);</span><br><span class="line">    backtrack(list, <span class="keyword">new</span> ArrayList&lt;&gt;(), nums, <span class="number">0</span>);</span><br><span class="line">    <span class="keyword">return</span> list;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title">backtrack</span><span class="params">(List&lt;List&lt;Integer&gt;&gt; list, List&lt;Integer&gt; tempList, <span class="keyword">int</span> [] nums, <span class="keyword">int</span> start)</span></span>&#123;</span><br><span class="line">    list.add(<span class="keyword">new</span> ArrayList&lt;&gt;(tempList));</span><br><span class="line">    <span class="keyword">for</span>(<span class="keyword">int</span> i = start; i &lt; nums.length; i++)&#123;</span><br><span class="line">        <span class="keyword">if</span>(i &gt; start &amp;&amp; nums[i] == nums[i-<span class="number">1</span>]) <span class="keyword">continue</span>; <span class="comment">// skip duplicates</span></span><br><span class="line">        tempList.add(nums[i]);</span><br><span class="line">        backtrack(list, tempList, nums, i + <span class="number">1</span>);</span><br><span class="line">        tempList.remove(tempList.size() - <span class="number">1</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<h2 id="分析"><a href="#分析" class="headerlink" title="分析"></a>分析</h2><h3 id="树状图"><a href="#树状图" class="headerlink" title="树状图"></a>树状图</h3><figure class="image-bubble">
-                <div class="img-lightbox">
-                    <div class="overlay"></div>
-                    <img src="树形图.png" alt="算法流程树状图" title>
-                </div>
-                <div class="image-caption">算法流程树状图</div>
-            </figure>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Input: [1,2,2]</span><br><span class="line">Output:</span><br><span class="line">[</span><br><span class="line">  [2],</span><br><span class="line">  [1],</span><br><span class="line">  [1,2,2],</span><br><span class="line">  [2,2],</span><br><span class="line">  [1,2],</span><br><span class="line">  []</span><br><span class="line">]</span><br></pre></td></tr></table></figure>
+
+<h3 id="代码2"><a href="#代码2" class="headerlink" title="代码2"></a>代码2</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">List</span>&lt;List&lt;Integer&gt;&gt; <span class="title function_">subsetsWithDup</span><span class="params">(<span class="type">int</span>[] nums)</span> &#123;</span><br><span class="line">    <span class="type">List</span>&lt;List&lt;Integer&gt;&gt; <span class="variable">list</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;();</span><br><span class="line">    Arrays.sort(nums);</span><br><span class="line">    backtrack(list, <span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;(), nums, <span class="number">0</span>);</span><br><span class="line">    <span class="keyword">return</span> list;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">private</span> <span class="type">void</span> <span class="title function_">backtrack</span><span class="params">(List&lt;List&lt;Integer&gt;&gt; list, List&lt;Integer&gt; tempList, <span class="type">int</span> [] nums, <span class="type">int</span> start)</span>&#123;</span><br><span class="line">    list.add(<span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;(tempList));</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> start; i &lt; nums.length; i++)&#123;</span><br><span class="line">        <span class="keyword">if</span>(i &gt; start &amp;&amp; nums[i] == nums[i-<span class="number">1</span>]) <span class="keyword">continue</span>; <span class="comment">// skip duplicates</span></span><br><span class="line">        tempList.add(nums[i]);</span><br><span class="line">        backtrack(list, tempList, nums, i + <span class="number">1</span>);</span><br><span class="line">        tempList.remove(tempList.size() - <span class="number">1</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125; </span><br></pre></td></tr></table></figure>
+
+<h2 id="分析"><a href="#分析" class="headerlink" title="分析"></a>分析</h2><h3 id="树状图"><a href="#树状图" class="headerlink" title="树状图"></a>树状图</h3><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/03/13/leetcode78-90/%E6%A0%91%E5%BD%A2%E5%9B%BE.png" alt="算法流程树状图"></div><div class="image-caption">算法流程树状图</div></figure>
 <h3 id="回溯算法"><a href="#回溯算法" class="headerlink" title="回溯算法"></a>回溯算法</h3><ol>
 <li>思路<br> 这道题也是一个很明显的穷举类型的题目，搜索空间可以用树表示，而且可以采用递归，所以我们决定采用回溯算法。</li>
 <li>结构<ul>
@@ -220,7 +220,7 @@
 </li>
 <li>关于重复元素，判断语句多了一个<code>start &amp;&amp; nums[i] == nums[i-1]</code>因为是子集问题，不用像考虑排列组合那样，这道题直接将重复元素略过就可以了。</li>
 </ol>
-<h2 id="更多回溯算法"><a href="#更多回溯算法" class="headerlink" title="更多回溯算法"></a>更多回溯算法</h2><p>更多关于回溯算法的问题请转到<a href="https://allenmistake.github.io/tags/%E5%9B%9E%E6%BA%AF/" target="_blank" rel="noopener">回溯算法标签</a></p>
+<h2 id="更多回溯算法"><a href="#更多回溯算法" class="headerlink" title="更多回溯算法"></a>更多回溯算法</h2><p>更多关于回溯算法的问题请转到<a target="_blank" rel="noopener" href="https://allenmistake.github.io/tags/%E5%9B%9E%E6%BA%AF/">回溯算法标签</a></p>
 
         </div>
 
@@ -230,12 +230,12 @@
         
 
         
-        让我们一起加油啊！本文链接：<a href="/2019/03/13/leetcode78-90/" target="_blank" rel="external">http://www.allenmistake.top/2019/03/13/leetcode78-90/</a>
+        让我们一起加油啊！本文链接：<a href="https://allenmistake.top/2019/03/13/leetcode78-90/" target="_blank" rel="external noopener">https://allenmistake.top/2019/03/13/leetcode78-90/</a>
         
     </div>
     
     <footer>
-        <a href="http://www.allenmistake.top">
+        <a href="https://allenmistake.top">
             <img src="/img/avatar.jpg" alt="weitanori">
             weitanori
         </a>
@@ -247,7 +247,7 @@
 
         <div class="post-footer">
             
-	<ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/回溯/">回溯</a></li></ul>
+	<ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%9B%9E%E6%BA%AF/" rel="tag">回溯</a></li></ul>
 
 
             
@@ -257,7 +257,7 @@
 <div class="page-share" id="pageShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2019/03/13/leetcode78-90/&title=《Leetcode日记：78&90.子集》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2019/03/13/leetcode78-90/&title=《Leetcode日记：78&90.子集》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -267,22 +267,22 @@
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2019/03/13/leetcode78-90/&title=《Leetcode日记：78&90.子集》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2019/03/13/leetcode78-90/&title=《Leetcode日记：78&90.子集》 — AllenMistake的小屋&source=Given a set of distinct integers, nums, return all possible subsets (the power …" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2019/03/13/leetcode78-90/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2019/03/13/leetcode78-90/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Leetcode日记：78&90.子集》 — AllenMistake的小屋&url=http://www.allenmistake.top/2019/03/13/leetcode78-90/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Leetcode日记：78&90.子集》 — AllenMistake的小屋&url=https://allenmistake.top/2019/03/13/leetcode78-90/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2019/03/13/leetcode78-90/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2019/03/13/leetcode78-90/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -342,29 +342,7 @@
 
 
 
-<section class="comments" id="comments">
-    <div id="gitalk-container"></div>
-    <link rel="stylesheet" href="https://unpkg.com/gitalk/dist/gitalk.css">
-    <script src="https://unpkg.com/gitalk/dist/gitalk.min.js"></script>
-    <script>
-        var id = location.pathname
-        if (location.pathname.length > 50) {
-          id = location.pathname.replace(/\/\d+\/\d+\/\d+\//, '').replace('/', '').substring(0, 50)
-        }
-        const gitalk = new Gitalk({
-          clientID: 'f2e7170563443c9d6dc6',
-          clientSecret: '4ea243a5d42f28c1df908257b38c4af96d0ff1cf',
-          repo: 'allenmistake.github.io',
-          owner: 'allenmistake',
-          admin: ['allenmistake'],
-          id: id,      // Ensure uniqueness and length less than 50
-          title: document.title.split('|')[0],
-          distractionFreeMode: false  // Facebook-like distraction free mode
-        })
-
-        gitalk.render('gitalk-container')
-    </script>
-</section>
+<section class="comments" id="comments"><a class="post-more" target="_blank" rel="noopener noreferrer" href="https://github.com/AllenMistake/allenmistake.github.io/issues/33">在 GitHub 查看或参与讨论 ↗</a></section>
 
 
 
@@ -392,14 +370,14 @@
             
                 <span><a href="/atom.xml" target="_blank" class="rss" title="rss"><i class="icon icon-lg icon-rss"></i></a></span>
             
-            <span>博客内容遵循 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
+            <span>博客内容遵循 <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
         </p>
     </div>
     <div class="bottom">
         <p><span>weitanori &copy; 2015 - 2026</span>
             <span>
                 
-                Power by <a href="http://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
+                Power by <a href="https://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
             </span>
         </p>
     </div>
@@ -414,7 +392,7 @@
 <div class="global-share" id="globalShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2019/03/13/leetcode78-90/&title=《Leetcode日记：78&90.子集》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2019/03/13/leetcode78-90/&title=《Leetcode日记：78&90.子集》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -424,22 +402,22 @@
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2019/03/13/leetcode78-90/&title=《Leetcode日记：78&90.子集》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2019/03/13/leetcode78-90/&title=《Leetcode日记：78&90.子集》 — AllenMistake的小屋&source=Given a set of distinct integers, nums, return all possible subsets (the power …" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2019/03/13/leetcode78-90/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2019/03/13/leetcode78-90/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Leetcode日记：78&90.子集》 — AllenMistake的小屋&url=http://www.allenmistake.top/2019/03/13/leetcode78-90/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Leetcode日记：78&90.子集》 — AllenMistake的小屋&url=https://allenmistake.top/2019/03/13/leetcode78-90/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2019/03/13/leetcode78-90/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2019/03/13/leetcode78-90/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -450,20 +428,20 @@
 <div class="page-modal wx-share" id="wxShare">
     <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
     <p>扫一扫，分享到微信</p>
-    <img src="//api.qrserver.com/v1/create-qr-code/?data=http://www.allenmistake.top/2019/03/13/leetcode78-90/" alt="微信分享二维码">
+    <img src="//api.qrserver.com/v1/create-qr-code/?data=https://allenmistake.top/2019/03/13/leetcode78-90/" alt="微信分享二维码">
 </div>
 
 
 
 
-    <script src="//cdn.bootcss.com/node-waves/0.7.4/waves.min.js"></script>
+    <script src="/js/waves.min.js"></script>
 <script>
 var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 </script>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/main.min.js"></script>
+<script src="/js/main.min.js?v=1.7.2"></script>
 
 
 <div class="search-panel" id="search-panel">
@@ -483,7 +461,7 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 </li>
 </template>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/search.min.js" async></script>
+<script src="/js/search.min.js?v=1.7.2" async></script>
 
 
 
@@ -511,7 +489,7 @@ MathJax.Hub.Queue(function() {
 
 
 
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
 
 

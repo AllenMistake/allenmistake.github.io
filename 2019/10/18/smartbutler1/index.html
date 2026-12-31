@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     
 
     
@@ -18,6 +18,8 @@
     
     
     
+    <link rel="canonical" href="https://allenmistake.top/2019/10/18/smartbutler1/">
+    
     
     <title>智能管家项目总结1————运行时权限 + FileProvider | AllenMistake的小屋 | The world changed so fast，Update everyday！</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -26,29 +28,29 @@
     
     
     <meta name="keywords" content="权限">
-    <meta name="description" content="智能管家SmartButler从PT站发现的 Android 练手小项目，慕课网上面的课程，看过视频之后感觉优点还是挺多的  上手简单 老师总结一些代码常用模板，有利于之后编程代码结构 这个框架虽说是 MVC ，但是对于小项目 MVC 也未尝不可，并且框架分类层次分明 采用许多开源框架  缺点  最重要的，年代稍微有些老，对于新版本（Android6.0 之后不太友好） 虽然采用了许多开源框架，但">
-<meta name="keywords" content="权限">
+    <meta name="description" content="从PT站发现的 Android 练手小项目，慕课网上面的课程，看过视频之后感觉优点还是挺多的 上手简单 老师总结一些代码常用模板，有利于之后编程代码结构 这个框架虽说是 MVC ，但是对于小项目 MVC 也未尝不可，并且框架分类层次分明 采用许多开源框架 缺点 最重要的，年代稍微有些老，对于新版本…">
 <meta property="og:type" content="article">
 <meta property="og:title" content="智能管家项目总结1————运行时权限 + FileProvider">
-<meta property="og:url" content="http://www.allenmistake.top/2019/10/18/smartbutler1/index.html">
+<meta property="og:url" content="https://allenmistake.top/2019/10/18/smartbutler1/index.html">
 <meta property="og:site_name" content="AllenMistake的小屋">
-<meta property="og:description" content="智能管家SmartButler从PT站发现的 Android 练手小项目，慕课网上面的课程，看过视频之后感觉优点还是挺多的  上手简单 老师总结一些代码常用模板，有利于之后编程代码结构 这个框架虽说是 MVC ，但是对于小项目 MVC 也未尝不可，并且框架分类层次分明 采用许多开源框架  缺点  最重要的，年代稍微有些老，对于新版本（Android6.0 之后不太友好） 虽然采用了许多开源框架，但">
-<meta property="og:locale" content="zh-CN">
-<meta property="og:updated_time" content="2019-10-18T13:56:10.000Z">
+<meta property="og:description" content="从PT站发现的 Android 练手小项目，慕课网上面的课程，看过视频之后感觉优点还是挺多的 上手简单 老师总结一些代码常用模板，有利于之后编程代码结构 这个框架虽说是 MVC ，但是对于小项目 MVC 也未尝不可，并且框架分类层次分明 采用许多开源框架 缺点 最重要的，年代稍微有些老，对于新版本…">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2019-10-18T12:45:25.000Z">
+<meta property="article:modified_time" content="2019-10-18T13:56:10.000Z">
+<meta property="article:author" content="weitanori">
+<meta property="article:tag" content="权限">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="智能管家项目总结1————运行时权限 + FileProvider">
-<meta name="twitter:description" content="智能管家SmartButler从PT站发现的 Android 练手小项目，慕课网上面的课程，看过视频之后感觉优点还是挺多的  上手简单 老师总结一些代码常用模板，有利于之后编程代码结构 这个框架虽说是 MVC ，但是对于小项目 MVC 也未尝不可，并且框架分类层次分明 采用许多开源框架  缺点  最重要的，年代稍微有些老，对于新版本（Android6.0 之后不太友好） 虽然采用了许多开源框架，但">
     
         <link rel="alternate" type="application/atom+xml" title="AllenMistake的小屋" href="/atom.xml">
     
     <link rel="shortcut icon" href="/img/favicon.ico">
-    <link rel="stylesheet" href="//unpkg.com/hexo-theme-material-indigo@latest/css/style.css">
+    <link rel="stylesheet" href="/css/style.css?v=1.7.2">
     <script>window.lazyScripts=[]</script>
 
     <!-- custom head -->
     
 
-</head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -103,7 +105,7 @@
             <li class="waves-block waves-effect">
               <a href="https://github.com/AllenMistake" target="_blank" >
                 <i class="icon icon-lg icon-github"></i>
-                Github
+                github
               </a>
             </li>
         
@@ -148,7 +150,7 @@
 </time>
 
 
-	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/Android项目/">Android项目</a></li></ul>
+	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/Android%E9%A1%B9%E7%9B%AE/">Android项目</a></li></ul>
 
             
         </h5>
@@ -165,7 +167,7 @@
     <aside class="post-widget">
         <nav class="post-toc-wrap post-toc-shrink" id="post-toc">
             <h4>TOC</h4>
-            <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#智能管家SmartButler"><span class="post-toc-number">1.</span> <span class="post-toc-text">智能管家SmartButler</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#做了一些微小的工作"><span class="post-toc-number">2.</span> <span class="post-toc-text">做了一些微小的工作</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#运行时权限"><span class="post-toc-number">3.</span> <span class="post-toc-text">运行时权限</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#拍照与写入内存"><span class="post-toc-number">3.1.</span> <span class="post-toc-text">拍照与写入内存</span></a></li></ol></li></ol>
+            <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E6%99%BA%E8%83%BD%E7%AE%A1%E5%AE%B6SmartButler"><span class="post-toc-number">1.</span> <span class="post-toc-text">智能管家SmartButler</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%81%9A%E4%BA%86%E4%B8%80%E4%BA%9B%E5%BE%AE%E5%B0%8F%E7%9A%84%E5%B7%A5%E4%BD%9C"><span class="post-toc-number">2.</span> <span class="post-toc-text">做了一些微小的工作</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E8%BF%90%E8%A1%8C%E6%97%B6%E6%9D%83%E9%99%90"><span class="post-toc-number">3.</span> <span class="post-toc-text">运行时权限</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E6%8B%8D%E7%85%A7%E4%B8%8E%E5%86%99%E5%85%A5%E5%86%85%E5%AD%98"><span class="post-toc-number">3.1.</span> <span class="post-toc-text">拍照与写入内存</span></a></li></ol></li></ol>
         </nav>
     </aside>
 
@@ -179,7 +181,7 @@
             <time class="post-time" title="2019-10-18 20:45:25" datetime="2019-10-18T12:45:25.000Z"  itemprop="datePublished">2019-10-18</time>
 
             
-	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/Android项目/">Android项目</a></li></ul>
+	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/Android%E9%A1%B9%E7%9B%AE/">Android项目</a></li></ul>
 
 
 
@@ -210,12 +212,14 @@
 <p>这个申请的操作，是留给开发者去做的。</p>
 <p>下面来讨论运行时权限在智能管家的应用</p>
 <h3 id="拍照与写入内存"><a href="#拍照与写入内存" class="headerlink" title="拍照与写入内存"></a>拍照与写入内存</h3><p>调用拍照代码中，我们加入版本检测，并在高版本中引入权限请求</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.N) &#123;</span><br><span class="line">    <span class="comment">//如果在Android7.0以上,使用FileProvider获取Uri</span></span><br><span class="line">    intent.setFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION);</span><br><span class="line">    Uri contentUri = FileProvider.getUriForFile(getActivity(), getActivity().getPackageName()+<span class="string">".fileprovider"</span>, tempFile);</span><br><span class="line">    intent.putExtra(MediaStore.EXTRA_OUTPUT, contentUri);</span><br><span class="line">    Log.e(<span class="string">"getPicFromCamera"</span>, contentUri.toString());</span><br><span class="line">&#125; <span class="keyword">else</span> &#123;    <span class="comment">//否则使用Uri.fromFile(file)方法获取Uri</span></span><br><span class="line">    intent.putExtra(MediaStore.EXTRA_OUTPUT, Uri.fromFile(tempFile));</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (Build.VERSION.SDK_INT &gt;= Build.VERSION_CODES.N) &#123;</span><br><span class="line">    <span class="comment">//如果在Android7.0以上,使用FileProvider获取Uri</span></span><br><span class="line">    intent.setFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION);</span><br><span class="line">    <span class="type">Uri</span> <span class="variable">contentUri</span> <span class="operator">=</span> FileProvider.getUriForFile(getActivity(), getActivity().getPackageName()+<span class="string">&quot;.fileprovider&quot;</span>, tempFile);</span><br><span class="line">    intent.putExtra(MediaStore.EXTRA_OUTPUT, contentUri);</span><br><span class="line">    Log.e(<span class="string">&quot;getPicFromCamera&quot;</span>, contentUri.toString());</span><br><span class="line">&#125; <span class="keyword">else</span> &#123;    <span class="comment">//否则使用Uri.fromFile(file)方法获取Uri</span></span><br><span class="line">    intent.putExtra(MediaStore.EXTRA_OUTPUT, Uri.fromFile(tempFile));</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
 <p>在这里引入了FileProvider，我们已经在配置文件中声明了</p>
-<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">provider</span></span></span><br><span class="line"><span class="tag">    <span class="attr">android:name</span>=<span class="string">"androidx.core.content.FileProvider"</span></span></span><br><span class="line"><span class="tag">    <span class="attr">android:authorities</span>=<span class="string">"com.example.smartbutler.fileprovider"</span></span></span><br><span class="line"><span class="tag">    <span class="attr">android:exported</span>=<span class="string">"false"</span></span></span><br><span class="line"><span class="tag">    <span class="attr">android:grantUriPermissions</span>=<span class="string">"true"</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">meta-data</span></span></span><br><span class="line"><span class="tag">       <span class="attr">android:name</span>=<span class="string">"android.support.FILE_PROVIDER_PATHS"</span></span></span><br><span class="line"><span class="tag">       <span class="attr">android:resource</span>=<span class="string">"@xml/provider_paths"</span> /&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">provider</span>&gt;</span></span><br></pre></td></tr></table></figure>
-<p>首先，FileProvider 是什么？这个我将在后面博客详细说明，<br>那么为什要引入呢？<br>如果我知道一个文件的uri，是不是就可以随意访问了呢？如果没有FileProvider拦着你，确实是这样，但现在更严格了，Android 7.0后新增了对文件跨进程访问的限制，这个限制会造成，如果使用file://uri的方式访问，则会出现android.os.FileUriExposedException的异常。</p>
+<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">provider</span></span></span><br><span class="line"><span class="tag">    <span class="attr">android:name</span>=<span class="string">&quot;androidx.core.content.FileProvider&quot;</span></span></span><br><span class="line"><span class="tag">    <span class="attr">android:authorities</span>=<span class="string">&quot;com.example.smartbutler.fileprovider&quot;</span></span></span><br><span class="line"><span class="tag">    <span class="attr">android:exported</span>=<span class="string">&quot;false&quot;</span></span></span><br><span class="line"><span class="tag">    <span class="attr">android:grantUriPermissions</span>=<span class="string">&quot;true&quot;</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">meta-data</span></span></span><br><span class="line"><span class="tag">       <span class="attr">android:name</span>=<span class="string">&quot;android.support.FILE_PROVIDER_PATHS&quot;</span></span></span><br><span class="line"><span class="tag">       <span class="attr">android:resource</span>=<span class="string">&quot;@xml/provider_paths&quot;</span> /&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">provider</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<p>首先，FileProvider 是什么？这个我将在后面博客详细说明，<br>那么为什要引入呢？<br>如果我知道一个文件的uri，是不是就可以随意访问了呢？如果没有FileProvider拦着你，确实是这样，但现在更严格了，Android 7.0后新增了对文件跨进程访问的限制，这个限制会造成，如果使用file:&#x2F;&#x2F;uri的方式访问，则会出现android.os.FileUriExposedException的异常。</p>
 <p>注意，配置文件中的 <code>&quot;@xml/provider_paths&quot;</code>,</p>
-<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?xml version="1.0" encoding="utf-8"?&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">paths</span> <span class="attr">xmlns:android</span>=<span class="string">"http://schemas.android.com/apk/res/android"</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">external-path</span></span></span><br><span class="line"><span class="tag">        <span class="attr">path</span>=<span class="string">"com.example.smartbutler"</span>  <span class="attr">name</span>=<span class="string">"images"</span> /&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">root-path</span></span></span><br><span class="line"><span class="tag">        <span class="attr">name</span>=<span class="string">"root_path"</span></span></span><br><span class="line"><span class="tag">        <span class="attr">path</span>=<span class="string">"."</span> /&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">paths</span>&gt;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?xml version=<span class="string">&quot;1.0&quot;</span> encoding=<span class="string">&quot;utf-8&quot;</span>?&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">paths</span> <span class="attr">xmlns:android</span>=<span class="string">&quot;http://schemas.android.com/apk/res/android&quot;</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">external-path</span></span></span><br><span class="line"><span class="tag">        <span class="attr">path</span>=<span class="string">&quot;com.example.smartbutler&quot;</span>  <span class="attr">name</span>=<span class="string">&quot;images&quot;</span> /&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">root-path</span></span></span><br><span class="line"><span class="tag">        <span class="attr">name</span>=<span class="string">&quot;root_path&quot;</span></span></span><br><span class="line"><span class="tag">        <span class="attr">path</span>=<span class="string">&quot;.&quot;</span> /&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">paths</span>&gt;</span></span><br></pre></td></tr></table></figure>
 
         </div>
 
@@ -225,12 +229,12 @@
         
 
         
-        让我们一起加油啊！本文链接：<a href="/2019/10/18/smartbutler1/" target="_blank" rel="external">http://www.allenmistake.top/2019/10/18/smartbutler1/</a>
+        让我们一起加油啊！本文链接：<a href="https://allenmistake.top/2019/10/18/smartbutler1/" target="_blank" rel="external noopener">https://allenmistake.top/2019/10/18/smartbutler1/</a>
         
     </div>
     
     <footer>
-        <a href="http://www.allenmistake.top">
+        <a href="https://allenmistake.top">
             <img src="/img/avatar.jpg" alt="weitanori">
             weitanori
         </a>
@@ -242,7 +246,7 @@
 
         <div class="post-footer">
             
-	<ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/权限/">权限</a></li></ul>
+	<ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%9D%83%E9%99%90/" rel="tag">权限</a></li></ul>
 
 
             
@@ -252,7 +256,7 @@
 <div class="page-share" id="pageShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2019/10/18/smartbutler1/&title=《智能管家项目总结1————运行时权限 + FileProvider》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2019/10/18/smartbutler1/&title=《智能管家项目总结1————运行时权限 + FileProvider》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -262,22 +266,22 @@
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2019/10/18/smartbutler1/&title=《智能管家项目总结1————运行时权限 + FileProvider》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2019/10/18/smartbutler1/&title=《智能管家项目总结1————运行时权限 + FileProvider》 — AllenMistake的小屋&source=从PT站发现的 Android 练手小项目，慕课网上面的课程，看过视频之后感觉优点还是挺多的 上手简单 老师总结一些代码常用模板，有利于之后编程代码结构 这个…" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2019/10/18/smartbutler1/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2019/10/18/smartbutler1/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《智能管家项目总结1————运行时权限 + FileProvider》 — AllenMistake的小屋&url=http://www.allenmistake.top/2019/10/18/smartbutler1/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《智能管家项目总结1————运行时权限 + FileProvider》 — AllenMistake的小屋&url=https://allenmistake.top/2019/10/18/smartbutler1/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2019/10/18/smartbutler1/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2019/10/18/smartbutler1/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -337,29 +341,7 @@
 
 
 
-<section class="comments" id="comments">
-    <div id="gitalk-container"></div>
-    <link rel="stylesheet" href="https://unpkg.com/gitalk/dist/gitalk.css">
-    <script src="https://unpkg.com/gitalk/dist/gitalk.min.js"></script>
-    <script>
-        var id = location.pathname
-        if (location.pathname.length > 50) {
-          id = location.pathname.replace(/\/\d+\/\d+\/\d+\//, '').replace('/', '').substring(0, 50)
-        }
-        const gitalk = new Gitalk({
-          clientID: 'f2e7170563443c9d6dc6',
-          clientSecret: '4ea243a5d42f28c1df908257b38c4af96d0ff1cf',
-          repo: 'allenmistake.github.io',
-          owner: 'allenmistake',
-          admin: ['allenmistake'],
-          id: id,      // Ensure uniqueness and length less than 50
-          title: document.title.split('|')[0],
-          distractionFreeMode: false  // Facebook-like distraction free mode
-        })
-
-        gitalk.render('gitalk-container')
-    </script>
-</section>
+<section class="comments" id="comments"><a class="post-more" target="_blank" rel="noopener noreferrer" href="https://github.com/AllenMistake/allenmistake.github.io/issues/63">在 GitHub 查看或参与讨论 ↗</a></section>
 
 
 
@@ -387,14 +369,14 @@
             
                 <span><a href="/atom.xml" target="_blank" class="rss" title="rss"><i class="icon icon-lg icon-rss"></i></a></span>
             
-            <span>博客内容遵循 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
+            <span>博客内容遵循 <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
         </p>
     </div>
     <div class="bottom">
         <p><span>weitanori &copy; 2015 - 2026</span>
             <span>
                 
-                Power by <a href="http://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
+                Power by <a href="https://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
             </span>
         </p>
     </div>
@@ -409,7 +391,7 @@
 <div class="global-share" id="globalShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2019/10/18/smartbutler1/&title=《智能管家项目总结1————运行时权限 + FileProvider》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2019/10/18/smartbutler1/&title=《智能管家项目总结1————运行时权限 + FileProvider》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -419,22 +401,22 @@
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2019/10/18/smartbutler1/&title=《智能管家项目总结1————运行时权限 + FileProvider》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2019/10/18/smartbutler1/&title=《智能管家项目总结1————运行时权限 + FileProvider》 — AllenMistake的小屋&source=从PT站发现的 Android 练手小项目，慕课网上面的课程，看过视频之后感觉优点还是挺多的 上手简单 老师总结一些代码常用模板，有利于之后编程代码结构 这个…" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2019/10/18/smartbutler1/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2019/10/18/smartbutler1/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《智能管家项目总结1————运行时权限 + FileProvider》 — AllenMistake的小屋&url=http://www.allenmistake.top/2019/10/18/smartbutler1/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《智能管家项目总结1————运行时权限 + FileProvider》 — AllenMistake的小屋&url=https://allenmistake.top/2019/10/18/smartbutler1/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2019/10/18/smartbutler1/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2019/10/18/smartbutler1/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -445,20 +427,20 @@
 <div class="page-modal wx-share" id="wxShare">
     <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
     <p>扫一扫，分享到微信</p>
-    <img src="//api.qrserver.com/v1/create-qr-code/?data=http://www.allenmistake.top/2019/10/18/smartbutler1/" alt="微信分享二维码">
+    <img src="//api.qrserver.com/v1/create-qr-code/?data=https://allenmistake.top/2019/10/18/smartbutler1/" alt="微信分享二维码">
 </div>
 
 
 
 
-    <script src="//cdn.bootcss.com/node-waves/0.7.4/waves.min.js"></script>
+    <script src="/js/waves.min.js"></script>
 <script>
 var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 </script>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/main.min.js"></script>
+<script src="/js/main.min.js?v=1.7.2"></script>
 
 
 <div class="search-panel" id="search-panel">
@@ -478,7 +460,7 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 </li>
 </template>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/search.min.js" async></script>
+<script src="/js/search.min.js?v=1.7.2" async></script>
 
 
 
@@ -506,7 +488,7 @@ MathJax.Hub.Queue(function() {
 
 
 
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
 
 

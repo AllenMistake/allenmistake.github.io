@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     
 
     
@@ -18,6 +18,8 @@
     
     
     
+    <link rel="canonical" href="https://allenmistake.top/2019/09/28/sharepreference/">
+    
     
     <title>浅谈Android中的轻量级存储————SharePreference | AllenMistake的小屋 | The world changed so fast，Update everyday！</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -26,31 +28,31 @@
     
     
     <meta name="keywords" content="Android">
-    <meta name="description" content="SharePreference应用在App中，需要暂时存储的，我们可以利用SharePreference，我们把存储的轻量级数据，例如一个字符串，一个数字，写入shared preferences。当我们需要数据，再从中读取 何为 sharedPreferenceshared preferences本质上就是文件系统中的文件，可使用SharedPreferences类读写它。SharedPrefe">
-<meta name="keywords" content="Android">
+    <meta name="description" content="在App中，需要暂时存储的，我们可以利用SharePreference，我们把存储的轻量级数据，例如一个字符串，一个数字，写入shared preferences。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="浅谈Android中的轻量级存储————SharePreference">
-<meta property="og:url" content="http://www.allenmistake.top/2019/09/28/sharepreference/index.html">
+<meta property="og:url" content="https://allenmistake.top/2019/09/28/sharepreference/index.html">
 <meta property="og:site_name" content="AllenMistake的小屋">
-<meta property="og:description" content="SharePreference应用在App中，需要暂时存储的，我们可以利用SharePreference，我们把存储的轻量级数据，例如一个字符串，一个数字，写入shared preferences。当我们需要数据，再从中读取 何为 sharedPreferenceshared preferences本质上就是文件系统中的文件，可使用SharedPreferences类读写它。SharedPrefe">
-<meta property="og:locale" content="zh-CN">
-<meta property="og:image" content="http://www.allenmistake.top/2019/09/28/sharepreference/sp.png">
-<meta property="og:updated_time" content="2019-09-28T10:22:14.000Z">
+<meta property="og:description" content="在App中，需要暂时存储的，我们可以利用SharePreference，我们把存储的轻量级数据，例如一个字符串，一个数字，写入shared preferences。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://allenmistake.top/2019/09/28/sharepreference/sp.png">
+<meta property="article:published_time" content="2019-09-28T07:07:18.000Z">
+<meta property="article:modified_time" content="2019-09-28T10:22:14.000Z">
+<meta property="article:author" content="weitanori">
+<meta property="article:tag" content="Android">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="浅谈Android中的轻量级存储————SharePreference">
-<meta name="twitter:description" content="SharePreference应用在App中，需要暂时存储的，我们可以利用SharePreference，我们把存储的轻量级数据，例如一个字符串，一个数字，写入shared preferences。当我们需要数据，再从中读取 何为 sharedPreferenceshared preferences本质上就是文件系统中的文件，可使用SharedPreferences类读写它。SharedPrefe">
-<meta name="twitter:image" content="http://www.allenmistake.top/2019/09/28/sharepreference/sp.png">
+<meta name="twitter:image" content="https://allenmistake.top/2019/09/28/sharepreference/sp.png">
     
         <link rel="alternate" type="application/atom+xml" title="AllenMistake的小屋" href="/atom.xml">
     
     <link rel="shortcut icon" href="/img/favicon.ico">
-    <link rel="stylesheet" href="//unpkg.com/hexo-theme-material-indigo@latest/css/style.css">
+    <link rel="stylesheet" href="/css/style.css?v=1.7.2">
     <script>window.lazyScripts=[]</script>
 
     <!-- custom head -->
     
 
-</head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -105,7 +107,7 @@
             <li class="waves-block waves-effect">
               <a href="https://github.com/AllenMistake" target="_blank" >
                 <i class="icon icon-lg icon-github"></i>
-                Github
+                github
               </a>
             </li>
         
@@ -150,7 +152,7 @@
 </time>
 
 
-	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/Android基础/">Android基础</a></li></ul>
+	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/Android%E5%9F%BA%E7%A1%80/">Android基础</a></li></ul>
 
             
         </h5>
@@ -167,7 +169,7 @@
     <aside class="post-widget">
         <nav class="post-toc-wrap post-toc-shrink" id="post-toc">
             <h4>TOC</h4>
-            <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#SharePreference应用"><span class="post-toc-number">1.</span> <span class="post-toc-text">SharePreference应用</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#何为-sharedPreference"><span class="post-toc-number">2.</span> <span class="post-toc-text">何为 sharedPreference</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#使用"><span class="post-toc-number">3.</span> <span class="post-toc-text">使用</span></a></li></ol>
+            <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#SharePreference%E5%BA%94%E7%94%A8"><span class="post-toc-number">1.</span> <span class="post-toc-text">SharePreference应用</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E4%BD%95%E4%B8%BA-sharedPreference"><span class="post-toc-number">2.</span> <span class="post-toc-text">何为 sharedPreference</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E4%BD%BF%E7%94%A8"><span class="post-toc-number">3.</span> <span class="post-toc-text">使用</span></a></li></ol>
         </nav>
     </aside>
 
@@ -181,7 +183,7 @@
             <time class="post-time" title="2019-09-28 15:07:18" datetime="2019-09-28T07:07:18.000Z"  itemprop="datePublished">2019-09-28</time>
 
             
-	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/Android基础/">Android基础</a></li></ul>
+	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/Android%E5%9F%BA%E7%A1%80/">Android基础</a></li></ul>
 
 
 
@@ -195,22 +197,17 @@
         <div class="post-content" id="post-content" itemprop="postContent">
             <h2 id="SharePreference应用"><a href="#SharePreference应用" class="headerlink" title="SharePreference应用"></a>SharePreference应用</h2><p>在App中，需要暂时存储的，我们可以利用SharePreference，我们把存储的轻量级数据，例如一个字符串，一个数字，写入shared preferences。当我们需要数据，再从中读取</p>
 <h2 id="何为-sharedPreference"><a href="#何为-sharedPreference" class="headerlink" title="何为 sharedPreference"></a>何为 sharedPreference</h2><p>shared preferences本质上就是文件系统中的文件，可使用SharedPreferences类读写它。<br>SharedPreferences实例用起来更像一个键值对仓库（类似于Bundle），但它可以通过<strong>持久化</strong>存储保存数据。（也就意味着应用关闭之后仍然有效）键值对中的键为字符串，而值是原子数据类型。进一步查看shared preferences文件可知，它们实际上是一种简单的 XML 文件，但SharedPreferences类已屏蔽了读写文件的实现细节。shared preferences文件保存在应用沙盒中，所以，不应用它保存类似密码这样的敏感信息。</p>
-<figure class="image-bubble">
-                <div class="img-lightbox">
-                    <div class="overlay"></div>
-                    <img src="sp.png" alt="XML文件格式" title>
-                </div>
-                <div class="image-caption">XML文件格式</div>
-            </figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/09/28/sharepreference/sp.png" alt="XML文件格式"></div><div class="image-caption">XML文件格式</div></figure>
 <h2 id="使用"><a href="#使用" class="headerlink" title="使用"></a>使用</h2><p>请看下面代码</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="class"><span class="keyword">class</span> <span class="title">QueryPreferences</span> </span>&#123;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">final</span> String PREF_SEARCH_QUERY = <span class="string">"searchQuery"</span>;</span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="keyword">static</span> String <span class="title">getStoredQuery</span><span class="params">(Context context)</span></span>&#123;</span><br><span class="line">        <span class="keyword">return</span> PreferenceManager.getDefaultSharedPreferences(context)</span><br><span class="line">                .getString(PREF_SEARCH_QUERY, <span class="keyword">null</span>);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title">setStoredQuery</span><span class="params">(Context context, String query)</span></span>&#123;</span><br><span class="line">        PreferenceManager.getDefaultSharedPreferences(context)</span><br><span class="line">                .edit()</span><br><span class="line">                .putString(PREF_SEARCH_QUERY, query)</span><br><span class="line">                .apply();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">QueryPreferences</span> &#123;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">final</span> <span class="type">String</span> <span class="variable">PREF_SEARCH_QUERY</span> <span class="operator">=</span> <span class="string">&quot;searchQuery&quot;</span>;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">String</span> <span class="title function_">getStoredQuery</span><span class="params">(Context context)</span>&#123;</span><br><span class="line">        <span class="keyword">return</span> PreferenceManager.getDefaultSharedPreferences(context)</span><br><span class="line">                .getString(PREF_SEARCH_QUERY, <span class="literal">null</span>);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="title function_">setStoredQuery</span><span class="params">(Context context, String query)</span>&#123;</span><br><span class="line">        PreferenceManager.getDefaultSharedPreferences(context)</span><br><span class="line">                .edit()</span><br><span class="line">                .putString(PREF_SEARCH_QUERY, query)</span><br><span class="line">                .apply();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
 <p>QueryPreference 类中，我们定义了两个方法，分别用来存储信息和取出信息。由于我们存储的键值对只有一种，且维持一个，所以我们在类的一开始把 Key 固定。<br>值得注意的是，我们要传递上下文信息 Context ，只有找到自己 context对应的 SharedPrefernce 才可以找到与之对应的键值对。</p>
-<p>需要补充的是，现在android原生库中的sharedPreference被官方标注为不推荐使用。具体原因其实是 扩展库中的 sharedPreference 支持更多的存储类型，可以看一下 Google 开发者在18年11月发布的一段<a href="https://www.youtube.com/watch?v=PS9jhuHECEQ" target="_blank" rel="noopener">新特性视频</a>其中介绍了关于扩展库中 sharedPreference 的特性。<br>我们选择 sharedPreference 时，引进扩展库 androidx 即可，函数逻辑基本一致</p>
+<p>需要补充的是，现在android原生库中的sharedPreference被官方标注为不推荐使用。具体原因其实是 扩展库中的 sharedPreference 支持更多的存储类型，可以看一下 Google 开发者在18年11月发布的一段<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=PS9jhuHECEQ">新特性视频</a>其中介绍了关于扩展库中 sharedPreference 的特性。<br>我们选择 sharedPreference 时，引进扩展库 androidx 即可，函数逻辑基本一致</p>
 <p>引进库代码：</p>
-<p><code>java
-implementation &quot;androidx.preference:preference:1.1.0&quot;
-`</code></p>
-<p>在build.gradle</p>
+<p>&#96;&#96;java<br>implementation “androidx.preference:preference:1.1.0”</p>
+<pre><code>
+在build.gradle
+</code></pre>
 
         </div>
 
@@ -220,12 +217,12 @@ implementation &quot;androidx.preference:preference:1.1.0&quot;
         
 
         
-        让我们一起加油啊！本文链接：<a href="/2019/09/28/sharepreference/" target="_blank" rel="external">http://www.allenmistake.top/2019/09/28/sharepreference/</a>
+        让我们一起加油啊！本文链接：<a href="https://allenmistake.top/2019/09/28/sharepreference/" target="_blank" rel="external noopener">https://allenmistake.top/2019/09/28/sharepreference/</a>
         
     </div>
     
     <footer>
-        <a href="http://www.allenmistake.top">
+        <a href="https://allenmistake.top">
             <img src="/img/avatar.jpg" alt="weitanori">
             weitanori
         </a>
@@ -237,7 +234,7 @@ implementation &quot;androidx.preference:preference:1.1.0&quot;
 
         <div class="post-footer">
             
-	<ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Android/">Android</a></li></ul>
+	<ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Android/" rel="tag">Android</a></li></ul>
 
 
             
@@ -247,7 +244,7 @@ implementation &quot;androidx.preference:preference:1.1.0&quot;
 <div class="page-share" id="pageShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2019/09/28/sharepreference/&title=《浅谈Android中的轻量级存储————SharePreference》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2019/09/28/sharepreference/&title=《浅谈Android中的轻量级存储————SharePreference》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -257,22 +254,22 @@ implementation &quot;androidx.preference:preference:1.1.0&quot;
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2019/09/28/sharepreference/&title=《浅谈Android中的轻量级存储————SharePreference》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2019/09/28/sharepreference/&title=《浅谈Android中的轻量级存储————SharePreference》 — AllenMistake的小屋&source=在App中，需要暂时存储的，我们可以利用SharePreference，我们把存储的轻量级数据，例如一个字符串，一个数字，写入shared preferenc…" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2019/09/28/sharepreference/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2019/09/28/sharepreference/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《浅谈Android中的轻量级存储————SharePreference》 — AllenMistake的小屋&url=http://www.allenmistake.top/2019/09/28/sharepreference/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《浅谈Android中的轻量级存储————SharePreference》 — AllenMistake的小屋&url=https://allenmistake.top/2019/09/28/sharepreference/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2019/09/28/sharepreference/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2019/09/28/sharepreference/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -332,29 +329,7 @@ implementation &quot;androidx.preference:preference:1.1.0&quot;
 
 
 
-<section class="comments" id="comments">
-    <div id="gitalk-container"></div>
-    <link rel="stylesheet" href="https://unpkg.com/gitalk/dist/gitalk.css">
-    <script src="https://unpkg.com/gitalk/dist/gitalk.min.js"></script>
-    <script>
-        var id = location.pathname
-        if (location.pathname.length > 50) {
-          id = location.pathname.replace(/\/\d+\/\d+\/\d+\//, '').replace('/', '').substring(0, 50)
-        }
-        const gitalk = new Gitalk({
-          clientID: 'f2e7170563443c9d6dc6',
-          clientSecret: '4ea243a5d42f28c1df908257b38c4af96d0ff1cf',
-          repo: 'allenmistake.github.io',
-          owner: 'allenmistake',
-          admin: ['allenmistake'],
-          id: id,      // Ensure uniqueness and length less than 50
-          title: document.title.split('|')[0],
-          distractionFreeMode: false  // Facebook-like distraction free mode
-        })
-
-        gitalk.render('gitalk-container')
-    </script>
-</section>
+<section class="comments" id="comments"><a class="post-more" target="_blank" rel="noopener noreferrer" href="https://github.com/AllenMistake/allenmistake.github.io/issues/61">在 GitHub 查看或参与讨论 ↗</a></section>
 
 
 
@@ -382,14 +357,14 @@ implementation &quot;androidx.preference:preference:1.1.0&quot;
             
                 <span><a href="/atom.xml" target="_blank" class="rss" title="rss"><i class="icon icon-lg icon-rss"></i></a></span>
             
-            <span>博客内容遵循 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
+            <span>博客内容遵循 <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
         </p>
     </div>
     <div class="bottom">
         <p><span>weitanori &copy; 2015 - 2026</span>
             <span>
                 
-                Power by <a href="http://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
+                Power by <a href="https://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
             </span>
         </p>
     </div>
@@ -404,7 +379,7 @@ implementation &quot;androidx.preference:preference:1.1.0&quot;
 <div class="global-share" id="globalShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2019/09/28/sharepreference/&title=《浅谈Android中的轻量级存储————SharePreference》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2019/09/28/sharepreference/&title=《浅谈Android中的轻量级存储————SharePreference》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -414,22 +389,22 @@ implementation &quot;androidx.preference:preference:1.1.0&quot;
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2019/09/28/sharepreference/&title=《浅谈Android中的轻量级存储————SharePreference》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2019/09/28/sharepreference/&title=《浅谈Android中的轻量级存储————SharePreference》 — AllenMistake的小屋&source=在App中，需要暂时存储的，我们可以利用SharePreference，我们把存储的轻量级数据，例如一个字符串，一个数字，写入shared preferenc…" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2019/09/28/sharepreference/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2019/09/28/sharepreference/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《浅谈Android中的轻量级存储————SharePreference》 — AllenMistake的小屋&url=http://www.allenmistake.top/2019/09/28/sharepreference/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《浅谈Android中的轻量级存储————SharePreference》 — AllenMistake的小屋&url=https://allenmistake.top/2019/09/28/sharepreference/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2019/09/28/sharepreference/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2019/09/28/sharepreference/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -440,20 +415,20 @@ implementation &quot;androidx.preference:preference:1.1.0&quot;
 <div class="page-modal wx-share" id="wxShare">
     <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
     <p>扫一扫，分享到微信</p>
-    <img src="//api.qrserver.com/v1/create-qr-code/?data=http://www.allenmistake.top/2019/09/28/sharepreference/" alt="微信分享二维码">
+    <img src="//api.qrserver.com/v1/create-qr-code/?data=https://allenmistake.top/2019/09/28/sharepreference/" alt="微信分享二维码">
 </div>
 
 
 
 
-    <script src="//cdn.bootcss.com/node-waves/0.7.4/waves.min.js"></script>
+    <script src="/js/waves.min.js"></script>
 <script>
 var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 </script>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/main.min.js"></script>
+<script src="/js/main.min.js?v=1.7.2"></script>
 
 
 <div class="search-panel" id="search-panel">
@@ -473,7 +448,7 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 </li>
 </template>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/search.min.js" async></script>
+<script src="/js/search.min.js?v=1.7.2" async></script>
 
 
 
@@ -501,7 +476,7 @@ MathJax.Hub.Queue(function() {
 
 
 
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
 
 

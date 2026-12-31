@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     
 
     
@@ -18,6 +18,8 @@
     
     
     
+    <link rel="canonical" href="https://allenmistake.top/2018/11/18/jekyllskill/">
+    
     
     <title>Jekyll&amp;latex使用技巧 | AllenMistake的小屋 | The world changed so fast，Update everyday！</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -26,29 +28,29 @@
     
     
     <meta name="keywords" content="其他">
-    <meta name="description" content="jekyll常见问题与解决方法双花括号首先，在jekyll中双花括号是由其自身含义的，如果你不是因为jekyll而编写的双花括号， 需要加入下面语句 123&amp;#123;% raw %&amp;#125;//要编写的代码，其中也许会包含&amp;apos;&amp;#123;&amp;#123;&amp;apos;，类似的双花括号&amp;#123;% endraw %&amp;#125; 这两行代码的意思就是让中间的代码块不翻译成jekyll语言，所以">
-<meta name="keywords" content="其他">
+    <meta name="description" content="首先，在jekyll中双花括号是由其自身含义的，如果你不是因为jekyll而编写的双花括号， 需要加入下面语句 这两行代码的意思就是让中间的代码块不翻译成jekyll语言，所以jekyll独有的语法在这个区域中全部失效。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Jekyll&amp;latex使用技巧">
-<meta property="og:url" content="http://www.allenmistake.top/2018/11/18/jekyllskill/index.html">
+<meta property="og:url" content="https://allenmistake.top/2018/11/18/jekyllskill/index.html">
 <meta property="og:site_name" content="AllenMistake的小屋">
-<meta property="og:description" content="jekyll常见问题与解决方法双花括号首先，在jekyll中双花括号是由其自身含义的，如果你不是因为jekyll而编写的双花括号， 需要加入下面语句 123&amp;#123;% raw %&amp;#125;//要编写的代码，其中也许会包含&amp;apos;&amp;#123;&amp;#123;&amp;apos;，类似的双花括号&amp;#123;% endraw %&amp;#125; 这两行代码的意思就是让中间的代码块不翻译成jekyll语言，所以">
-<meta property="og:locale" content="zh-CN">
-<meta property="og:updated_time" content="2019-03-11T13:13:52.000Z">
+<meta property="og:description" content="首先，在jekyll中双花括号是由其自身含义的，如果你不是因为jekyll而编写的双花括号， 需要加入下面语句 这两行代码的意思就是让中间的代码块不翻译成jekyll语言，所以jekyll独有的语法在这个区域中全部失效。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2018-11-17T16:00:00.000Z">
+<meta property="article:modified_time" content="2019-03-11T13:13:52.000Z">
+<meta property="article:author" content="weitanori">
+<meta property="article:tag" content="其他">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Jekyll&amp;latex使用技巧">
-<meta name="twitter:description" content="jekyll常见问题与解决方法双花括号首先，在jekyll中双花括号是由其自身含义的，如果你不是因为jekyll而编写的双花括号， 需要加入下面语句 123&amp;#123;% raw %&amp;#125;//要编写的代码，其中也许会包含&amp;apos;&amp;#123;&amp;#123;&amp;apos;，类似的双花括号&amp;#123;% endraw %&amp;#125; 这两行代码的意思就是让中间的代码块不翻译成jekyll语言，所以">
     
         <link rel="alternate" type="application/atom+xml" title="AllenMistake的小屋" href="/atom.xml">
     
     <link rel="shortcut icon" href="/img/favicon.ico">
-    <link rel="stylesheet" href="//unpkg.com/hexo-theme-material-indigo@latest/css/style.css">
+    <link rel="stylesheet" href="/css/style.css?v=1.7.2">
     <script>window.lazyScripts=[]</script>
 
     <!-- custom head -->
     
 
-</head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -103,7 +105,7 @@
             <li class="waves-block waves-effect">
               <a href="https://github.com/AllenMistake" target="_blank" >
                 <i class="icon icon-lg icon-github"></i>
-                Github
+                github
               </a>
             </li>
         
@@ -148,7 +150,7 @@
 </time>
 
 
-	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/写作/">写作</a></li></ul>
+	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E5%86%99%E4%BD%9C/">写作</a></li></ul>
 
             
         </h5>
@@ -165,7 +167,7 @@
     <aside class="post-widget">
         <nav class="post-toc-wrap post-toc-shrink" id="post-toc">
             <h4>TOC</h4>
-            <ol class="post-toc"><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#jekyll常见问题与解决方法"><span class="post-toc-number">1.</span> <span class="post-toc-text">jekyll常见问题与解决方法</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#双花括号"><span class="post-toc-number">1.1.</span> <span class="post-toc-text">双花括号</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#插入图片"><span class="post-toc-number">1.2.</span> <span class="post-toc-text">插入图片</span></a></li></ol></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#latex的常用公式与语法"><span class="post-toc-number">2.</span> <span class="post-toc-text">latex的常用公式与语法</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#上标与下标"><span class="post-toc-number">2.1.</span> <span class="post-toc-text">上标与下标</span></a></li></ol></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#备注"><span class="post-toc-number">3.</span> <span class="post-toc-text">备注</span></a></li></ol>
+            <ol class="post-toc"><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#jekyll%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E4%B8%8E%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95"><span class="post-toc-number">1.</span> <span class="post-toc-text">jekyll常见问题与解决方法</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%8F%8C%E8%8A%B1%E6%8B%AC%E5%8F%B7"><span class="post-toc-number">1.1.</span> <span class="post-toc-text">双花括号</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E6%8F%92%E5%85%A5%E5%9B%BE%E7%89%87"><span class="post-toc-number">1.2.</span> <span class="post-toc-text">插入图片</span></a></li></ol></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#latex%E7%9A%84%E5%B8%B8%E7%94%A8%E5%85%AC%E5%BC%8F%E4%B8%8E%E8%AF%AD%E6%B3%95"><span class="post-toc-number">2.</span> <span class="post-toc-text">latex的常用公式与语法</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E4%B8%8A%E6%A0%87%E4%B8%8E%E4%B8%8B%E6%A0%87"><span class="post-toc-number">2.1.</span> <span class="post-toc-text">上标与下标</span></a></li></ol></li><li class="post-toc-item post-toc-level-1"><a class="post-toc-link" href="#%E5%A4%87%E6%B3%A8"><span class="post-toc-number">3.</span> <span class="post-toc-text">备注</span></a></li></ol>
         </nav>
     </aside>
 
@@ -179,7 +181,7 @@
             <time class="post-time" title="2018-11-18 00:00:00" datetime="2018-11-17T16:00:00.000Z"  itemprop="datePublished">2018-11-18</time>
 
             
-	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/写作/">写作</a></li></ul>
+	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E5%86%99%E4%BD%9C/">写作</a></li></ul>
 
 
 
@@ -192,12 +194,16 @@
         </div>
         <div class="post-content" id="post-content" itemprop="postContent">
             <h1 id="jekyll常见问题与解决方法"><a href="#jekyll常见问题与解决方法" class="headerlink" title="jekyll常见问题与解决方法"></a>jekyll常见问题与解决方法</h1><h2 id="双花括号"><a href="#双花括号" class="headerlink" title="双花括号"></a>双花括号</h2><p>首先，在jekyll中双花括号是由其自身含义的，如果你不是因为jekyll而编写的双花括号， 需要加入下面语句</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&#123;% raw %&#125;</span><br><span class="line">//要编写的代码，其中也许会包含&apos;&#123;&#123;&apos;，类似的双花括号</span><br><span class="line">&#123;% endraw %&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&#123;% raw %&#125;</span><br><span class="line">//要编写的代码，其中也许会包含&#x27;&#123;&#123;&#x27;，类似的双花括号</span><br><span class="line">&#123;% endraw %&#125;</span><br></pre></td></tr></table></figure>
+
 <p>这两行代码的意思就是让中间的代码块不翻译成jekyll语言，所以jekyll独有的语法在这个区域中全部失效。</p>
-<h2 id="插入图片"><a href="#插入图片" class="headerlink" title="插入图片"></a>插入图片</h2><figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">![题目图片](&#123;&#123;site.url&#125;&#125;/assets/img/leetcode11.jpg)</span><br></pre></td></tr></table></figure>
+<h2 id="插入图片"><a href="#插入图片" class="headerlink" title="插入图片"></a>插入图片</h2><figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">![题目图片](&#123;&#123;site.<span class="property">url</span>&#125;&#125;/assets/img/leetcode11.<span class="property">jpg</span>)</span><br></pre></td></tr></table></figure>
+
 <h1 id="latex的常用公式与语法"><a href="#latex的常用公式与语法" class="headerlink" title="latex的常用公式与语法"></a>latex的常用公式与语法</h1><p>使用latex的前提是加入下面标识</p>
 <figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$在此键入公式$</span><br></pre></td></tr></table></figure>
+
 <h2 id="上标与下标"><a href="#上标与下标" class="headerlink" title="上标与下标"></a>上标与下标</h2><figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$a^<span class="number">2</span>*b_2$</span><br></pre></td></tr></table></figure>
+
 <p>出来的效果就是这样的：$a^2*b_2$</p>
 <h1 id="备注"><a href="#备注" class="headerlink" title="备注"></a>备注</h1><p>这个帮助文档时不时更新，当遇到jekyll、latex相关问题时，将解决办法总结出来，以便之后查阅。</p>
 
@@ -209,12 +215,12 @@
         
 
         
-        让我们一起加油啊！本文链接：<a href="/2018/11/18/jekyllskill/" target="_blank" rel="external">http://www.allenmistake.top/2018/11/18/jekyllskill/</a>
+        让我们一起加油啊！本文链接：<a href="https://allenmistake.top/2018/11/18/jekyllskill/" target="_blank" rel="external noopener">https://allenmistake.top/2018/11/18/jekyllskill/</a>
         
     </div>
     
     <footer>
-        <a href="http://www.allenmistake.top">
+        <a href="https://allenmistake.top">
             <img src="/img/avatar.jpg" alt="weitanori">
             weitanori
         </a>
@@ -226,7 +232,7 @@
 
         <div class="post-footer">
             
-	<ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/其他/">其他</a></li></ul>
+	<ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%85%B6%E4%BB%96/" rel="tag">其他</a></li></ul>
 
 
             
@@ -236,7 +242,7 @@
 <div class="page-share" id="pageShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2018/11/18/jekyllskill/&title=《Jekyll&latex使用技巧》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2018/11/18/jekyllskill/&title=《Jekyll&latex使用技巧》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -246,22 +252,22 @@
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2018/11/18/jekyllskill/&title=《Jekyll&latex使用技巧》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2018/11/18/jekyllskill/&title=《Jekyll&latex使用技巧》 — AllenMistake的小屋&source=首先，在jekyll中双花括号是由其自身含义的，如果你不是因为jekyll而编写的双花括号， 需要加入下面语句 这两行代码的意思就是让中间的代码块不翻译成je…" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2018/11/18/jekyllskill/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2018/11/18/jekyllskill/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Jekyll&latex使用技巧》 — AllenMistake的小屋&url=http://www.allenmistake.top/2018/11/18/jekyllskill/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Jekyll&latex使用技巧》 — AllenMistake的小屋&url=https://allenmistake.top/2018/11/18/jekyllskill/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2018/11/18/jekyllskill/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2018/11/18/jekyllskill/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -321,29 +327,7 @@
 
 
 
-<section class="comments" id="comments">
-    <div id="gitalk-container"></div>
-    <link rel="stylesheet" href="https://unpkg.com/gitalk/dist/gitalk.css">
-    <script src="https://unpkg.com/gitalk/dist/gitalk.min.js"></script>
-    <script>
-        var id = location.pathname
-        if (location.pathname.length > 50) {
-          id = location.pathname.replace(/\/\d+\/\d+\/\d+\//, '').replace('/', '').substring(0, 50)
-        }
-        const gitalk = new Gitalk({
-          clientID: 'f2e7170563443c9d6dc6',
-          clientSecret: '4ea243a5d42f28c1df908257b38c4af96d0ff1cf',
-          repo: 'allenmistake.github.io',
-          owner: 'allenmistake',
-          admin: ['allenmistake'],
-          id: id,      // Ensure uniqueness and length less than 50
-          title: document.title.split('|')[0],
-          distractionFreeMode: false  // Facebook-like distraction free mode
-        })
-
-        gitalk.render('gitalk-container')
-    </script>
-</section>
+<section class="comments" id="comments"><a class="post-more" target="_blank" rel="noopener noreferrer" href="https://github.com/AllenMistake/allenmistake.github.io/issues/new?title=Jekyll%26latex%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7&amp;body=https%3A%2F%2Fallenmistake.top%2F2018%2F11%2F18%2Fjekyllskill%2F%0A%0A">在 GitHub 查看或参与讨论 ↗</a></section>
 
 
 
@@ -371,14 +355,14 @@
             
                 <span><a href="/atom.xml" target="_blank" class="rss" title="rss"><i class="icon icon-lg icon-rss"></i></a></span>
             
-            <span>博客内容遵循 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
+            <span>博客内容遵循 <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
         </p>
     </div>
     <div class="bottom">
         <p><span>weitanori &copy; 2015 - 2026</span>
             <span>
                 
-                Power by <a href="http://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
+                Power by <a href="https://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
             </span>
         </p>
     </div>
@@ -393,7 +377,7 @@
 <div class="global-share" id="globalShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2018/11/18/jekyllskill/&title=《Jekyll&latex使用技巧》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2018/11/18/jekyllskill/&title=《Jekyll&latex使用技巧》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -403,22 +387,22 @@
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2018/11/18/jekyllskill/&title=《Jekyll&latex使用技巧》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2018/11/18/jekyllskill/&title=《Jekyll&latex使用技巧》 — AllenMistake的小屋&source=首先，在jekyll中双花括号是由其自身含义的，如果你不是因为jekyll而编写的双花括号， 需要加入下面语句 这两行代码的意思就是让中间的代码块不翻译成je…" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2018/11/18/jekyllskill/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2018/11/18/jekyllskill/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Jekyll&latex使用技巧》 — AllenMistake的小屋&url=http://www.allenmistake.top/2018/11/18/jekyllskill/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Jekyll&latex使用技巧》 — AllenMistake的小屋&url=https://allenmistake.top/2018/11/18/jekyllskill/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2018/11/18/jekyllskill/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2018/11/18/jekyllskill/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -429,20 +413,20 @@
 <div class="page-modal wx-share" id="wxShare">
     <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
     <p>扫一扫，分享到微信</p>
-    <img src="//api.qrserver.com/v1/create-qr-code/?data=http://www.allenmistake.top/2018/11/18/jekyllskill/" alt="微信分享二维码">
+    <img src="//api.qrserver.com/v1/create-qr-code/?data=https://allenmistake.top/2018/11/18/jekyllskill/" alt="微信分享二维码">
 </div>
 
 
 
 
-    <script src="//cdn.bootcss.com/node-waves/0.7.4/waves.min.js"></script>
+    <script src="/js/waves.min.js"></script>
 <script>
 var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 </script>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/main.min.js"></script>
+<script src="/js/main.min.js?v=1.7.2"></script>
 
 
 <div class="search-panel" id="search-panel">
@@ -462,7 +446,7 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 </li>
 </template>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/search.min.js" async></script>
+<script src="/js/search.min.js?v=1.7.2" async></script>
 
 
 
@@ -490,7 +474,7 @@ MathJax.Hub.Queue(function() {
 
 
 
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
 
 

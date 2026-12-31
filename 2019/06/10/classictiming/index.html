@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     
 
     
@@ -18,6 +18,8 @@
     
     
     
+    <link rel="canonical" href="https://allenmistake.top/2019/06/10/classictiming/">
+    
     
     <title>经典定时同步算法与训练序列设计 | AllenMistake的小屋 | The world changed so fast，Update everyday！</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -26,34 +28,34 @@
     
     
     <meta name="keywords" content="定时同步">
-    <meta name="description" content="S&amp;amp;C算法S&amp;amp;C 算法是 Schimidl&amp;amp;Cox 同步算法的简称，是一种基于训练序列的同步估计算法，它是由 Schimidl 和 Cox 提出的。它是最经典的一种基于训练序列的同步估计算法，后续的 Minn 算法和 Park 算法都在它基础上做改进的。 S&amp;amp;C 算法的训练序列的结构图如图 3-2 所示。">
-<meta name="keywords" content="定时同步">
+    <meta name="description" content="S&amp;C 算法是 Schimidl&amp;Cox 同步算法的简称，是一种基于训练序列的同步估计算法，它是由 Schimidl 和 Cox 提出的。它是最经典的一种基于训练序列的同步估计算法，后续的 Minn 算法和 Park 算法都在它基础上做改进的。 S&amp;C 算法的训练序列的结构图如图 3-2 所示。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="经典定时同步算法与训练序列设计">
-<meta property="og:url" content="http://www.allenmistake.top/2019/06/10/classictiming/index.html">
+<meta property="og:url" content="https://allenmistake.top/2019/06/10/classictiming/index.html">
 <meta property="og:site_name" content="AllenMistake的小屋">
-<meta property="og:description" content="S&amp;amp;C算法S&amp;amp;C 算法是 Schimidl&amp;amp;Cox 同步算法的简称，是一种基于训练序列的同步估计算法，它是由 Schimidl 和 Cox 提出的。它是最经典的一种基于训练序列的同步估计算法，后续的 Minn 算法和 Park 算法都在它基础上做改进的。 S&amp;amp;C 算法的训练序列的结构图如图 3-2 所示。">
-<meta property="og:locale" content="zh-CN">
-<meta property="og:image" content="http://www.allenmistake.top/2019/06/10/classictiming/sc.png">
-<meta property="og:image" content="http://www.allenmistake.top/2019/06/10/classictiming/minn.png">
-<meta property="og:image" content="http://www.allenmistake.top/2019/06/10/classictiming/park.png">
-<meta property="og:image" content="http://www.allenmistake.top/2019/06/10/classictiming/process.png">
-<meta property="og:updated_time" content="2019-06-10T07:03:40.000Z">
+<meta property="og:description" content="S&amp;C 算法是 Schimidl&amp;Cox 同步算法的简称，是一种基于训练序列的同步估计算法，它是由 Schimidl 和 Cox 提出的。它是最经典的一种基于训练序列的同步估计算法，后续的 Minn 算法和 Park 算法都在它基础上做改进的。 S&amp;C 算法的训练序列的结构图如图 3-2 所示。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://allenmistake.top/2019/06/10/classictiming/sc.png">
+<meta property="og:image" content="https://allenmistake.top/2019/06/10/classictiming/minn.png">
+<meta property="og:image" content="https://allenmistake.top/2019/06/10/classictiming/park.png">
+<meta property="og:image" content="https://allenmistake.top/2019/06/10/classictiming/process.png">
+<meta property="article:published_time" content="2019-06-10T00:58:27.000Z">
+<meta property="article:modified_time" content="2019-06-10T07:03:40.000Z">
+<meta property="article:author" content="weitanori">
+<meta property="article:tag" content="定时同步">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="经典定时同步算法与训练序列设计">
-<meta name="twitter:description" content="S&amp;amp;C算法S&amp;amp;C 算法是 Schimidl&amp;amp;Cox 同步算法的简称，是一种基于训练序列的同步估计算法，它是由 Schimidl 和 Cox 提出的。它是最经典的一种基于训练序列的同步估计算法，后续的 Minn 算法和 Park 算法都在它基础上做改进的。 S&amp;amp;C 算法的训练序列的结构图如图 3-2 所示。">
-<meta name="twitter:image" content="http://www.allenmistake.top/2019/06/10/classictiming/sc.png">
+<meta name="twitter:image" content="https://allenmistake.top/2019/06/10/classictiming/sc.png">
     
         <link rel="alternate" type="application/atom+xml" title="AllenMistake的小屋" href="/atom.xml">
     
     <link rel="shortcut icon" href="/img/favicon.ico">
-    <link rel="stylesheet" href="//unpkg.com/hexo-theme-material-indigo@latest/css/style.css">
+    <link rel="stylesheet" href="/css/style.css?v=1.7.2">
     <script>window.lazyScripts=[]</script>
 
     <!-- custom head -->
     
 
-</head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -108,7 +110,7 @@
             <li class="waves-block waves-effect">
               <a href="https://github.com/AllenMistake" target="_blank" >
                 <i class="icon icon-lg icon-github"></i>
-                Github
+                github
               </a>
             </li>
         
@@ -153,7 +155,7 @@
 </time>
 
 
-	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/通信/">通信</a></li></ul>
+	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E9%80%9A%E4%BF%A1/">通信</a></li></ul>
 
             
         </h5>
@@ -170,7 +172,7 @@
     <aside class="post-widget">
         <nav class="post-toc-wrap post-toc-shrink" id="post-toc">
             <h4>TOC</h4>
-            <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#S-amp-C算法"><span class="post-toc-number">1.</span> <span class="post-toc-text">S&amp;C算法</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#Minn-算法"><span class="post-toc-number">2.</span> <span class="post-toc-text">Minn 算法</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#Park-算法"><span class="post-toc-number">3.</span> <span class="post-toc-text">Park 算法</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#三种算法效果"><span class="post-toc-number">4.</span> <span class="post-toc-text">三种算法效果</span></a></li></ol>
+            <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#S-C%E7%AE%97%E6%B3%95"><span class="post-toc-number">1.</span> <span class="post-toc-text">S&amp;C算法</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#Minn-%E7%AE%97%E6%B3%95"><span class="post-toc-number">2.</span> <span class="post-toc-text">Minn 算法</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#Park-%E7%AE%97%E6%B3%95"><span class="post-toc-number">3.</span> <span class="post-toc-text">Park 算法</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E4%B8%89%E7%A7%8D%E7%AE%97%E6%B3%95%E6%95%88%E6%9E%9C"><span class="post-toc-number">4.</span> <span class="post-toc-text">三种算法效果</span></a></li></ol>
         </nav>
     </aside>
 
@@ -184,7 +186,7 @@
             <time class="post-time" title="2019-06-10 08:58:27" datetime="2019-06-10T00:58:27.000Z"  itemprop="datePublished">2019-06-10</time>
 
             
-	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/通信/">通信</a></li></ul>
+	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E9%80%9A%E4%BF%A1/">通信</a></li></ul>
 
 
 
@@ -196,54 +198,30 @@
 
         </div>
         <div class="post-content" id="post-content" itemprop="postContent">
-            <h2 id="S-amp-C算法"><a href="#S-amp-C算法" class="headerlink" title="S&amp;C算法"></a>S&amp;C算法</h2><p>S&amp;C 算法是 Schimidl&amp;Cox 同步算法的简称，是一种基于训练序列的同步估计算法，它是由 Schimidl 和 Cox 提出的。它是最经典的一种基于训练序列的同步估计算法，后续的 Minn 算法和 Park 算法都在它基础上做改进的。 S&amp;C 算法的训练序列的结构图如图 3-2 所示。</p>
-<figure class="image-bubble">
-                <div class="img-lightbox">
-                    <div class="overlay"></div>
-                    <img src="sc.png" alt="S&C训练序列结构图" title>
-                </div>
-                <div class="image-caption">S&C训练序列结构图</div>
-            </figure>
-<p>如图 3-2 所示，训练序列 1 由两个长度为 N/ 2 训练序列 A 组成，这两个 A 是完全一样的序列；训练序列 2 由长度为 N 的训练序列 B 组成。训练序列 1 通常是用来完成符号定时估计和小数倍载波偏移估计。训练序列 1 的 N 个子载波的频域特性表现为，在偶数子载波上放置一个长度为 N/ 2 的1PN 序列，在奇数子载波上全部置零，然后进行 N 点的 IFFT 变换，就能够创造出前后 N/2 个点值一样的训练序列 1。具体实现的时候，可以使用 N/2 个点的 PN 序列，进行 IFFT 之后，得到序列 A，把 A 重复放置一次就能得到训练序列 1。训练序列 2 通常是和训练序列 1一起来完成整数倍载波偏移估计的。训练序列 2 的 N 个子载波的频域特性表现为，在奇数子载波上放置一个长度为 N/ 2 的其他序列，在偶数子载波上放置一个长度为 N/ 2 的2PN 序列，然后进行 N 点的 IFFT 变换，就可以得到训练序列 2，其中，2PN 序列与1PN 序列的有一个差分关系，如下式所示，</p>
-<p>$v(k)=\frac{P N_{2}(k)}{P N_{1}(k)} \qquad k=1,2, \cdots N / 2$</p>
+            <h2 id="S-C算法"><a href="#S-C算法" class="headerlink" title="S&amp;C算法"></a>S&amp;C算法</h2><p>S&amp;C 算法是 Schimidl&amp;Cox 同步算法的简称，是一种基于训练序列的同步估计算法，它是由 Schimidl 和 Cox 提出的。它是最经典的一种基于训练序列的同步估计算法，后续的 Minn 算法和 Park 算法都在它基础上做改进的。 S&amp;C 算法的训练序列的结构图如图 3-2 所示。</p>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/06/10/classictiming/sc.png" alt="S&amp;C训练序列结构图"></div><div class="image-caption">S&amp;C训练序列结构图</div></figure>
+<p>如图 3-2 所示，训练序列 1 由两个长度为 N&#x2F; 2 训练序列 A 组成，这两个 A 是完全一样的序列；训练序列 2 由长度为 N 的训练序列 B 组成。训练序列 1 通常是用来完成符号定时估计和小数倍载波偏移估计。训练序列 1 的 N 个子载波的频域特性表现为，在偶数子载波上放置一个长度为 N&#x2F; 2 的1PN 序列，在奇数子载波上全部置零，然后进行 N 点的 IFFT 变换，就能够创造出前后 N&#x2F;2 个点值一样的训练序列 1。具体实现的时候，可以使用 N&#x2F;2 个点的 PN 序列，进行 IFFT 之后，得到序列 A，把 A 重复放置一次就能得到训练序列 1。训练序列 2 通常是和训练序列 1一起来完成整数倍载波偏移估计的。训练序列 2 的 N 个子载波的频域特性表现为，在奇数子载波上放置一个长度为 N&#x2F; 2 的其他序列，在偶数子载波上放置一个长度为 N&#x2F; 2 的2PN 序列，然后进行 N 点的 IFFT 变换，就可以得到训练序列 2，其中，2PN 序列与1PN 序列的有一个差分关系，如下式所示，</p>
+<p>$v(k)&#x3D;\frac{P N_{2}(k)}{P N_{1}(k)} \qquad k&#x3D;1,2, \cdots N &#x2F; 2$</p>
 <p>从训练序列 1 的第一个采样值开始，将前后对应的数据共轭相乘相加，可以得到相关函数，如下式所示：</p>
-<p>$P(d)=\sum_{n=0}^{N / 2-1} r^{*}(d+n) r(d+N / 2+n)$</p>
+<p>$P(d)&#x3D;\sum_{n&#x3D;0}^{N &#x2F; 2-1} r^{*}(d+n) r(d+N &#x2F; 2+n)$</p>
 <p>式中 d 表示估计到的滑动窗的起始位置，理想位置就是第一个采样点。峰值会受到 CP 的干扰，进而出现一个平台，我们一般把它称为<strong>平台效应</strong>。下式表示滑动窗内的信号能量：</p>
-<p>$R(d)=\sum_{n=0}^{N / 2-1}|r(d+n+N / 2)|^{2}$</p>
+<p>$R(d)&#x3D;\sum_{n&#x3D;0}^{N &#x2F; 2-1}|r(d+n+N &#x2F; 2)|^{2}$</p>
 <p>归一化后的定时测度函数可定义为</p>
-<p>$M(d)=\frac{|P(d)|^{2}}{R^{2}(d)}$</p>
+<p>$M(d)&#x3D;\frac{|P(d)|^{2}}{R^{2}(d)}$</p>
 <p>使得 $M(d)$ 取得最大值的 d 就是估计出的符号起始位置，一般把这个位置记为 $\hat{d}$ ，如下式所示：</p>
-<p>$\hat{d}=\arg \max (M(d))$</p>
-<h2 id="Minn-算法"><a href="#Minn-算法" class="headerlink" title="Minn 算法"></a>Minn 算法</h2><figure class="image-bubble">
-                <div class="img-lightbox">
-                    <div class="overlay"></div>
-                    <img src="minn.png" alt="Minn算法训练序列结构图" title>
-                </div>
-                <div class="image-caption">Minn算法训练序列结构图</div>
-            </figure>
+<p>$\hat{d}&#x3D;\arg \max (M(d))$</p>
+<h2 id="Minn-算法"><a href="#Minn-算法" class="headerlink" title="Minn 算法"></a>Minn 算法</h2><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/06/10/classictiming/minn.png" alt="Minn算法训练序列结构图"></div><div class="image-caption">Minn算法训练序列结构图</div></figure>
 <p>从图 3-4 中可以看到，Minn 算法由 4 个训练符号构成，第一个和第二个训练符号都是 A，第三个和第四个训练符号都是 -A，其中，A 和 -A 互为相反数，A 是由伪随机 PN 序列进行 IFFT 之后得到的。 Minn 算法的运算过程和 S&amp;C 算法的运算过程基本一致，只是由于训练序列结构的改变，导致了相关函数和能量函数也一起发生了变化，具体变化如下式所示：</p>
-<p>$P(d)=\sum_{k=0}^{1} \sum_{m=0}^{N / 4-1} r^{*}\left(d+\frac{N \cdot k}{2}+m\right) \cdot r\left(d+\frac{N \cdot k}{2}+m+\frac{N}{4}\right)$</p>
-<p>$R(d)=\sum_{k=0}^{1} \sum_{m=0}^{N / 4-1}\left|r\left(d+\frac{N \cdot k}{2}+m+\frac{N}{4}\right)\right|^{2}$</p>
-<p>$M(d)=\frac{|P(d)|^{2}}{R^{2}(d)}$</p>
-<h2 id="Park-算法"><a href="#Park-算法" class="headerlink" title="Park 算法"></a>Park 算法</h2><figure class="image-bubble">
-                <div class="img-lightbox">
-                    <div class="overlay"></div>
-                    <img src="park.png" alt="Park算法训练序列结构图" title>
-                </div>
-                <div class="image-caption">Park算法训练序列结构图</div>
-            </figure>
-<p>从图 3-5 中可以看出一个 Park 算法的训练序列由四个训练符号构成的。其中 A 是由长度为 N/4 的伪随机 PN 序列经过 IFFT 得到的，B 是 A 的逆向排列，A*是A 的共轭，B*是 B 的共轭。 Park 算法的相关函数，能量函数和定时测度函数定义为：</p>
-<p>$P(d)=\sum_{k=0}^{N / 2-1} r(d+k) \cdot r(d-k-1)$</p>
-<p>$R(d)=\sum_{k=0}^{N / 2-1}|r(d+k)|^{2}$</p>
-<p>$M(d)=\frac{|P(d)|^{2}}{R^{2}(d)}$</p>
+<p>$P(d)&#x3D;\sum_{k&#x3D;0}^{1} \sum_{m&#x3D;0}^{N &#x2F; 4-1} r^{*}\left(d+\frac{N \cdot k}{2}+m\right) \cdot r\left(d+\frac{N \cdot k}{2}+m+\frac{N}{4}\right)$</p>
+<p>$R(d)&#x3D;\sum_{k&#x3D;0}^{1} \sum_{m&#x3D;0}^{N &#x2F; 4-1}\left|r\left(d+\frac{N \cdot k}{2}+m+\frac{N}{4}\right)\right|^{2}$</p>
+<p>$M(d)&#x3D;\frac{|P(d)|^{2}}{R^{2}(d)}$</p>
+<h2 id="Park-算法"><a href="#Park-算法" class="headerlink" title="Park 算法"></a>Park 算法</h2><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/06/10/classictiming/park.png" alt="Park算法训练序列结构图"></div><div class="image-caption">Park算法训练序列结构图</div></figure>
+<p>从图 3-5 中可以看出一个 Park 算法的训练序列由四个训练符号构成的。其中 A 是由长度为 N&#x2F;4 的伪随机 PN 序列经过 IFFT 得到的，B 是 A 的逆向排列，A*是A 的共轭，B*是 B 的共轭。 Park 算法的相关函数，能量函数和定时测度函数定义为：</p>
+<p>$P(d)&#x3D;\sum_{k&#x3D;0}^{N &#x2F; 2-1} r(d+k) \cdot r(d-k-1)$</p>
+<p>$R(d)&#x3D;\sum_{k&#x3D;0}^{N &#x2F; 2-1}|r(d+k)|^{2}$</p>
+<p>$M(d)&#x3D;\frac{|P(d)|^{2}}{R^{2}(d)}$</p>
 <p>Park 算法的训练序列虽然前后也是对称的，但是并没有利用前后对称这一特性，而是利用了训练序列中心共轭对称这个更难得的性质。从中间两个值向两边依次进行相关运算，才能够达到唯一的相关峰值，排除 CP 的干扰。而且使得归一化后的符号定时测度函数 $M(\hat{d})$ 达到最大的 $\hat{d}$ 对应的并不是 FFT 窗开始的位置，而是训练序列的中点。Park 算法的相关函数的运算过程如图 3-6 所示，</p>
-<figure class="image-bubble">
-                <div class="img-lightbox">
-                    <div class="overlay"></div>
-                    <img src="process.png" alt="Park相关函数运算过程" title>
-                </div>
-                <div class="image-caption">Park相关函数运算过程</div>
-            </figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/06/10/classictiming/process.png" alt="Park相关函数运算过程"></div><div class="image-caption">Park相关函数运算过程</div></figure>
 <h2 id="三种算法效果"><a href="#三种算法效果" class="headerlink" title="三种算法效果"></a>三种算法效果</h2><p>以上这三种方法在AWGN信道下表现良好<br>对于 S&amp;C 算法，S&amp;C 算法在各种信道下，在找出理想的 FFT 窗附近都存在着一个“平台”。<br>对于 Minn 算法和 Park 算法，在 ETU 信道（一种多径干扰模型）下，随着多径衰落、时延和频偏的增加，定时测度函数峰值被削弱，且幅度变化较大，也有可能出现“双峰”的情况，造成定时同步判断的错误。</p>
 
         </div>
@@ -254,12 +232,12 @@
         
 
         
-        让我们一起加油啊！本文链接：<a href="/2019/06/10/classictiming/" target="_blank" rel="external">http://www.allenmistake.top/2019/06/10/classictiming/</a>
+        让我们一起加油啊！本文链接：<a href="https://allenmistake.top/2019/06/10/classictiming/" target="_blank" rel="external noopener">https://allenmistake.top/2019/06/10/classictiming/</a>
         
     </div>
     
     <footer>
-        <a href="http://www.allenmistake.top">
+        <a href="https://allenmistake.top">
             <img src="/img/avatar.jpg" alt="weitanori">
             weitanori
         </a>
@@ -271,7 +249,7 @@
 
         <div class="post-footer">
             
-	<ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/定时同步/">定时同步</a></li></ul>
+	<ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%AE%9A%E6%97%B6%E5%90%8C%E6%AD%A5/" rel="tag">定时同步</a></li></ul>
 
 
             
@@ -281,7 +259,7 @@
 <div class="page-share" id="pageShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2019/06/10/classictiming/&title=《经典定时同步算法与训练序列设计》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2019/06/10/classictiming/&title=《经典定时同步算法与训练序列设计》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -291,22 +269,22 @@
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2019/06/10/classictiming/&title=《经典定时同步算法与训练序列设计》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2019/06/10/classictiming/&title=《经典定时同步算法与训练序列设计》 — AllenMistake的小屋&source=S&C 算法是 Schimidl&Cox 同步算法的简称，是一种基于训练序列的同步估计算法，它是由 Schimidl 和 Cox 提出的。" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2019/06/10/classictiming/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2019/06/10/classictiming/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《经典定时同步算法与训练序列设计》 — AllenMistake的小屋&url=http://www.allenmistake.top/2019/06/10/classictiming/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《经典定时同步算法与训练序列设计》 — AllenMistake的小屋&url=https://allenmistake.top/2019/06/10/classictiming/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2019/06/10/classictiming/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2019/06/10/classictiming/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -366,29 +344,7 @@
 
 
 
-<section class="comments" id="comments">
-    <div id="gitalk-container"></div>
-    <link rel="stylesheet" href="https://unpkg.com/gitalk/dist/gitalk.css">
-    <script src="https://unpkg.com/gitalk/dist/gitalk.min.js"></script>
-    <script>
-        var id = location.pathname
-        if (location.pathname.length > 50) {
-          id = location.pathname.replace(/\/\d+\/\d+\/\d+\//, '').replace('/', '').substring(0, 50)
-        }
-        const gitalk = new Gitalk({
-          clientID: 'f2e7170563443c9d6dc6',
-          clientSecret: '4ea243a5d42f28c1df908257b38c4af96d0ff1cf',
-          repo: 'allenmistake.github.io',
-          owner: 'allenmistake',
-          admin: ['allenmistake'],
-          id: id,      // Ensure uniqueness and length less than 50
-          title: document.title.split('|')[0],
-          distractionFreeMode: false  // Facebook-like distraction free mode
-        })
-
-        gitalk.render('gitalk-container')
-    </script>
-</section>
+<section class="comments" id="comments"><a class="post-more" target="_blank" rel="noopener noreferrer" href="https://github.com/AllenMistake/allenmistake.github.io/issues/7">在 GitHub 查看或参与讨论 ↗</a></section>
 
 
 
@@ -416,14 +372,14 @@
             
                 <span><a href="/atom.xml" target="_blank" class="rss" title="rss"><i class="icon icon-lg icon-rss"></i></a></span>
             
-            <span>博客内容遵循 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
+            <span>博客内容遵循 <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
         </p>
     </div>
     <div class="bottom">
         <p><span>weitanori &copy; 2015 - 2026</span>
             <span>
                 
-                Power by <a href="http://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
+                Power by <a href="https://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
             </span>
         </p>
     </div>
@@ -438,7 +394,7 @@
 <div class="global-share" id="globalShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2019/06/10/classictiming/&title=《经典定时同步算法与训练序列设计》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2019/06/10/classictiming/&title=《经典定时同步算法与训练序列设计》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -448,22 +404,22 @@
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2019/06/10/classictiming/&title=《经典定时同步算法与训练序列设计》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2019/06/10/classictiming/&title=《经典定时同步算法与训练序列设计》 — AllenMistake的小屋&source=S&C 算法是 Schimidl&Cox 同步算法的简称，是一种基于训练序列的同步估计算法，它是由 Schimidl 和 Cox 提出的。" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2019/06/10/classictiming/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2019/06/10/classictiming/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《经典定时同步算法与训练序列设计》 — AllenMistake的小屋&url=http://www.allenmistake.top/2019/06/10/classictiming/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《经典定时同步算法与训练序列设计》 — AllenMistake的小屋&url=https://allenmistake.top/2019/06/10/classictiming/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2019/06/10/classictiming/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2019/06/10/classictiming/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -474,20 +430,20 @@
 <div class="page-modal wx-share" id="wxShare">
     <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
     <p>扫一扫，分享到微信</p>
-    <img src="//api.qrserver.com/v1/create-qr-code/?data=http://www.allenmistake.top/2019/06/10/classictiming/" alt="微信分享二维码">
+    <img src="//api.qrserver.com/v1/create-qr-code/?data=https://allenmistake.top/2019/06/10/classictiming/" alt="微信分享二维码">
 </div>
 
 
 
 
-    <script src="//cdn.bootcss.com/node-waves/0.7.4/waves.min.js"></script>
+    <script src="/js/waves.min.js"></script>
 <script>
 var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 </script>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/main.min.js"></script>
+<script src="/js/main.min.js?v=1.7.2"></script>
 
 
 <div class="search-panel" id="search-panel">
@@ -507,7 +463,7 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 </li>
 </template>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/search.min.js" async></script>
+<script src="/js/search.min.js?v=1.7.2" async></script>
 
 
 
@@ -535,7 +491,7 @@ MathJax.Hub.Queue(function() {
 
 
 
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
 
 

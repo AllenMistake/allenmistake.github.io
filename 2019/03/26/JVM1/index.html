@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     
 
     
@@ -18,6 +18,8 @@
     
     
     
+    <link rel="canonical" href="https://allenmistake.top/2019/03/26/JVM1/">
+    
     
     <title>Java日常学习总结JVM之垃圾收集器与内存分配策略 | AllenMistake的小屋 | The world changed so fast，Update everyday！</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -26,32 +28,32 @@
     
     
     <meta name="keywords" content="JVM">
-    <meta name="description" content="JVM经典内存布局              内存布局这一块很重要，要着重看！（在JVM这本书里面有更详细的介绍）  方法区（公有）：  用户存储已被虚拟机加载的类信息，常量，静态常量，即时编译器编译后的代码等数据">
-<meta name="keywords" content="JVM">
+    <meta name="description" content="这一块很重要，要着重看！（在JVM这本书里面有更详细的介绍） 方法区（公有）： 用户存储已被虚拟机加载的类信息，常量，静态常量，即时编译器编译后的代码等数据。 其中包含常量池：用户存放编译器生成的各种字面量和符号引用。 堆（公有）： 是JVM所管理的内存中最大的一块。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Java日常学习总结JVM之垃圾收集器与内存分配策略">
-<meta property="og:url" content="http://www.allenmistake.top/2019/03/26/JVM1/index.html">
+<meta property="og:url" content="https://allenmistake.top/2019/03/26/JVM1/index.html">
 <meta property="og:site_name" content="AllenMistake的小屋">
-<meta property="og:description" content="JVM经典内存布局              内存布局这一块很重要，要着重看！（在JVM这本书里面有更详细的介绍）  方法区（公有）：  用户存储已被虚拟机加载的类信息，常量，静态常量，即时编译器编译后的代码等数据">
-<meta property="og:locale" content="zh-CN">
-<meta property="og:image" content="http://www.allenmistake.top/2019/03/26/JVM1/JVM内存布局.png">
-<meta property="og:image" content="http://www.allenmistake.top/2019/03/26/JVM1/JVM年代.png">
-<meta property="og:updated_time" content="2019-12-26T07:20:02.000Z">
+<meta property="og:description" content="这一块很重要，要着重看！（在JVM这本书里面有更详细的介绍） 方法区（公有）： 用户存储已被虚拟机加载的类信息，常量，静态常量，即时编译器编译后的代码等数据。 其中包含常量池：用户存放编译器生成的各种字面量和符号引用。 堆（公有）： 是JVM所管理的内存中最大的一块。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://allenmistake.top/2019/03/26/JVM1/JVM%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80.png">
+<meta property="og:image" content="https://allenmistake.top/2019/03/26/JVM1/JVM%E5%B9%B4%E4%BB%A3.png">
+<meta property="article:published_time" content="2019-03-26T03:17:05.000Z">
+<meta property="article:modified_time" content="2019-12-26T07:20:02.000Z">
+<meta property="article:author" content="weitanori">
+<meta property="article:tag" content="JVM">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Java日常学习总结JVM之垃圾收集器与内存分配策略">
-<meta name="twitter:description" content="JVM经典内存布局              内存布局这一块很重要，要着重看！（在JVM这本书里面有更详细的介绍）  方法区（公有）：  用户存储已被虚拟机加载的类信息，常量，静态常量，即时编译器编译后的代码等数据">
-<meta name="twitter:image" content="http://www.allenmistake.top/2019/03/26/JVM1/JVM内存布局.png">
+<meta name="twitter:image" content="https://allenmistake.top/2019/03/26/JVM1/JVM%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80.png">
     
         <link rel="alternate" type="application/atom+xml" title="AllenMistake的小屋" href="/atom.xml">
     
     <link rel="shortcut icon" href="/img/favicon.ico">
-    <link rel="stylesheet" href="//unpkg.com/hexo-theme-material-indigo@latest/css/style.css">
+    <link rel="stylesheet" href="/css/style.css?v=1.7.2">
     <script>window.lazyScripts=[]</script>
 
     <!-- custom head -->
     
 
-</head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -106,7 +108,7 @@
             <li class="waves-block waves-effect">
               <a href="https://github.com/AllenMistake" target="_blank" >
                 <i class="icon icon-lg icon-github"></i>
-                Github
+                github
               </a>
             </li>
         
@@ -168,7 +170,7 @@
     <aside class="post-widget">
         <nav class="post-toc-wrap post-toc-shrink" id="post-toc">
             <h4>TOC</h4>
-            <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#内存布局"><span class="post-toc-number">1.</span> <span class="post-toc-text">内存布局</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#对象已死？"><span class="post-toc-number">2.</span> <span class="post-toc-text">对象已死？</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#引用计数器"><span class="post-toc-number">2.1.</span> <span class="post-toc-text">引用计数器</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#可达性分析算法"><span class="post-toc-number">2.2.</span> <span class="post-toc-text">可达性分析算法</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#引用再划分"><span class="post-toc-number">2.3.</span> <span class="post-toc-text">引用再划分</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#垃圾回收算法"><span class="post-toc-number">3.</span> <span class="post-toc-text">垃圾回收算法</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#标记-清除算法"><span class="post-toc-number">3.1.</span> <span class="post-toc-text">标记-清除算法</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#复制算法"><span class="post-toc-number">3.2.</span> <span class="post-toc-text">复制算法</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#标记-整理算法"><span class="post-toc-number">3.3.</span> <span class="post-toc-text">标记-整理算法</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#分代收集算法"><span class="post-toc-number">3.4.</span> <span class="post-toc-text">分代收集算法</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#垃圾回收机制知识点"><span class="post-toc-number">4.</span> <span class="post-toc-text">垃圾回收机制知识点</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#JVM中的年代"><span class="post-toc-number">4.1.</span> <span class="post-toc-text">JVM中的年代</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#不同年代的GC"><span class="post-toc-number">4.2.</span> <span class="post-toc-text">不同年代的GC</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#空间分配担保"><span class="post-toc-number">4.3.</span> <span class="post-toc-text">空间分配担保</span></a></li></ol></li></ol>
+            <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80"><span class="post-toc-number">1.</span> <span class="post-toc-text">内存布局</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%AF%B9%E8%B1%A1%E5%B7%B2%E6%AD%BB%EF%BC%9F"><span class="post-toc-number">2.</span> <span class="post-toc-text">对象已死？</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E5%BC%95%E7%94%A8%E8%AE%A1%E6%95%B0%E5%99%A8"><span class="post-toc-number">2.1.</span> <span class="post-toc-text">引用计数器</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E5%8F%AF%E8%BE%BE%E6%80%A7%E5%88%86%E6%9E%90%E7%AE%97%E6%B3%95"><span class="post-toc-number">2.2.</span> <span class="post-toc-text">可达性分析算法</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E5%BC%95%E7%94%A8%E5%86%8D%E5%88%92%E5%88%86"><span class="post-toc-number">2.3.</span> <span class="post-toc-text">引用再划分</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6%E7%AE%97%E6%B3%95"><span class="post-toc-number">3.</span> <span class="post-toc-text">垃圾回收算法</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E6%A0%87%E8%AE%B0-%E6%B8%85%E9%99%A4%E7%AE%97%E6%B3%95"><span class="post-toc-number">3.1.</span> <span class="post-toc-text">标记-清除算法</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E5%A4%8D%E5%88%B6%E7%AE%97%E6%B3%95"><span class="post-toc-number">3.2.</span> <span class="post-toc-text">复制算法</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E6%A0%87%E8%AE%B0-%E6%95%B4%E7%90%86%E7%AE%97%E6%B3%95"><span class="post-toc-number">3.3.</span> <span class="post-toc-text">标记-整理算法</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E5%88%86%E4%BB%A3%E6%94%B6%E9%9B%86%E7%AE%97%E6%B3%95"><span class="post-toc-number">3.4.</span> <span class="post-toc-text">分代收集算法</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%9E%83%E5%9C%BE%E5%9B%9E%E6%94%B6%E6%9C%BA%E5%88%B6%E7%9F%A5%E8%AF%86%E7%82%B9"><span class="post-toc-number">4.</span> <span class="post-toc-text">垃圾回收机制知识点</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#JVM%E4%B8%AD%E7%9A%84%E5%B9%B4%E4%BB%A3"><span class="post-toc-number">4.1.</span> <span class="post-toc-text">JVM中的年代</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E4%B8%8D%E5%90%8C%E5%B9%B4%E4%BB%A3%E7%9A%84GC"><span class="post-toc-number">4.2.</span> <span class="post-toc-text">不同年代的GC</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E7%A9%BA%E9%97%B4%E5%88%86%E9%85%8D%E6%8B%85%E4%BF%9D"><span class="post-toc-number">4.3.</span> <span class="post-toc-text">空间分配担保</span></a></li></ol></li></ol>
         </nav>
     </aside>
 
@@ -194,13 +196,7 @@
 
         </div>
         <div class="post-content" id="post-content" itemprop="postContent">
-            <figure class="image-bubble">
-                <div class="img-lightbox">
-                    <div class="overlay"></div>
-                    <img src="JVM内存布局.png" alt="JVM经典内存布局" title>
-                </div>
-                <div class="image-caption">JVM经典内存布局</div>
-            </figure>
+            <figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/03/26/JVM1/JVM%E5%86%85%E5%AD%98%E5%B8%83%E5%B1%80.png" alt="JVM经典内存布局"></div><div class="image-caption">JVM经典内存布局</div></figure>
 <h2 id="内存布局"><a href="#内存布局" class="headerlink" title="内存布局"></a>内存布局</h2><p>这一块很重要，要着重看！（在JVM这本书里面有更详细的介绍）</p>
 <ul>
 <li>方法区（公有）：<br>  用户存储已被虚拟机加载的<strong>类信息，常量，静态常量</strong>，即时编译器编译后的代码等数据。<br>  其中包含<strong>常量池</strong>：用户存放编译器生成的各种字面量和符号引用。</li>
@@ -234,7 +230,8 @@
 <p> 应用场景：弱应用同样可用于内存敏感的缓存。</p>
 </li>
 <li><p>虚引用<br> 特点：虚引用也叫幻象引用，通过 PhantomReference 类来实现。无法通过虚引用访问对象的任何属性或函数。幻象引用仅仅是提供了一种确保对象被 ﬁnalize 以后，做某些事情的机制。如果一个对象仅持有虚引用，那么它就和没有任何引用一样，在任何时候都可能被垃圾回收器回收。虚引用必须和引用队列 （ReferenceQueue）联合使用。当垃圾回收器准备回收一个对象时，如果发现它还有虚引用，就会在回收对象的内存之前，把这个虚引用加入到与之关联的引用队列中。</p>
- <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ReferenceQueue queue = <span class="keyword">new</span> ReferenceQueue ();</span><br><span class="line">PhantomReference pr = <span class="keyword">new</span> PhantomReference (object, queue);</span><br></pre></td></tr></table></figure>
+ <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">ReferenceQueue</span> <span class="variable">queue</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ReferenceQueue</span> ();</span><br><span class="line"><span class="type">PhantomReference</span> <span class="variable">pr</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">PhantomReference</span> (object, queue);</span><br></pre></td></tr></table></figure>
+
 <p> 程序可以通过判断引用队列中是否已经加入了虚引用，来了解被引用的对象是否将要被垃圾回收。如果程序发现某个虚引用已经被加入到引用队列，那么就可以在所引用的对象的内存被回收之前采取一些程序行动。</p>
 <p> <strong>应用场景</strong>：可用来跟踪对象被垃圾回收器回收的活动，当一个虚引用关联的对象被垃圾收集器回收之前会收到一条系统通知。</p>
 </li>
@@ -248,18 +245,12 @@
 <h3 id="标记-整理算法"><a href="#标记-整理算法" class="headerlink" title="标记-整理算法"></a>标记-整理算法</h3><p>复制收集算法在对象存活率较高时，就要进行较多的复制操作，效率就会变低。根据老年代的特点，提出了“标记-整理”算法。标记过程仍然与”标记-清除“算法一样，但后续步骤不是直接对可回收对象进行清理，而是让所有存活的对象都向一端移动，然后直接清理掉边界以外的内存。</p>
 <h3 id="分代收集算法"><a href="#分代收集算法" class="headerlink" title="分代收集算法"></a>分代收集算法</h3><p>一般是把Java堆分为新生代和老年代，这样就可以根据各个年代的特点采用最适当<br>的收集算法。<br>在<strong>新生代</strong>中，每次垃圾收集时都发现有大批对象死去，只有少量存活，那就选用复制算法。<br>在<strong>老年代</strong>中，因为对象存活率高、没有额外空间对它进行分配担保，就必须采用“标记-清除”或“标记-整理”算法来进行回收。</p>
 <h2 id="垃圾回收机制知识点"><a href="#垃圾回收机制知识点" class="headerlink" title="垃圾回收机制知识点"></a>垃圾回收机制知识点</h2><h3 id="JVM中的年代"><a href="#JVM中的年代" class="headerlink" title="JVM中的年代"></a>JVM中的年代</h3><p>JVM中分为年轻代（Young generation）和老年代(Tenured generation)。<br>HotSpot JVM把年轻代分为了三部分：1个Eden区和2个Survivor区（分别叫from和to）。</p>
-<figure class="image-bubble">
-                <div class="img-lightbox">
-                    <div class="overlay"></div>
-                    <img src="JVM年代.png" alt="JVM年代内存图" title>
-                </div>
-                <div class="image-caption">JVM年代内存图</div>
-            </figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/03/26/JVM1/JVM%E5%B9%B4%E4%BB%A3.png" alt="JVM年代内存图"></div><div class="image-caption">JVM年代内存图</div></figure>
 <p>一般情况下，新创建的对象都会被分配到 Eden 区(注意1：一些大对象特殊处理)，这些对象经过第一次Minor GC后，如果仍然存活，将会被移到 Survivor 区。对象在 Survivor 区中每熬过一次 Minor GC ，年龄就会增加 1 岁，当它的年龄增加到一定程度时，就会被移动到年老代中。因为年轻代中的对象基本都是朝生夕死的(80%以上)，所以在年轻代的垃圾回收算法使用的是复制算法，复制算法的基本思想就是将内存分为两块，每次只用其中一块，当这一块内存用完，就将还活着的对象复制到另外一块上面。复制算法不会产生内存碎片。</p>
 <p>在 GC 开始的时候，对象只会存在于Eden区和名为“From”的 Survivor 区，Survivor 区“To”是空的。紧接着进行GC，Eden区中所有存活的对象都会被复制到“To”，而在“From”区中，仍存活的对象会根据他们的年龄值来决定去向。年龄达到一定值(年龄阈值，可以通过 -XX:MaxTenuringThreshold 来设置)的对象会被移动到年老代中，没有达到阈值的对象会被复制到“To”区域。经过这次GC后，Eden区和From区已经被清空。这个时候，“From”和“To”会交换他们的角色，也就是新的“To”就是上次 GC 前的“From”，新的“From”就是上次GC前的“To”。不管怎样，都会保证名为To的Survivor区域是空的。Minor GC会一直重复这样的过程，直到“To”区被填满，“To”区被填满之后，会将所有对象移动到年老代中。</p>
 <p>![对象分配与简要GC流程图]</p>
 <p><strong>注意1</strong>：所谓大对象是指，需要大量连续内存空间的Java对象，最典型的大对象就是很长的字符串以及数组。</p>
-<h3 id="不同年代的GC"><a href="#不同年代的GC" class="headerlink" title="不同年代的GC"></a>不同年代的GC</h3><p><strong>新生代GC</strong>(Minor GC):指发生在新生代的垃圾收集动作，该动作非常频繁。<br><strong>老年代GC</strong>(Full GC/Major GC):指发生在老年代的垃圾收集动作，出现了Major GC，经常会伴<br>随至少一次的Minor GC。Major GC的速度一般会比Minor GC慢10倍以上。</p>
+<h3 id="不同年代的GC"><a href="#不同年代的GC" class="headerlink" title="不同年代的GC"></a>不同年代的GC</h3><p><strong>新生代GC</strong>(Minor GC):指发生在新生代的垃圾收集动作，该动作非常频繁。<br><strong>老年代GC</strong>(Full GC&#x2F;Major GC):指发生在老年代的垃圾收集动作，出现了Major GC，经常会伴<br>随至少一次的Minor GC。Major GC的速度一般会比Minor GC慢10倍以上。</p>
 <h3 id="空间分配担保"><a href="#空间分配担保" class="headerlink" title="空间分配担保"></a>空间分配担保</h3><p>在发生Minor GC之前，虚拟机会先检查老年代最大可用的连续空间是否大于新生代所有对象的总空间，如果这个条件成立，那么Minor GC可以确保是安全的。如果不成立，则虚拟机会查看 HandlePromotionFailure 设置值是否允许担保失败。如果允许，那会继续检查老年代最大可用的连续空间是否大于历次晋升到老年代对象的平均大小，如果大于，则将尝试进行一次Minor GC，尽管这个 Minor GC 是有风险的。如果小于，或者 HandlePromotionFailure 设置不允许冒险，那这时也要改为进行一次Full GC。</p>
 
         </div>
@@ -270,12 +261,12 @@
         
 
         
-        让我们一起加油啊！本文链接：<a href="/2019/03/26/JVM1/" target="_blank" rel="external">http://www.allenmistake.top/2019/03/26/JVM1/</a>
+        让我们一起加油啊！本文链接：<a href="https://allenmistake.top/2019/03/26/JVM1/" target="_blank" rel="external noopener">https://allenmistake.top/2019/03/26/JVM1/</a>
         
     </div>
     
     <footer>
-        <a href="http://www.allenmistake.top">
+        <a href="https://allenmistake.top">
             <img src="/img/avatar.jpg" alt="weitanori">
             weitanori
         </a>
@@ -287,7 +278,7 @@
 
         <div class="post-footer">
             
-	<ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/JVM/">JVM</a></li></ul>
+	<ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/JVM/" rel="tag">JVM</a></li></ul>
 
 
             
@@ -297,7 +288,7 @@
 <div class="page-share" id="pageShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2019/03/26/JVM1/&title=《Java日常学习总结JVM之垃圾收集器与内存分配策略》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2019/03/26/JVM1/&title=《Java日常学习总结JVM之垃圾收集器与内存分配策略》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -307,22 +298,22 @@
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2019/03/26/JVM1/&title=《Java日常学习总结JVM之垃圾收集器与内存分配策略》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2019/03/26/JVM1/&title=《Java日常学习总结JVM之垃圾收集器与内存分配策略》 — AllenMistake的小屋&source=这一块很重要，要着重看！（在JVM这本书里面有更详细的介绍） 方法区（公有）： 用户存储已被虚拟机加载的类信息，常量，静态常量，即时编译器编译后的代码等数据。" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2019/03/26/JVM1/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2019/03/26/JVM1/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Java日常学习总结JVM之垃圾收集器与内存分配策略》 — AllenMistake的小屋&url=http://www.allenmistake.top/2019/03/26/JVM1/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Java日常学习总结JVM之垃圾收集器与内存分配策略》 — AllenMistake的小屋&url=https://allenmistake.top/2019/03/26/JVM1/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2019/03/26/JVM1/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2019/03/26/JVM1/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -382,29 +373,7 @@
 
 
 
-<section class="comments" id="comments">
-    <div id="gitalk-container"></div>
-    <link rel="stylesheet" href="https://unpkg.com/gitalk/dist/gitalk.css">
-    <script src="https://unpkg.com/gitalk/dist/gitalk.min.js"></script>
-    <script>
-        var id = location.pathname
-        if (location.pathname.length > 50) {
-          id = location.pathname.replace(/\/\d+\/\d+\/\d+\//, '').replace('/', '').substring(0, 50)
-        }
-        const gitalk = new Gitalk({
-          clientID: 'f2e7170563443c9d6dc6',
-          clientSecret: '4ea243a5d42f28c1df908257b38c4af96d0ff1cf',
-          repo: 'allenmistake.github.io',
-          owner: 'allenmistake',
-          admin: ['allenmistake'],
-          id: id,      // Ensure uniqueness and length less than 50
-          title: document.title.split('|')[0],
-          distractionFreeMode: false  // Facebook-like distraction free mode
-        })
-
-        gitalk.render('gitalk-container')
-    </script>
-</section>
+<section class="comments" id="comments"><a class="post-more" target="_blank" rel="noopener noreferrer" href="https://github.com/AllenMistake/allenmistake.github.io/issues/25">在 GitHub 查看或参与讨论 ↗</a></section>
 
 
 
@@ -432,14 +401,14 @@
             
                 <span><a href="/atom.xml" target="_blank" class="rss" title="rss"><i class="icon icon-lg icon-rss"></i></a></span>
             
-            <span>博客内容遵循 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
+            <span>博客内容遵循 <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
         </p>
     </div>
     <div class="bottom">
         <p><span>weitanori &copy; 2015 - 2026</span>
             <span>
                 
-                Power by <a href="http://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
+                Power by <a href="https://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
             </span>
         </p>
     </div>
@@ -454,7 +423,7 @@
 <div class="global-share" id="globalShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2019/03/26/JVM1/&title=《Java日常学习总结JVM之垃圾收集器与内存分配策略》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2019/03/26/JVM1/&title=《Java日常学习总结JVM之垃圾收集器与内存分配策略》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -464,22 +433,22 @@
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2019/03/26/JVM1/&title=《Java日常学习总结JVM之垃圾收集器与内存分配策略》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2019/03/26/JVM1/&title=《Java日常学习总结JVM之垃圾收集器与内存分配策略》 — AllenMistake的小屋&source=这一块很重要，要着重看！（在JVM这本书里面有更详细的介绍） 方法区（公有）： 用户存储已被虚拟机加载的类信息，常量，静态常量，即时编译器编译后的代码等数据。" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2019/03/26/JVM1/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2019/03/26/JVM1/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Java日常学习总结JVM之垃圾收集器与内存分配策略》 — AllenMistake的小屋&url=http://www.allenmistake.top/2019/03/26/JVM1/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《Java日常学习总结JVM之垃圾收集器与内存分配策略》 — AllenMistake的小屋&url=https://allenmistake.top/2019/03/26/JVM1/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2019/03/26/JVM1/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2019/03/26/JVM1/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -490,20 +459,20 @@
 <div class="page-modal wx-share" id="wxShare">
     <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
     <p>扫一扫，分享到微信</p>
-    <img src="//api.qrserver.com/v1/create-qr-code/?data=http://www.allenmistake.top/2019/03/26/JVM1/" alt="微信分享二维码">
+    <img src="//api.qrserver.com/v1/create-qr-code/?data=https://allenmistake.top/2019/03/26/JVM1/" alt="微信分享二维码">
 </div>
 
 
 
 
-    <script src="//cdn.bootcss.com/node-waves/0.7.4/waves.min.js"></script>
+    <script src="/js/waves.min.js"></script>
 <script>
 var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 </script>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/main.min.js"></script>
+<script src="/js/main.min.js?v=1.7.2"></script>
 
 
 <div class="search-panel" id="search-panel">
@@ -523,7 +492,7 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 </li>
 </template>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/search.min.js" async></script>
+<script src="/js/search.min.js?v=1.7.2" async></script>
 
 
 
@@ -551,7 +520,7 @@ MathJax.Hub.Queue(function() {
 
 
 
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
 
 

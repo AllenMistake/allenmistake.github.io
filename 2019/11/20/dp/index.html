@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     
 
     
@@ -18,6 +18,8 @@
     
     
     
+    <link rel="canonical" href="https://allenmistake.top/2019/11/20/dp/">
+    
     
     <title>这可能是我见过最全的动态规划讲解 | AllenMistake的小屋 | The world changed so fast，Update everyday！</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -26,34 +28,34 @@
     
     
     <meta name="keywords" content="动态规划">
-    <meta name="description" content="理论篇什么时候用动态规划一个模型三个特征 模型：多阶段决策最优解模型   解决问题的过程，需要经历多个决策阶段。每个决策阶段都对应着一组状态。然后我们寻找一组决策序列，经过这组决策序列，能够产生最终期望求解的最优值。  最优子结构：   最优子结构指的是，问题的最优解包含子问题的最优解。反过来说就是，我们可以通过子问题的最优解，推导出问题的最优解。  无后效性：   无后效性有两层含义，第一层含义">
-<meta name="keywords" content="动态规划">
+    <meta name="description" content="模型：多阶段决策最优解模型 解决问题的过程，需要经历多个决策阶段。每个决策阶段都对应着一组状态。然后我们寻找一组决策序列，经过这组决策序列，能够产生最终期望求解的最优值。 最优子结构： 最优子结构指的是，问题的最优解包含子问题的最优解。反过来说就是，我们可以通过子问题的最优解，推导出问题的最优解。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="这可能是我见过最全的动态规划讲解">
-<meta property="og:url" content="http://www.allenmistake.top/2019/11/20/dp/index.html">
+<meta property="og:url" content="https://allenmistake.top/2019/11/20/dp/index.html">
 <meta property="og:site_name" content="AllenMistake的小屋">
-<meta property="og:description" content="理论篇什么时候用动态规划一个模型三个特征 模型：多阶段决策最优解模型   解决问题的过程，需要经历多个决策阶段。每个决策阶段都对应着一组状态。然后我们寻找一组决策序列，经过这组决策序列，能够产生最终期望求解的最优值。  最优子结构：   最优子结构指的是，问题的最优解包含子问题的最优解。反过来说就是，我们可以通过子问题的最优解，推导出问题的最优解。  无后效性：   无后效性有两层含义，第一层含义">
-<meta property="og:locale" content="zh-CN">
-<meta property="og:image" content="http://www.allenmistake.top/2019/11/20/dp/01.jpg">
-<meta property="og:image" content="http://www.allenmistake.top/2019/11/20/dp/1.png">
-<meta property="og:image" content="http://www.allenmistake.top/2019/11/20/dp/2.png">
-<meta property="og:image" content="http://www.allenmistake.top/2019/11/20/dp/3.png">
-<meta property="og:updated_time" content="2019-11-21T14:09:54.000Z">
+<meta property="og:description" content="模型：多阶段决策最优解模型 解决问题的过程，需要经历多个决策阶段。每个决策阶段都对应着一组状态。然后我们寻找一组决策序列，经过这组决策序列，能够产生最终期望求解的最优值。 最优子结构： 最优子结构指的是，问题的最优解包含子问题的最优解。反过来说就是，我们可以通过子问题的最优解，推导出问题的最优解。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://allenmistake.top/2019/11/20/dp/01.jpg">
+<meta property="og:image" content="https://allenmistake.top/2019/11/20/dp/1.1.png">
+<meta property="og:image" content="https://allenmistake.top/2019/11/20/dp/2.png">
+<meta property="og:image" content="https://allenmistake.top/2019/11/20/dp/3.png">
+<meta property="article:published_time" content="2019-11-20T14:46:59.000Z">
+<meta property="article:modified_time" content="2026-12-31T12:20:30.157Z">
+<meta property="article:author" content="weitanori">
+<meta property="article:tag" content="动态规划">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="这可能是我见过最全的动态规划讲解">
-<meta name="twitter:description" content="理论篇什么时候用动态规划一个模型三个特征 模型：多阶段决策最优解模型   解决问题的过程，需要经历多个决策阶段。每个决策阶段都对应着一组状态。然后我们寻找一组决策序列，经过这组决策序列，能够产生最终期望求解的最优值。  最优子结构：   最优子结构指的是，问题的最优解包含子问题的最优解。反过来说就是，我们可以通过子问题的最优解，推导出问题的最优解。  无后效性：   无后效性有两层含义，第一层含义">
-<meta name="twitter:image" content="http://www.allenmistake.top/2019/11/20/dp/01.jpg">
+<meta name="twitter:image" content="https://allenmistake.top/2019/11/20/dp/01.jpg">
     
         <link rel="alternate" type="application/atom+xml" title="AllenMistake的小屋" href="/atom.xml">
     
     <link rel="shortcut icon" href="/img/favicon.ico">
-    <link rel="stylesheet" href="//unpkg.com/hexo-theme-material-indigo@latest/css/style.css">
+    <link rel="stylesheet" href="/css/style.css?v=1.7.2">
     <script>window.lazyScripts=[]</script>
 
     <!-- custom head -->
     
 
-</head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -108,7 +110,7 @@
             <li class="waves-block waves-effect">
               <a href="https://github.com/AllenMistake" target="_blank" >
                 <i class="icon icon-lg icon-github"></i>
-                Github
+                github
               </a>
             </li>
         
@@ -153,7 +155,7 @@
 </time>
 
 
-	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/算法/">算法</a></li></ul>
+	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E7%AE%97%E6%B3%95/">算法</a></li></ul>
 
             
         </h5>
@@ -170,7 +172,7 @@
     <aside class="post-widget">
         <nav class="post-toc-wrap post-toc-shrink" id="post-toc">
             <h4>TOC</h4>
-            <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#理论篇"><span class="post-toc-number">1.</span> <span class="post-toc-text">理论篇</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#什么时候用动态规划"><span class="post-toc-number">1.1.</span> <span class="post-toc-text">什么时候用动态规划</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-4"><a class="post-toc-link" href="#一个模型三个特征"><span class="post-toc-number">1.1.1.</span> <span class="post-toc-text">一个模型三个特征</span></a></li><li class="post-toc-item post-toc-level-4"><a class="post-toc-link" href="#举个例子——棋盘问题"><span class="post-toc-number">1.1.2.</span> <span class="post-toc-text">举个例子——棋盘问题</span></a></li></ol></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#两种解题思路"><span class="post-toc-number">1.2.</span> <span class="post-toc-text">两种解题思路</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#回溯、贪心与动态规划"><span class="post-toc-number">1.3.</span> <span class="post-toc-text">回溯、贪心与动态规划</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#实战篇"><span class="post-toc-number">2.</span> <span class="post-toc-text">实战篇</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#机器人达到指定位置方法数"><span class="post-toc-number">2.1.</span> <span class="post-toc-text">机器人达到指定位置方法数</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-4"><a class="post-toc-link" href="#暴力递归"><span class="post-toc-number">2.1.1.</span> <span class="post-toc-text">暴力递归</span></a></li><li class="post-toc-item post-toc-level-4"><a class="post-toc-link" href="#优化为动态规划"><span class="post-toc-number">2.1.2.</span> <span class="post-toc-text">优化为动态规划</span></a></li><li class="post-toc-item post-toc-level-4"><a class="post-toc-link" href="#代码"><span class="post-toc-number">2.1.3.</span> <span class="post-toc-text">代码</span></a></li><li class="post-toc-item post-toc-level-4"><a class="post-toc-link" href="#数组压缩"><span class="post-toc-number">2.1.4.</span> <span class="post-toc-text">数组压缩</span></a></li></ol></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#总结"><span class="post-toc-number">3.</span> <span class="post-toc-text">总结</span></a></li></ol>
+            <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E7%90%86%E8%AE%BA%E7%AF%87"><span class="post-toc-number">1.</span> <span class="post-toc-text">理论篇</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E7%94%A8%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92"><span class="post-toc-number">1.1.</span> <span class="post-toc-text">什么时候用动态规划</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-4"><a class="post-toc-link" href="#%E4%B8%80%E4%B8%AA%E6%A8%A1%E5%9E%8B%E4%B8%89%E4%B8%AA%E7%89%B9%E5%BE%81"><span class="post-toc-number">1.1.1.</span> <span class="post-toc-text">一个模型三个特征</span></a></li><li class="post-toc-item post-toc-level-4"><a class="post-toc-link" href="#%E4%B8%BE%E4%B8%AA%E4%BE%8B%E5%AD%90%E2%80%94%E2%80%94%E6%A3%8B%E7%9B%98%E9%97%AE%E9%A2%98"><span class="post-toc-number">1.1.2.</span> <span class="post-toc-text">举个例子——棋盘问题</span></a></li></ol></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E4%B8%A4%E7%A7%8D%E8%A7%A3%E9%A2%98%E6%80%9D%E8%B7%AF"><span class="post-toc-number">1.2.</span> <span class="post-toc-text">两种解题思路</span></a></li><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E5%9B%9E%E6%BA%AF%E3%80%81%E8%B4%AA%E5%BF%83%E4%B8%8E%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92"><span class="post-toc-number">1.3.</span> <span class="post-toc-text">回溯、贪心与动态规划</span></a></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E5%AE%9E%E6%88%98%E7%AF%87"><span class="post-toc-number">2.</span> <span class="post-toc-text">实战篇</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-3"><a class="post-toc-link" href="#%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%BE%BE%E5%88%B0%E6%8C%87%E5%AE%9A%E4%BD%8D%E7%BD%AE%E6%96%B9%E6%B3%95%E6%95%B0"><span class="post-toc-number">2.1.</span> <span class="post-toc-text">机器人达到指定位置方法数</span></a><ol class="post-toc-child"><li class="post-toc-item post-toc-level-4"><a class="post-toc-link" href="#%E6%9A%B4%E5%8A%9B%E9%80%92%E5%BD%92"><span class="post-toc-number">2.1.1.</span> <span class="post-toc-text">暴力递归</span></a></li><li class="post-toc-item post-toc-level-4"><a class="post-toc-link" href="#%E4%BC%98%E5%8C%96%E4%B8%BA%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92"><span class="post-toc-number">2.1.2.</span> <span class="post-toc-text">优化为动态规划</span></a></li><li class="post-toc-item post-toc-level-4"><a class="post-toc-link" href="#%E4%BB%A3%E7%A0%81"><span class="post-toc-number">2.1.3.</span> <span class="post-toc-text">代码</span></a></li><li class="post-toc-item post-toc-level-4"><a class="post-toc-link" href="#%E6%95%B0%E7%BB%84%E5%8E%8B%E7%BC%A9"><span class="post-toc-number">2.1.4.</span> <span class="post-toc-text">数组压缩</span></a></li></ol></li></ol></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E6%80%BB%E7%BB%93"><span class="post-toc-number">3.</span> <span class="post-toc-text">总结</span></a></li></ol>
         </nav>
     </aside>
 
@@ -184,7 +186,7 @@
             <time class="post-time" title="2019-11-20 22:46:59" datetime="2019-11-20T14:46:59.000Z"  itemprop="datePublished">2019-11-20</time>
 
             
-	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/算法/">算法</a></li></ul>
+	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E7%AE%97%E6%B3%95/">算法</a></li></ul>
 
 
 
@@ -212,13 +214,7 @@
 </ul>
 <h4 id="举个例子——棋盘问题"><a href="#举个例子——棋盘问题" class="headerlink" title="举个例子——棋盘问题"></a>举个例子——棋盘问题</h4><p>一个机器人从4*4的棋盘的左上角走到右下角，每次走一个，且只能向下或向右，每个格子有自己的权值，请问怎样走权值总和最小？</p>
 <p>这就完全符合上述的情况（每走一格就代表一个阶段，每个阶段对应一个状态集合，最优路径一定由最优子路径组成；我们不关心来的路线，只关心经过路线的权值和；不同路径在相同阶段会有重复）</p>
-<figure class="image-bubble">
-                <div class="img-lightbox">
-                    <div class="overlay"></div>
-                    <img src="01.jpg" alt="棋盘问题" title>
-                </div>
-                <div class="image-caption">棋盘问题</div>
-            </figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/11/20/dp/01.jpg" alt="棋盘问题"></div><div class="image-caption">棋盘问题</div></figure>
 <h3 id="两种解题思路"><a href="#两种解题思路" class="headerlink" title="两种解题思路"></a>两种解题思路</h3><ol>
 <li><p>状态转移表法</p>
 <p> 我们先画出一个状态表。状态表一般都是二维的，所以你可以把它想象成二维数组。其中，每个状态包含三个变量，行、列、数组值。我们根据决策的先后过程，从前往后，根据递推关系，分阶段填充状态表中的每个状态。最后，我们将这个递推填表的过程，翻译成代码，就是动态规划代码了。</p>
@@ -239,10 +235,11 @@
 </ol>
 <h2 id="实战篇"><a href="#实战篇" class="headerlink" title="实战篇"></a>实战篇</h2><h3 id="机器人达到指定位置方法数"><a href="#机器人达到指定位置方法数" class="headerlink" title="机器人达到指定位置方法数"></a>机器人达到指定位置方法数</h3><p>【<strong>题目</strong>】</p>
 <p>假设有排成一行的N个位置，记为1~N，N一定大于等于2.开始时机器人在其中的M位置上。机器人可以往左走或者往右走，如果机器人来到1位置，那么下一步只能往右来到2位置；如果机器人来到N位置，那么下一步只能往左来到N-1位置。规定机器人必须走K步，最终能来到P位置的方法有多少种？</p>
-<p>【<strong>举例</strong>】N = 5，M = 2， K = 3， P = 3；</p>
+<p>【<strong>举例</strong>】N &#x3D; 5，M &#x3D; 2， K &#x3D; 3， P &#x3D; 3；</p>
 <p>【<strong>解答</strong>】我们说过，所有的动态规划问题，都可以用回溯问题来解决，那么我们完全可以先利用递归的思路来想一下思路，然后过渡到动态规划，实际上，这种暴力递归到动态规划的优化对于很多问题都适用。</p>
 <h4 id="暴力递归"><a href="#暴力递归" class="headerlink" title="暴力递归"></a>暴力递归</h4><p>其实暴力递归就是回溯，我们直接上代码</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/**</span></span><br><span class="line"><span class="comment">  * </span></span><br><span class="line"><span class="comment">  * <span class="doctag">@param</span> N 位置1~N， 固定参数</span></span><br><span class="line"><span class="comment">  * <span class="doctag">@param</span> cur 当前所在位置，可变参数</span></span><br><span class="line"><span class="comment">  * <span class="doctag">@param</span> rest 还剩步数，可变参数</span></span><br><span class="line"><span class="comment">  * <span class="doctag">@param</span> P 最终目标，固定参数</span></span><br><span class="line"><span class="comment">  * <span class="doctag">@return</span> 返回方法数，int类型</span></span><br><span class="line"><span class="comment">  */</span></span><br><span class="line"> <span class="function"><span class="keyword">public</span> <span class="keyword">int</span> <span class="title">walk</span><span class="params">(<span class="keyword">int</span> N, <span class="keyword">int</span> cur, <span class="keyword">int</span> rest, <span class="keyword">int</span> P)</span></span>&#123;</span><br><span class="line">     <span class="comment">// 如果没有步数，当前位置就是最后位置</span></span><br><span class="line">     <span class="comment">// 如果最后位置停在P，那么值钱移动就是有效，反之无效</span></span><br><span class="line">     <span class="keyword">if</span>(rest == <span class="number">0</span>)</span><br><span class="line">         <span class="keyword">return</span> cur == P ? <span class="number">1</span> : <span class="number">0</span>;</span><br><span class="line">     <span class="comment">// 考虑两种边界情况</span></span><br><span class="line">     <span class="keyword">if</span>(cur == <span class="number">1</span>)</span><br><span class="line">         <span class="keyword">return</span> walk(N, <span class="number">2</span>, rest - <span class="number">1</span>, P);</span><br><span class="line">     <span class="keyword">if</span>(cur == N)</span><br><span class="line">         <span class="keyword">return</span> walk(N, N - <span class="number">1</span>, rest - <span class="number">1</span>, P);</span><br><span class="line">     <span class="keyword">return</span> walk(N, cur + <span class="number">1</span>, rest - <span class="number">1</span>, P) + walk(N, cur - <span class="number">1</span>, rest - <span class="number">1</span>, P);</span><br><span class="line"> &#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/**</span></span><br><span class="line"><span class="comment">  * </span></span><br><span class="line"><span class="comment">  * <span class="doctag">@param</span> N 位置1~N， 固定参数</span></span><br><span class="line"><span class="comment">  * <span class="doctag">@param</span> cur 当前所在位置，可变参数</span></span><br><span class="line"><span class="comment">  * <span class="doctag">@param</span> rest 还剩步数，可变参数</span></span><br><span class="line"><span class="comment">  * <span class="doctag">@param</span> P 最终目标，固定参数</span></span><br><span class="line"><span class="comment">  * <span class="doctag">@return</span> 返回方法数，int类型</span></span><br><span class="line"><span class="comment">  */</span></span><br><span class="line"> <span class="keyword">public</span> <span class="type">int</span> <span class="title function_">walk</span><span class="params">(<span class="type">int</span> N, <span class="type">int</span> cur, <span class="type">int</span> rest, <span class="type">int</span> P)</span>&#123;</span><br><span class="line">     <span class="comment">// 如果没有步数，当前位置就是最后位置</span></span><br><span class="line">     <span class="comment">// 如果最后位置停在P，那么值钱移动就是有效，反之无效</span></span><br><span class="line">     <span class="keyword">if</span>(rest == <span class="number">0</span>)</span><br><span class="line">         <span class="keyword">return</span> cur == P ? <span class="number">1</span> : <span class="number">0</span>;</span><br><span class="line">     <span class="comment">// 考虑两种边界情况</span></span><br><span class="line">     <span class="keyword">if</span>(cur == <span class="number">1</span>)</span><br><span class="line">         <span class="keyword">return</span> walk(N, <span class="number">2</span>, rest - <span class="number">1</span>, P);</span><br><span class="line">     <span class="keyword">if</span>(cur == N)</span><br><span class="line">         <span class="keyword">return</span> walk(N, N - <span class="number">1</span>, rest - <span class="number">1</span>, P);</span><br><span class="line">     <span class="keyword">return</span> walk(N, cur + <span class="number">1</span>, rest - <span class="number">1</span>, P) + walk(N, cur - <span class="number">1</span>, rest - <span class="number">1</span>, P);</span><br><span class="line"> &#125;</span><br></pre></td></tr></table></figure>
+
 <p>看见没，回溯解决问题的代码就是那么简单，可是代码的简洁是用时间复杂度换来的。所以哈，面试的时候，如果面试官向你提了一个算法题，你可以先用回溯拖一下，因为回溯是很容易想到的解决问题的算法，然后我们再对他进行优化。</p>
 <h4 id="优化为动态规划"><a href="#优化为动态规划" class="headerlink" title="优化为动态规划"></a>优化为动态规划</h4><p>在这之前，我们已经能确定了这个问题是具有无后效性的。</p>
 <p>那么套路大体步骤如下：</p>
@@ -254,23 +251,27 @@
 <li>根据递归过程的非base case的部分，也就是分析表中的普遍位置需要怎么计算得到，那么这张表的填写顺序就确定了。</li>
 <li>填好表，返回最终答案在表中的位置。</li>
 </ol>
-<p>针对于这道题我们可以套用一下：N = 7，M = 5， K = 9， P = 4；</p>
+<p>针对于这道题我们可以套用一下：N &#x3D; 7，M &#x3D; 5， K &#x3D; 9， P &#x3D; 4；</p>
 <ol>
-<li><code>walk</code>函数中，可变参数<code>cur</code>, <code>rest</code>一旦确定，返回值也就确定了。</li>
-<li>如果可变参数<code>cur</code>和 <code>rest</code>组合的所有可能情况组成一张表，这张表便装下了所有的返回值。如下图所示<br><img src="1.png" alt="二维数组"></li>
+<li><p><code>walk</code>函数中，可变参数<code>cur</code>, <code>rest</code>一旦确定，返回值也就确定了。</p>
+</li>
+<li><p>如果可变参数<code>cur</code>和 <code>rest</code>组合的所有可能情况组成一张表，这张表便装下了所有的返回值。如下图所示<br>  <figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/11/20/dp/1.1.png" alt="二维数组"></div><div class="image-caption">二维数组</div></figure></p>
+</li>
 <li><p>最终要求的位置，标出来。在这里我们最终位置是dp[9][4]，我们已经用星号在上图标出来了位置。</p>
 </li>
 <li><p>base case指问题的规模小到什么程度，就不需要划分子问题，很明显指的是代码如下的情况，表现在二维数组下图所示</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span>(reset == <span class="number">0</span>)&#123;</span><br><span class="line">    <span class="keyword">return</span> cur == P ? <span class="number">1</span> : <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<p><img src="2.png" alt="base case"></p>
 </li>
-<li>那么剩下的代码对应的就是非base case，那么如何填写呢？我们要找到下一行是怎样计算得到的，很明显，是有旁边的两个格子相加得出来的（边界条件除外），很容易得出下表<br><img src="3.png" alt="计算"></li>
 </ol>
+  <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span>(reset == <span class="number">0</span>)&#123;</span><br><span class="line">    <span class="keyword">return</span> cur == P ? <span class="number">1</span> : <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/11/20/dp/2.png" alt="base case"></div><div class="image-caption">base case</div></figure><br>5. 那么剩下的代码对应的就是非base case，那么如何填写呢？我们要找到下一行是怎样计算得到的，很明显，是有旁边的两个格子相加得出来的（边界条件除外），很容易得出下表<br>  <figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/11/20/dp/3.png" alt="计算"></div><div class="image-caption">计算</div></figure>
 <h4 id="代码"><a href="#代码" class="headerlink" title="代码"></a>代码</h4><p>最后，我们来看一下动态规划的代码</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">int</span> <span class="title">ways2</span><span class="params">(<span class="keyword">int</span> N, <span class="keyword">int</span> M, <span class="keyword">int</span> K, <span class="keyword">int</span> P)</span></span>&#123;</span><br><span class="line">   <span class="comment">// 参数无效直接返回0</span></span><br><span class="line">   <span class="keyword">if</span>(N &lt; <span class="number">2</span> || K &lt; <span class="number">1</span> || M &lt; <span class="number">1</span> ||M &gt; N || P &lt; <span class="number">1</span> || P &gt; N )</span><br><span class="line">       <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">   <span class="keyword">int</span>[][] dp = <span class="keyword">new</span> <span class="keyword">int</span>[K + <span class="number">1</span>][N + <span class="number">1</span>];</span><br><span class="line">   dp[<span class="number">0</span>][M] = <span class="number">1</span>;</span><br><span class="line">   <span class="keyword">for</span>(<span class="keyword">int</span> i = <span class="number">1</span>;i &lt;= K; i++)&#123;</span><br><span class="line">       <span class="keyword">for</span>(<span class="keyword">int</span> j = <span class="number">1</span>; j &lt;= N; j++)&#123;</span><br><span class="line">           <span class="keyword">if</span>(j == <span class="number">1</span>)</span><br><span class="line">               dp[i][j] = dp[i - <span class="number">1</span>][<span class="number">2</span>];</span><br><span class="line">           <span class="keyword">else</span> <span class="keyword">if</span>(j == N)</span><br><span class="line">               dp[i][j] = dp[i - <span class="number">1</span>][N - <span class="number">1</span>];</span><br><span class="line">           <span class="keyword">else</span></span><br><span class="line">               dp[i][j] = dp[i - <span class="number">1</span>][j - <span class="number">1</span>] + dp[i - <span class="number">1</span>][j + <span class="number">1</span>];</span><br><span class="line">       &#125;</span><br><span class="line">   &#125;</span><br><span class="line">   <span class="keyword">return</span> dp[K][P];</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">int</span> <span class="title function_">ways2</span><span class="params">(<span class="type">int</span> N, <span class="type">int</span> M, <span class="type">int</span> K, <span class="type">int</span> P)</span>&#123;</span><br><span class="line">   <span class="comment">// 参数无效直接返回0</span></span><br><span class="line">   <span class="keyword">if</span>(N &lt; <span class="number">2</span> || K &lt; <span class="number">1</span> || M &lt; <span class="number">1</span> ||M &gt; N || P &lt; <span class="number">1</span> || P &gt; N )</span><br><span class="line">       <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">   <span class="type">int</span>[][] <span class="variable">dp</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">int</span>[K + <span class="number">1</span>][N + <span class="number">1</span>];</span><br><span class="line">   dp[<span class="number">0</span>][M] = <span class="number">1</span>;</span><br><span class="line">   <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">1</span>;i &lt;= K; i++)&#123;</span><br><span class="line">       <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">j</span> <span class="operator">=</span> <span class="number">1</span>; j &lt;= N; j++)&#123;</span><br><span class="line">           <span class="keyword">if</span>(j == <span class="number">1</span>)</span><br><span class="line">               dp[i][j] = dp[i - <span class="number">1</span>][<span class="number">2</span>];</span><br><span class="line">           <span class="keyword">else</span> <span class="keyword">if</span>(j == N)</span><br><span class="line">               dp[i][j] = dp[i - <span class="number">1</span>][N - <span class="number">1</span>];</span><br><span class="line">           <span class="keyword">else</span></span><br><span class="line">               dp[i][j] = dp[i - <span class="number">1</span>][j - <span class="number">1</span>] + dp[i - <span class="number">1</span>][j + <span class="number">1</span>];</span><br><span class="line">       &#125;</span><br><span class="line">   &#125;</span><br><span class="line">   <span class="keyword">return</span> dp[K][P];</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
 <p>参照之前的回溯，还是很容易看懂的吧，实际就是维护了一个二维数组，实际上，我们的二维数组是可以继续优化的，毕竟当我们走到第3步的时候，我们并不关心第一步走的情况，那一层数据对我们来说就是没有的用的。</p>
 <h4 id="数组压缩"><a href="#数组压缩" class="headerlink" title="数组压缩"></a>数组压缩</h4><p>当然，我们可以将二维数组压缩为一维数组，毕竟是无后效性。我们完全可以维持更新第i步时的位置信息，注意更新的时候保存中间值，防止更新的时候覆盖掉</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">int</span> <span class="title">ways2</span><span class="params">(<span class="keyword">int</span> N, <span class="keyword">int</span> M, <span class="keyword">int</span> K, <span class="keyword">int</span> P)</span></span>&#123;</span><br><span class="line">    <span class="comment">// 参数无效直接返回0</span></span><br><span class="line">    <span class="keyword">if</span>(N &lt; <span class="number">2</span> || K &lt; <span class="number">1</span> || M &lt; <span class="number">1</span> ||M &gt; N || P &lt; <span class="number">1</span> || P &gt; N )</span><br><span class="line">        <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">int</span>[] dp = <span class="keyword">new</span> <span class="keyword">int</span>[N + <span class="number">1</span>];</span><br><span class="line">    dp[M] = <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">for</span>(<span class="keyword">int</span> i = <span class="number">1</span>; i &lt;= K; i++)&#123;</span><br><span class="line">        <span class="keyword">int</span> leftUp = dp[<span class="number">1</span>]; <span class="comment">// 记录左上角的值</span></span><br><span class="line">        <span class="keyword">for</span>(<span class="keyword">int</span> j = <span class="number">1</span>; j &lt;= N; j++)&#123;</span><br><span class="line">            <span class="keyword">int</span> tmp = dp[j];</span><br><span class="line">            <span class="keyword">if</span>(j == <span class="number">1</span>)</span><br><span class="line">                dp[j] = dp[j + <span class="number">1</span>];</span><br><span class="line">            <span class="keyword">else</span> <span class="keyword">if</span>(j == N)</span><br><span class="line">                dp[j] = leftUp;</span><br><span class="line">            <span class="keyword">else</span></span><br><span class="line">                dp[j] = leftUp + dp[j + <span class="number">1</span>];</span><br><span class="line">            leftUp = tmp;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> dp[P];</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">int</span> <span class="title function_">ways2</span><span class="params">(<span class="type">int</span> N, <span class="type">int</span> M, <span class="type">int</span> K, <span class="type">int</span> P)</span>&#123;</span><br><span class="line">    <span class="comment">// 参数无效直接返回0</span></span><br><span class="line">    <span class="keyword">if</span>(N &lt; <span class="number">2</span> || K &lt; <span class="number">1</span> || M &lt; <span class="number">1</span> ||M &gt; N || P &lt; <span class="number">1</span> || P &gt; N )</span><br><span class="line">        <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">    <span class="type">int</span>[] <span class="variable">dp</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">int</span>[N + <span class="number">1</span>];</span><br><span class="line">    dp[M] = <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">1</span>; i &lt;= K; i++)&#123;</span><br><span class="line">        <span class="type">int</span> <span class="variable">leftUp</span> <span class="operator">=</span> dp[<span class="number">1</span>]; <span class="comment">// 记录左上角的值</span></span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">j</span> <span class="operator">=</span> <span class="number">1</span>; j &lt;= N; j++)&#123;</span><br><span class="line">            <span class="type">int</span> <span class="variable">tmp</span> <span class="operator">=</span> dp[j];</span><br><span class="line">            <span class="keyword">if</span>(j == <span class="number">1</span>)</span><br><span class="line">                dp[j] = dp[j + <span class="number">1</span>];</span><br><span class="line">            <span class="keyword">else</span> <span class="keyword">if</span>(j == N)</span><br><span class="line">                dp[j] = leftUp;</span><br><span class="line">            <span class="keyword">else</span></span><br><span class="line">                dp[j] = leftUp + dp[j + <span class="number">1</span>];</span><br><span class="line">            leftUp = tmp;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> dp[P];</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
 <h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>以上就是我对动态规划的一些梳理总结，希望大家看完这篇文章之后对于动态规划问题能有一个自己的判别，动态问题的难点在于识别出他的模型，建立你心中的那个表，解锁了动态规划问题之后，我们的算法库会多出来更多关于它的问题，希望大家持续关注。</p>
 <p>我们下期再见！</p>
 <p>附录：本文参考自《程序源代码面试指南（第二版）》、极客时间——《数据结构与算法之美》。</p>
@@ -283,12 +284,12 @@
         
 
         
-        让我们一起加油啊！本文链接：<a href="/2019/11/20/dp/" target="_blank" rel="external">http://www.allenmistake.top/2019/11/20/dp/</a>
+        让我们一起加油啊！本文链接：<a href="https://allenmistake.top/2019/11/20/dp/" target="_blank" rel="external noopener">https://allenmistake.top/2019/11/20/dp/</a>
         
     </div>
     
     <footer>
-        <a href="http://www.allenmistake.top">
+        <a href="https://allenmistake.top">
             <img src="/img/avatar.jpg" alt="weitanori">
             weitanori
         </a>
@@ -300,7 +301,7 @@
 
         <div class="post-footer">
             
-	<ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/动态规划/">动态规划</a></li></ul>
+	<ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/" rel="tag">动态规划</a></li></ul>
 
 
             
@@ -310,7 +311,7 @@
 <div class="page-share" id="pageShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2019/11/20/dp/&title=《这可能是我见过最全的动态规划讲解》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2019/11/20/dp/&title=《这可能是我见过最全的动态规划讲解》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -320,22 +321,22 @@
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2019/11/20/dp/&title=《这可能是我见过最全的动态规划讲解》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2019/11/20/dp/&title=《这可能是我见过最全的动态规划讲解》 — AllenMistake的小屋&source=模型：多阶段决策最优解模型 解决问题的过程，需要经历多个决策阶段。每个决策阶段都对应着一组状态。" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2019/11/20/dp/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2019/11/20/dp/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《这可能是我见过最全的动态规划讲解》 — AllenMistake的小屋&url=http://www.allenmistake.top/2019/11/20/dp/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《这可能是我见过最全的动态规划讲解》 — AllenMistake的小屋&url=https://allenmistake.top/2019/11/20/dp/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2019/11/20/dp/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2019/11/20/dp/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -395,29 +396,7 @@
 
 
 
-<section class="comments" id="comments">
-    <div id="gitalk-container"></div>
-    <link rel="stylesheet" href="https://unpkg.com/gitalk/dist/gitalk.css">
-    <script src="https://unpkg.com/gitalk/dist/gitalk.min.js"></script>
-    <script>
-        var id = location.pathname
-        if (location.pathname.length > 50) {
-          id = location.pathname.replace(/\/\d+\/\d+\/\d+\//, '').replace('/', '').substring(0, 50)
-        }
-        const gitalk = new Gitalk({
-          clientID: 'f2e7170563443c9d6dc6',
-          clientSecret: '4ea243a5d42f28c1df908257b38c4af96d0ff1cf',
-          repo: 'allenmistake.github.io',
-          owner: 'allenmistake',
-          admin: ['allenmistake'],
-          id: id,      // Ensure uniqueness and length less than 50
-          title: document.title.split('|')[0],
-          distractionFreeMode: false  // Facebook-like distraction free mode
-        })
-
-        gitalk.render('gitalk-container')
-    </script>
-</section>
+<section class="comments" id="comments"><a class="post-more" target="_blank" rel="noopener noreferrer" href="https://github.com/AllenMistake/allenmistake.github.io/issues/68">在 GitHub 查看或参与讨论 ↗</a></section>
 
 
 
@@ -445,14 +424,14 @@
             
                 <span><a href="/atom.xml" target="_blank" class="rss" title="rss"><i class="icon icon-lg icon-rss"></i></a></span>
             
-            <span>博客内容遵循 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
+            <span>博客内容遵循 <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
         </p>
     </div>
     <div class="bottom">
         <p><span>weitanori &copy; 2015 - 2026</span>
             <span>
                 
-                Power by <a href="http://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
+                Power by <a href="https://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
             </span>
         </p>
     </div>
@@ -467,7 +446,7 @@
 <div class="global-share" id="globalShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2019/11/20/dp/&title=《这可能是我见过最全的动态规划讲解》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2019/11/20/dp/&title=《这可能是我见过最全的动态规划讲解》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -477,22 +456,22 @@
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2019/11/20/dp/&title=《这可能是我见过最全的动态规划讲解》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2019/11/20/dp/&title=《这可能是我见过最全的动态规划讲解》 — AllenMistake的小屋&source=模型：多阶段决策最优解模型 解决问题的过程，需要经历多个决策阶段。每个决策阶段都对应着一组状态。" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2019/11/20/dp/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2019/11/20/dp/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《这可能是我见过最全的动态规划讲解》 — AllenMistake的小屋&url=http://www.allenmistake.top/2019/11/20/dp/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《这可能是我见过最全的动态规划讲解》 — AllenMistake的小屋&url=https://allenmistake.top/2019/11/20/dp/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2019/11/20/dp/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2019/11/20/dp/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -503,20 +482,20 @@
 <div class="page-modal wx-share" id="wxShare">
     <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
     <p>扫一扫，分享到微信</p>
-    <img src="//api.qrserver.com/v1/create-qr-code/?data=http://www.allenmistake.top/2019/11/20/dp/" alt="微信分享二维码">
+    <img src="//api.qrserver.com/v1/create-qr-code/?data=https://allenmistake.top/2019/11/20/dp/" alt="微信分享二维码">
 </div>
 
 
 
 
-    <script src="//cdn.bootcss.com/node-waves/0.7.4/waves.min.js"></script>
+    <script src="/js/waves.min.js"></script>
 <script>
 var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 </script>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/main.min.js"></script>
+<script src="/js/main.min.js?v=1.7.2"></script>
 
 
 <div class="search-panel" id="search-panel">
@@ -536,7 +515,7 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 </li>
 </template>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/search.min.js" async></script>
+<script src="/js/search.min.js?v=1.7.2" async></script>
 
 
 
@@ -564,7 +543,7 @@ MathJax.Hub.Queue(function() {
 
 
 
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
 
 

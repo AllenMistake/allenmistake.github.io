@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     
 
     
@@ -18,6 +18,8 @@
     
     
     
+    <link rel="canonical" href="https://allenmistake.top/2019/06/27/flutterapp4/">
+    
     
     <title>dart中的异步初级+获取firebase数据 | AllenMistake的小屋 | The world changed so fast，Update everyday！</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -25,32 +27,33 @@
     <meta name="theme-color" content="#3F51B5">
     
     
-    <meta name="keywords" content="开源项目,Flutter">
-    <meta name="description" content="概述Dart是一个单线程的语言，遇到有延迟的运算（比如IO操作、延时执行）时，线程中按顺序执行的运算就会阻塞，用户就会感觉到卡顿，于是通常用异步处理来解决这个问题。当遇到有需要延迟的运算（async）时，将其放入到延迟运算的队列（await）中去，把不需要延迟运算的部分先执行掉，最后再来处理延迟运算的部分。和 Java 中的多线程不同，dart 采用的基于事件的异步模型。简单说就是在某个单线程中存">
-<meta name="keywords" content="开源项目,Flutter">
+    <meta name="keywords" content="Flutter,开源项目">
+    <meta name="description" content="Dart是一个单线程的语言，遇到有延迟的运算（比如IO操作、延时执行）时，线程中按顺序执行的运算就会阻塞，用户就会感觉到卡顿，于是通常用异步处理来解决这个问题。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="dart中的异步初级+获取firebase数据">
-<meta property="og:url" content="http://www.allenmistake.top/2019/06/27/flutterapp4/index.html">
+<meta property="og:url" content="https://allenmistake.top/2019/06/27/flutterapp4/index.html">
 <meta property="og:site_name" content="AllenMistake的小屋">
-<meta property="og:description" content="概述Dart是一个单线程的语言，遇到有延迟的运算（比如IO操作、延时执行）时，线程中按顺序执行的运算就会阻塞，用户就会感觉到卡顿，于是通常用异步处理来解决这个问题。当遇到有需要延迟的运算（async）时，将其放入到延迟运算的队列（await）中去，把不需要延迟运算的部分先执行掉，最后再来处理延迟运算的部分。和 Java 中的多线程不同，dart 采用的基于事件的异步模型。简单说就是在某个单线程中存">
-<meta property="og:locale" content="zh-CN">
-<meta property="og:image" content="http://www.allenmistake.top/2019/06/27/flutterapp4/async-await.png">
-<meta property="og:updated_time" content="2019-06-27T12:17:24.000Z">
+<meta property="og:description" content="Dart是一个单线程的语言，遇到有延迟的运算（比如IO操作、延时执行）时，线程中按顺序执行的运算就会阻塞，用户就会感觉到卡顿，于是通常用异步处理来解决这个问题。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://allenmistake.top/2019/06/27/flutterapp4/async-await.png">
+<meta property="article:published_time" content="2019-06-27T12:14:19.000Z">
+<meta property="article:modified_time" content="2019-06-27T12:17:24.000Z">
+<meta property="article:author" content="weitanori">
+<meta property="article:tag" content="Flutter">
+<meta property="article:tag" content="开源项目">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="dart中的异步初级+获取firebase数据">
-<meta name="twitter:description" content="概述Dart是一个单线程的语言，遇到有延迟的运算（比如IO操作、延时执行）时，线程中按顺序执行的运算就会阻塞，用户就会感觉到卡顿，于是通常用异步处理来解决这个问题。当遇到有需要延迟的运算（async）时，将其放入到延迟运算的队列（await）中去，把不需要延迟运算的部分先执行掉，最后再来处理延迟运算的部分。和 Java 中的多线程不同，dart 采用的基于事件的异步模型。简单说就是在某个单线程中存">
-<meta name="twitter:image" content="http://www.allenmistake.top/2019/06/27/flutterapp4/async-await.png">
+<meta name="twitter:image" content="https://allenmistake.top/2019/06/27/flutterapp4/async-await.png">
     
         <link rel="alternate" type="application/atom+xml" title="AllenMistake的小屋" href="/atom.xml">
     
     <link rel="shortcut icon" href="/img/favicon.ico">
-    <link rel="stylesheet" href="//unpkg.com/hexo-theme-material-indigo@latest/css/style.css">
+    <link rel="stylesheet" href="/css/style.css?v=1.7.2">
     <script>window.lazyScripts=[]</script>
 
     <!-- custom head -->
     
 
-</head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -105,7 +108,7 @@
             <li class="waves-block waves-effect">
               <a href="https://github.com/AllenMistake" target="_blank" >
                 <i class="icon icon-lg icon-github"></i>
-                Github
+                github
               </a>
             </li>
         
@@ -150,7 +153,7 @@
 </time>
 
 
-	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/跨平台/">跨平台</a></li></ul>
+	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%B7%A8%E5%B9%B3%E5%8F%B0/">跨平台</a></li></ul>
 
             
         </h5>
@@ -167,7 +170,7 @@
     <aside class="post-widget">
         <nav class="post-toc-wrap post-toc-shrink" id="post-toc">
             <h4>TOC</h4>
-            <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#概述"><span class="post-toc-number">1.</span> <span class="post-toc-text">概述</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#async-和-await"><span class="post-toc-number">2.</span> <span class="post-toc-text">async 和 await</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#firebase"><span class="post-toc-number">3.</span> <span class="post-toc-text">firebase</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#获取数据"><span class="post-toc-number">4.</span> <span class="post-toc-text">获取数据</span></a></li></ol>
+            <ol class="post-toc"><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E6%A6%82%E8%BF%B0"><span class="post-toc-number">1.</span> <span class="post-toc-text">概述</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#async-%E5%92%8C-await"><span class="post-toc-number">2.</span> <span class="post-toc-text">async 和 await</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#firebase"><span class="post-toc-number">3.</span> <span class="post-toc-text">firebase</span></a></li><li class="post-toc-item post-toc-level-2"><a class="post-toc-link" href="#%E8%8E%B7%E5%8F%96%E6%95%B0%E6%8D%AE"><span class="post-toc-number">4.</span> <span class="post-toc-text">获取数据</span></a></li></ol>
         </nav>
     </aside>
 
@@ -181,7 +184,7 @@
             <time class="post-time" title="2019-06-27 20:14:19" datetime="2019-06-27T12:14:19.000Z"  itemprop="datePublished">2019-06-27</time>
 
             
-	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/跨平台/">跨平台</a></li></ul>
+	<ul class="article-category-list"><li class="article-category-list-item"><a class="article-category-list-link" href="/categories/%E8%B7%A8%E5%B9%B3%E5%8F%B0/">跨平台</a></li></ul>
 
 
 
@@ -193,17 +196,12 @@
 
         </div>
         <div class="post-content" id="post-content" itemprop="postContent">
-            <h2 id="概述"><a href="#概述" class="headerlink" title="概述"></a>概述</h2><p>Dart是一个<strong>单线程</strong>的语言，遇到有延迟的运算（比如IO操作、延时执行）时，线程中按顺序执行的运算就会阻塞，用户就会感觉到卡顿，于是通常用异步处理来解决这个问题。当遇到有需要延迟的运算（async）时，将其放入到延迟运算的队列（await）中去，把不需要延迟运算的部分先执行掉，最后再来处理延迟运算的部分。和 Java 中的多线程不同，dart 采用的基于事件的异步模型。简单说就是在某个单线程中存在一个事件循环和一个事件队列，事件循环不断的从事件队列中取出事件来执行，因此，耗时事件不会阻塞整个事件循环，这让它后面的事件也会有机会得到执行。讲到这里，你想起来什么了么。对！Android 中的多线程 Handler/Looper 也是采取这个模式！</p>
+            <h2 id="概述"><a href="#概述" class="headerlink" title="概述"></a>概述</h2><p>Dart是一个<strong>单线程</strong>的语言，遇到有延迟的运算（比如IO操作、延时执行）时，线程中按顺序执行的运算就会阻塞，用户就会感觉到卡顿，于是通常用异步处理来解决这个问题。当遇到有需要延迟的运算（async）时，将其放入到延迟运算的队列（await）中去，把不需要延迟运算的部分先执行掉，最后再来处理延迟运算的部分。和 Java 中的多线程不同，dart 采用的基于事件的异步模型。简单说就是在某个单线程中存在一个事件循环和一个事件队列，事件循环不断的从事件队列中取出事件来执行，因此，耗时事件不会阻塞整个事件循环，这让它后面的事件也会有机会得到执行。讲到这里，你想起来什么了么。对！Android 中的多线程 Handler&#x2F;Looper 也是采取这个模式！</p>
 <h2 id="async-和-await"><a href="#async-和-await" class="headerlink" title="async 和 await"></a>async 和 await</h2><p>async 和 await 在项目中的耗时操作有很大应用空间，例如登陆等待操作、网络请求操作。下面我们利用官方文档来具体说明 async 的用途和具体执行流程</p>
-<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> <span class="string">'dart:async'</span>;</span><br><span class="line"></span><br><span class="line">Future&lt;<span class="keyword">void</span>&gt; printDailyNewsDigest() <span class="keyword">async</span> &#123;</span><br><span class="line">  <span class="keyword">var</span> newsDigest = <span class="keyword">await</span> gatherNewsReports();</span><br><span class="line">  <span class="built_in">print</span>(newsDigest);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">main() &#123;</span><br><span class="line">  printDailyNewsDigest();</span><br><span class="line">  printWinningLotteryNumbers();</span><br><span class="line">  printWeatherForecast();</span><br><span class="line">  printBaseballScore();</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">printWinningLotteryNumbers() &#123;</span><br><span class="line">  <span class="built_in">print</span>(<span class="string">'Winning lotto numbers: [23, 63, 87, 26, 2]'</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">printWeatherForecast() &#123;</span><br><span class="line">  <span class="built_in">print</span>(<span class="string">"Tomorrow's forecast: 70F, sunny."</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">printBaseballScore() &#123;</span><br><span class="line">  <span class="built_in">print</span>(<span class="string">'Baseball score: Red Sox 10, Yankees 0'</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> news = <span class="string">'&lt;gathered news goes here&gt;'</span>;</span><br><span class="line"><span class="keyword">const</span> oneSecond = <span class="built_in">Duration</span>(seconds: <span class="number">1</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// Imagine that this function is more complex and slow. :)</span></span><br><span class="line">Future&lt;<span class="built_in">String</span>&gt; gatherNewsReports() =&gt;</span><br><span class="line">    Future.delayed(oneSecond, () =&gt; news);</span><br></pre></td></tr></table></figure>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> <span class="string">&#x27;dart:async&#x27;</span>;</span><br><span class="line"></span><br><span class="line"><span class="title class_">Future</span>&lt;<span class="keyword">void</span>&gt; <span class="title function_">printDailyNewsDigest</span>() <span class="keyword">async</span> &#123;</span><br><span class="line">  <span class="keyword">var</span> newsDigest = <span class="keyword">await</span> <span class="title function_">gatherNewsReports</span>();</span><br><span class="line">  <span class="title function_">print</span>(newsDigest);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="title function_">main</span>() &#123;</span><br><span class="line">  <span class="title function_">printDailyNewsDigest</span>();</span><br><span class="line">  <span class="title function_">printWinningLotteryNumbers</span>();</span><br><span class="line">  <span class="title function_">printWeatherForecast</span>();</span><br><span class="line">  <span class="title function_">printBaseballScore</span>();</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="title function_">printWinningLotteryNumbers</span>() &#123;</span><br><span class="line">  <span class="title function_">print</span>(<span class="string">&#x27;Winning lotto numbers: [23, 63, 87, 26, 2]&#x27;</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="title function_">printWeatherForecast</span>() &#123;</span><br><span class="line">  <span class="title function_">print</span>(<span class="string">&quot;Tomorrow&#x27;s forecast: 70F, sunny.&quot;</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="title function_">printBaseballScore</span>() &#123;</span><br><span class="line">  <span class="title function_">print</span>(<span class="string">&#x27;Baseball score: Red Sox 10, Yankees 0&#x27;</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> news = <span class="string">&#x27;&lt;gathered news goes here&gt;&#x27;</span>;</span><br><span class="line"><span class="keyword">const</span> oneSecond = <span class="title class_">Duration</span>(seconds: <span class="number">1</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// Imagine that this function is more complex and slow. :)</span></span><br><span class="line"><span class="title class_">Future</span>&lt;<span class="title class_">String</span>&gt; <span class="title function_">gatherNewsReports</span>() =&gt;</span><br><span class="line">    <span class="title class_">Future</span>.<span class="title function_">delayed</span>(oneSecond, () =&gt; news);</span><br></pre></td></tr></table></figure>
+
 <p>其中，gatherNewsReport 执行耗时操作，如果不将这个函数进行异步处理，代码执行将会受到阻塞。当使用了异步处理之后，执行顺序如下图所示：</p>
-<figure class="image-bubble">
-                <div class="img-lightbox">
-                    <div class="overlay"></div>
-                    <img src="async-await.png" alt="异步程序执行顺序" title>
-                </div>
-                <div class="image-caption">异步程序执行顺序</div>
-            </figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/06/27/flutterapp4/async-await.png" alt="异步程序执行顺序"></div><div class="image-caption">异步程序执行顺序</div></figure>
 <p>可以看到，程序的执行顺序如下</p>
 <ol>
 <li>程序开始执行</li>
@@ -222,24 +220,30 @@
 <li>pubspec.yaml，添加 cloud_firestore 依赖包并保存（如果出现问题打开 <code>android/app/build.gradle</code>，然后找到 minSdkVersion 16 这一行，把这一行改为 minSdkVersion 21，并保存文件。）</li>
 <li>在你的 Firebase console 中，点击 Add project，新建一个 Firebase 项目；</li>
 <li>在 Flutter 项目目录中，打开文件 <code>android/app/src/main/AndroidManifest.xml</code>；在 manifest 中，找到 package 属性中的值，它代表的是 Android 的包名（类似于 com.yourcompany.yourproject 这样的）复制这个值；这个值填入 package name；</li>
-<li>点击 Register App；在 Firebase 中按照里面的步骤下载 google-services.json 文件；回到 Flutter 应用目录，将 google-services.json（就是你刚刚下载的文件）放入到 android/app 目录中；</li>
-<li>在 IDE 或者编辑器中，打开 android/app/build.gradle 文件，然后将下列这一行粘贴到文本中：</li>
+<li>点击 Register App；在 Firebase 中按照里面的步骤下载 google-services.json 文件；回到 Flutter 应用目录，将 google-services.json（就是你刚刚下载的文件）放入到 android&#x2F;app 目录中；</li>
+<li>在 IDE 或者编辑器中，打开 android&#x2F;app&#x2F;build.gradle 文件，然后将下列这一行粘贴到文本中：</li>
 </ol>
-<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">apply plugin: <span class="string">'com.google.gms.google-services'</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">apply plugin: <span class="string">&#x27;com.google.gms.google-services&#x27;</span></span><br></pre></td></tr></table></figure>
+
 <ol start="6">
-<li><p>打开 android/build.gradle 文件，然后在里面的 buildscript 标签下，新增一个依赖：</p>
-<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">buildscript &#123;</span><br><span class="line">  repositories &#123;</span><br><span class="line">      <span class="comment">// ...</span></span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  dependencies &#123;</span><br><span class="line">      <span class="comment">// ...</span></span><br><span class="line">      classpath <span class="string">'com.google.gms:google-services:3.2.1'</span>   <span class="comment">// new</span></span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-</li>
-<li><p>在 cloud firestore 中添加自己的数据集</p>
-</li>
+<li>打开 android&#x2F;build.gradle 文件，然后在里面的 buildscript 标签下，新增一个依赖：</li>
 </ol>
-<h2 id="获取数据"><a href="#获取数据" class="headerlink" title="获取数据"></a>获取数据</h2><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Widget _buildBody(BuildContext context) &#123;</span><br><span class="line">  <span class="keyword">return</span> StreamBuilder&lt;QuerySnapshot&gt;(</span><br><span class="line">    stream: Firestore.instance.collection(<span class="string">'user'</span>).snapshots(),</span><br><span class="line">    builder: (context, snapshot) &#123;</span><br><span class="line">      <span class="keyword">if</span> (!snapshot.hasData) </span><br><span class="line">        <span class="keyword">return</span> LinearProgressIndicator();</span><br><span class="line">      <span class="keyword">return</span> _buildList(context, snapshot.data.documents);</span><br><span class="line">    &#125;,</span><br><span class="line">  );</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+  <figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">buildscript &#123;</span><br><span class="line">  repositories &#123;</span><br><span class="line">      <span class="comment">// ...</span></span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  dependencies &#123;</span><br><span class="line">      <span class="comment">// ...</span></span><br><span class="line">      classpath <span class="string">&#x27;com.google.gms:google-services:3.2.1&#x27;</span>   <span class="comment">// new</span></span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<ol start="7">
+<li>在 cloud firestore 中添加自己的数据集</li>
+</ol>
+<h2 id="获取数据"><a href="#获取数据" class="headerlink" title="获取数据"></a>获取数据</h2><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="title class_">Widget</span> <span class="title function_">_buildBody</span>(<span class="title class_">BuildContext</span> context) &#123;</span><br><span class="line">  <span class="keyword">return</span> <span class="title class_">StreamBuilder</span>&lt;<span class="title class_">QuerySnapshot</span>&gt;(</span><br><span class="line">    stream: <span class="title class_">Firestore</span>.instance.<span class="title function_">collection</span>(<span class="string">&#x27;user&#x27;</span>).<span class="title function_">snapshots</span>(),</span><br><span class="line">    builder: (context, snapshot) &#123;</span><br><span class="line">      <span class="keyword">if</span> (!snapshot.hasData) </span><br><span class="line">        <span class="keyword">return</span> <span class="title class_">LinearProgressIndicator</span>();</span><br><span class="line">      <span class="keyword">return</span> <span class="title function_">_buildList</span>(context, snapshot.data.documents);</span><br><span class="line">    &#125;,</span><br><span class="line">  );</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
 <p>当然，在这之前别忘了导入包。然后我们利用 <code>Firestore.instance.collection(&#39;user&#39;).snapshots()</code> 语句得到对应的数据集，即声明中的Collection，将这些文件传给snapshot</p>
-<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//读取firebase数据</span></span><br><span class="line">DocumentSnapshot ds;</span><br><span class="line"><span class="built_in">List</span>&lt;DocumentSnapshot&gt; l;</span><br><span class="line"></span><br><span class="line"><span class="keyword">var</span> userMap = <span class="built_in">Map</span>&lt;<span class="built_in">String</span>, <span class="built_in">String</span>&gt;();</span><br><span class="line">l = snapshot.map((data) =&gt; ds = data).toList();</span><br><span class="line"><span class="keyword">for</span> (<span class="built_in">int</span> i = <span class="number">0</span>;i&lt;l.length;i++)&#123;</span><br><span class="line">  record = Record.fromSnapshot(l[i]);</span><br><span class="line">  userMap.putIfAbsent(record.name, () =&gt; record.pw);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//读取firebase数据</span></span><br><span class="line"><span class="title class_">DocumentSnapshot</span> ds;</span><br><span class="line"><span class="title class_">List</span>&lt;<span class="title class_">DocumentSnapshot</span>&gt; l;</span><br><span class="line"></span><br><span class="line"><span class="keyword">var</span> userMap = <span class="title class_">Map</span>&lt;<span class="title class_">String</span>, <span class="title class_">String</span>&gt;();</span><br><span class="line">l = snapshot.<span class="title function_">map</span>((data) =&gt; ds = data).<span class="title function_">toList</span>();</span><br><span class="line"><span class="keyword">for</span> (<span class="built_in">int</span> i = <span class="number">0</span>;i&lt;l.length;i++)&#123;</span><br><span class="line">  record = <span class="title class_">Record</span>.<span class="title function_">fromSnapshot</span>(l[i]);</span><br><span class="line">  userMap.<span class="title function_">putIfAbsent</span>(record.name, () =&gt; record.pw);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
 <p>首先我们定义了DocumentSnapshot类型变量，随后核心代码</p>
-<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">l = snapshot.map((data) =&gt; ds = data).toList();</span><br></pre></td></tr></table></figure>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">l = snapshot.<span class="title function_">map</span>((data) =&gt; ds = data).<span class="title function_">toList</span>();</span><br></pre></td></tr></table></figure>
+
 <p>(data)相当于一个迭代器(这个语法查了半天才知道)，随后我们将snapshot中存储的DocumentSnapshot 转换为 List 类型，方便我们读取。<br>在此之前，我们要定义一个接受数据的类型，在我的项目里定义了一个 Record 类型，来存储 firestore 中的数据类型 userName 和 passWord，代码如下</p>
-<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Record</span> </span>&#123;</span><br><span class="line">  <span class="keyword">final</span> <span class="built_in">String</span> name;</span><br><span class="line">  <span class="keyword">final</span> <span class="built_in">String</span> pw;</span><br><span class="line">  <span class="keyword">final</span> DocumentReference reference;</span><br><span class="line">  Record.fromMap(<span class="built_in">Map</span>&lt;<span class="built_in">String</span>, <span class="built_in">dynamic</span>&gt; map, &#123;<span class="keyword">this</span>.reference&#125;)</span><br><span class="line">      : <span class="keyword">assert</span>(map[<span class="string">'userName'</span>] != <span class="keyword">null</span>),</span><br><span class="line">        <span class="keyword">assert</span>(map[<span class="string">'passWord'</span>] != <span class="keyword">null</span>),</span><br><span class="line">        name = map[<span class="string">'userName'</span>],</span><br><span class="line">        pw = map[<span class="string">'passWord'</span>];</span><br><span class="line">  Record.fromSnapshot(DocumentSnapshot snapshot)</span><br><span class="line">      : <span class="keyword">this</span>.fromMap(snapshot.data, reference: snapshot.reference);</span><br><span class="line"></span><br><span class="line">  <span class="meta">@override</span></span><br><span class="line">  <span class="built_in">String</span> toString() =&gt; <span class="string">"Record&lt;<span class="subst">$name</span>:<span class="subst">$pw</span>&gt;"</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">Record</span> </span>&#123;</span><br><span class="line">  <span class="keyword">final</span> <span class="title class_">String</span> name;</span><br><span class="line">  <span class="keyword">final</span> <span class="title class_">String</span> pw;</span><br><span class="line">  <span class="keyword">final</span> <span class="title class_">DocumentReference</span> reference;</span><br><span class="line">  <span class="title class_">Record</span>.<span class="title function_">fromMap</span>(<span class="title class_">Map</span>&lt;<span class="title class_">String</span>, <span class="built_in">dynamic</span>&gt; map, &#123;<span class="keyword">this</span>.reference&#125;)</span><br><span class="line">      : <span class="keyword">assert</span>(map[<span class="string">&#x27;userName&#x27;</span>] != <span class="keyword">null</span>),</span><br><span class="line">        <span class="keyword">assert</span>(map[<span class="string">&#x27;passWord&#x27;</span>] != <span class="keyword">null</span>),</span><br><span class="line">        name = map[<span class="string">&#x27;userName&#x27;</span>],</span><br><span class="line">        pw = map[<span class="string">&#x27;passWord&#x27;</span>];</span><br><span class="line">  <span class="title class_">Record</span>.<span class="title function_">fromSnapshot</span>(<span class="title class_">DocumentSnapshot</span> snapshot)</span><br><span class="line">      : <span class="keyword">this</span>.<span class="title function_">fromMap</span>(snapshot.data, reference: snapshot.reference);</span><br><span class="line"></span><br><span class="line">  <span class="meta">@override</span></span><br><span class="line">  <span class="title class_">String</span> <span class="title function_">toString</span>() =&gt; <span class="string">&quot;Record&lt;<span class="subst">$name</span>:<span class="subst">$pw</span>&gt;&quot;</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
 <p>最后，为了方便在程序中使用，我们建立了一个 Map ，首先将我们需要的数据（在这个项目中是用户名和密码）加入 Map ，来使得数据之间通过映射关系可以相互查找，</p>
 <p>码那么多字好累啊，加油干！</p>
 
@@ -251,12 +255,12 @@
         
 
         
-        让我们一起加油啊！本文链接：<a href="/2019/06/27/flutterapp4/" target="_blank" rel="external">http://www.allenmistake.top/2019/06/27/flutterapp4/</a>
+        让我们一起加油啊！本文链接：<a href="https://allenmistake.top/2019/06/27/flutterapp4/" target="_blank" rel="external noopener">https://allenmistake.top/2019/06/27/flutterapp4/</a>
         
     </div>
     
     <footer>
-        <a href="http://www.allenmistake.top">
+        <a href="https://allenmistake.top">
             <img src="/img/avatar.jpg" alt="weitanori">
             weitanori
         </a>
@@ -268,7 +272,7 @@
 
         <div class="post-footer">
             
-	<ul class="article-tag-list"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Flutter/">Flutter</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/开源项目/">开源项目</a></li></ul>
+	<ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Flutter/" rel="tag">Flutter</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/" rel="tag">开源项目</a></li></ul>
 
 
             
@@ -278,7 +282,7 @@
 <div class="page-share" id="pageShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2019/06/27/flutterapp4/&title=《dart中的异步初级+获取firebase数据》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2019/06/27/flutterapp4/&title=《dart中的异步初级+获取firebase数据》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -288,22 +292,22 @@
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2019/06/27/flutterapp4/&title=《dart中的异步初级+获取firebase数据》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2019/06/27/flutterapp4/&title=《dart中的异步初级+获取firebase数据》 — AllenMistake的小屋&source=Dart是一个单线程的语言，遇到有延迟的运算（比如IO操作、延时执行）时，线程中按顺序执行的运算就会阻塞，用户就会感觉到卡顿，于是通常用异步处理来解决这个问题。" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2019/06/27/flutterapp4/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2019/06/27/flutterapp4/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《dart中的异步初级+获取firebase数据》 — AllenMistake的小屋&url=http://www.allenmistake.top/2019/06/27/flutterapp4/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《dart中的异步初级+获取firebase数据》 — AllenMistake的小屋&url=https://allenmistake.top/2019/06/27/flutterapp4/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2019/06/27/flutterapp4/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2019/06/27/flutterapp4/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -363,29 +367,7 @@
 
 
 
-<section class="comments" id="comments">
-    <div id="gitalk-container"></div>
-    <link rel="stylesheet" href="https://unpkg.com/gitalk/dist/gitalk.css">
-    <script src="https://unpkg.com/gitalk/dist/gitalk.min.js"></script>
-    <script>
-        var id = location.pathname
-        if (location.pathname.length > 50) {
-          id = location.pathname.replace(/\/\d+\/\d+\/\d+\//, '').replace('/', '').substring(0, 50)
-        }
-        const gitalk = new Gitalk({
-          clientID: 'f2e7170563443c9d6dc6',
-          clientSecret: '4ea243a5d42f28c1df908257b38c4af96d0ff1cf',
-          repo: 'allenmistake.github.io',
-          owner: 'allenmistake',
-          admin: ['allenmistake'],
-          id: id,      // Ensure uniqueness and length less than 50
-          title: document.title.split('|')[0],
-          distractionFreeMode: false  // Facebook-like distraction free mode
-        })
-
-        gitalk.render('gitalk-container')
-    </script>
-</section>
+<section class="comments" id="comments"><a class="post-more" target="_blank" rel="noopener noreferrer" href="https://github.com/AllenMistake/allenmistake.github.io/issues/38">在 GitHub 查看或参与讨论 ↗</a></section>
 
 
 
@@ -413,14 +395,14 @@
             
                 <span><a href="/atom.xml" target="_blank" class="rss" title="rss"><i class="icon icon-lg icon-rss"></i></a></span>
             
-            <span>博客内容遵循 <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
+            <span>博客内容遵循 <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">知识共享 署名 - 非商业性 - 相同方式共享 4.0 国际协议</a></span>
         </p>
     </div>
     <div class="bottom">
         <p><span>weitanori &copy; 2015 - 2026</span>
             <span>
                 
-                Power by <a href="http://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
+                Power by <a href="https://hexo.io/" target="_blank">Hexo</a> Theme <a href="https://github.com/yscoder/hexo-theme-indigo" target="_blank">indigo</a>
             </span>
         </p>
     </div>
@@ -435,7 +417,7 @@
 <div class="global-share" id="globalShare">
     <ul class="reset share-icons">
       <li>
-        <a class="weibo share-sns" target="_blank" href="http://service.weibo.com/share/share.php?url=http://www.allenmistake.top/2019/06/27/flutterapp4/&title=《dart中的异步初级+获取firebase数据》 — AllenMistake的小屋&pic=http://www.allenmistake.top/img/avatar.jpg" data-title="微博">
+        <a class="weibo share-sns" target="_blank" href="https://service.weibo.com/share/share.php?url=https://allenmistake.top/2019/06/27/flutterapp4/&title=《dart中的异步初级+获取firebase数据》 — AllenMistake的小屋&pic=https://allenmistake.top/img/avatar.jpg" data-title="微博">
           <i class="icon icon-weibo"></i>
         </a>
       </li>
@@ -445,22 +427,22 @@
         </a>
       </li>
       <li>
-        <a class="qq share-sns" target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=http://www.allenmistake.top/2019/06/27/flutterapp4/&title=《dart中的异步初级+获取firebase数据》 — AllenMistake的小屋&source=一个ee转cs的变成小白" data-title=" QQ">
+        <a class="qq share-sns" target="_blank" href="https://connect.qq.com/widget/shareqq/index.html?url=https://allenmistake.top/2019/06/27/flutterapp4/&title=《dart中的异步初级+获取firebase数据》 — AllenMistake的小屋&source=Dart是一个单线程的语言，遇到有延迟的运算（比如IO操作、延时执行）时，线程中按顺序执行的运算就会阻塞，用户就会感觉到卡顿，于是通常用异步处理来解决这个问题。" data-title=" QQ">
           <i class="icon icon-qq"></i>
         </a>
       </li>
       <li>
-        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=http://www.allenmistake.top/2019/06/27/flutterapp4/" data-title=" Facebook">
+        <a class="facebook share-sns" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://allenmistake.top/2019/06/27/flutterapp4/" data-title=" Facebook">
           <i class="icon icon-facebook"></i>
         </a>
       </li>
       <li>
-        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《dart中的异步初级+获取firebase数据》 — AllenMistake的小屋&url=http://www.allenmistake.top/2019/06/27/flutterapp4/&via=http://www.allenmistake.top" data-title=" Twitter">
+        <a class="twitter share-sns" target="_blank" href="https://twitter.com/intent/tweet?text=《dart中的异步初级+获取firebase数据》 — AllenMistake的小屋&url=https://allenmistake.top/2019/06/27/flutterapp4/&via=https://allenmistake.top" data-title=" Twitter">
           <i class="icon icon-twitter"></i>
         </a>
       </li>
       <li>
-        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=http://www.allenmistake.top/2019/06/27/flutterapp4/" data-title=" Google+">
+        <a class="google share-sns" target="_blank" href="https://plus.google.com/share?url=https://allenmistake.top/2019/06/27/flutterapp4/" data-title=" Google+">
           <i class="icon icon-google-plus"></i>
         </a>
       </li>
@@ -471,20 +453,20 @@
 <div class="page-modal wx-share" id="wxShare">
     <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
     <p>扫一扫，分享到微信</p>
-    <img src="//api.qrserver.com/v1/create-qr-code/?data=http://www.allenmistake.top/2019/06/27/flutterapp4/" alt="微信分享二维码">
+    <img src="//api.qrserver.com/v1/create-qr-code/?data=https://allenmistake.top/2019/06/27/flutterapp4/" alt="微信分享二维码">
 </div>
 
 
 
 
-    <script src="//cdn.bootcss.com/node-waves/0.7.4/waves.min.js"></script>
+    <script src="/js/waves.min.js"></script>
 <script>
 var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 </script>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/main.min.js"></script>
+<script src="/js/main.min.js?v=1.7.2"></script>
 
 
 <div class="search-panel" id="search-panel">
@@ -504,7 +486,7 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 </li>
 </template>
 
-<script src="//unpkg.com/hexo-theme-material-indigo@latest/js/search.min.js" async></script>
+<script src="/js/search.min.js?v=1.7.2" async></script>
 
 
 
@@ -532,7 +514,7 @@ MathJax.Hub.Queue(function() {
 
 
 
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
 
 
