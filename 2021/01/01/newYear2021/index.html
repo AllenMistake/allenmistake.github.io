@@ -74,7 +74,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 
 <meta name="generator" content="Hexo 8.1.2"><link rel="stylesheet" href="/assets/css/APlayer.min.css" class="aplayer-style-marker" media="print" onload="this.media='all'">
 <script class="aplayer-script-marker" async fetchpriority="low" src="/assets/js/APlayer.min.js" onload="window.dispatchEvent(new Event('player-ready'))"></script>
-</head>
+<style>.desk-audio-state{font-size:13px;color:#626675;text-align:center}.desk-audio-state button{background:none;color:#3f51b5;border:0;cursor:pointer;margin-left:8px}</style><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -234,26 +234,111 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 </ul>
 <p>之前说减少对于游戏的依赖，我发现执行的挺成功，但是感觉由游戏转到视频上了，对于文字性的东西吸收的越来越浅，这样不好，太浮躁了，希望2021能沉下心来，用微单更好的捕捉生活美好吧</p>
 <p>过年我想再写一篇，今天就先到这里吧，总之，2020，再见</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2021/01/01/newYear2021/bye.jpg" alt="goodbye"></div><div class="image-caption">goodbye</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/abae2089e0f6ebc3dc31d963-640.webp 640w, /media/img/abae2089e0f6ebc3dc31d963-1200.webp 1200w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="6000" height="4000" src="/2021/01/01/newYear2021/bye.jpg" alt="goodbye"></picture></div><div class="image-caption">goodbye</div></figure>
 
-        <div id="aplayer-rzMdDFWW" class="aplayer aplayer-tag-marker" style="margin-bottom: 20px;">
+        <div id="aplayer-mEPEMJMv" class="aplayer aplayer-tag-marker" style="margin-bottom: 20px;">
             <pre class="aplayer-lrc-content"></pre>
         </div>
-        <script>(function(){function start(){var ap = new APlayer({preload: "none",
-            element: document.getElementById("aplayer-rzMdDFWW"),
+        <script>(function deskPlayer(element,create,automatic){
+ if(!element)return
+ const status=document.createElement('div')
+ status.className='desk-audio-state'
+ status.setAttribute('role','status')
+ element.after(status)
+ let initialized=false,slow
+ function message(text,retry){
+   status.textContent=text
+   if(!retry)return
+   const button=document.createElement('button')
+   button.type='button'
+   button.textContent='重试'
+   button.onclick=retry
+   status.appendChild(button)
+ }
+ function scriptFailed(){
+   if(initialized)return
+   message('播放器加载较慢。',()=>{
+     if(window.APlayer)return start()
+     message('正在加载播放器…')
+     const script=document.createElement('script')
+     script.src='/assets/js/APlayer.min.js'
+     script.onload=()=>window.dispatchEvent(new Event('player-ready'))
+     script.onerror=scriptFailed
+     document.head.appendChild(script)
+     clearTimeout(slow)
+     slow=setTimeout(scriptFailed,12000)
+   })
+ }
+ function start(){
+   if(initialized||!window.APlayer)return
+   initialized=true
+   clearTimeout(slow)
+   const player=create(),audio=player.audio
+   const ready=()=>message('')
+   const retry=()=>{
+     message('重新缓冲中…')
+     audio.preload='auto'
+     audio.load()
+     if(wantsPlay)player.play()
+   }
+   let wantsPlay=!!player.options.autoplay
+   audio.addEventListener('play',()=>{wantsPlay=true})
+   audio.addEventListener('pause',()=>{if(!audio.error)wantsPlay=false})
+   audio.addEventListener('error',()=>message('音乐加载失败。',retry))
+   audio.addEventListener('waiting',()=>message('正在缓冲…',retry))
+   audio.addEventListener('stalled',()=>{if(audio.readyState<3)message('连接较慢。',retry)})
+   for(const event of ['playing','canplay','ended'])audio.addEventListener(event,ready)
+   ready()
+   if(!automatic)return
+   function afterPaint(){
+     if(audio.error)return
+     if(!audio.paused||audio.readyState>=3){audio.preload='auto';return}
+     audio.preload='metadata'
+     let observer,timer
+     function buffer(){
+       observer?.disconnect()
+       clearTimeout(timer)
+       if(audio.error)return
+       audio.preload='auto'
+       if(audio.readyState<3)message('正在缓冲…')
+     }
+     // Begin even if the reader stays at the top. Never call play() during prefetch.
+     timer=setTimeout(buffer,2200)
+     if('IntersectionObserver' in window){
+       observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))buffer()},{rootMargin:'650px'})
+       observer.observe(element)
+     }
+   }
+   function schedule(){
+     let started=false
+     const run=()=>{if(!started){started=true;afterPaint()}}
+     requestAnimationFrame(()=>requestAnimationFrame(run))
+     setTimeout(run,450)
+   }
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true})
+   else schedule()
+ }
+ if(window.APlayer)start()
+ else{
+   message('正在加载播放器…')
+   window.addEventListener('player-ready',start,{once:true})
+   slow=setTimeout(scriptFailed,10000)
+ }
+})(document.getElementById("aplayer-mEPEMJMv"),function(){var ap = new APlayer({preload: "none",
+            element: document.getElementById("aplayer-mEPEMJMv"),
             narrow: false,
             autoplay: true,
             showlrc: false,
             music: {
               title: "我的姑娘 她在远方",
               author: "隔壁老樊",
-              url: "我的姑娘.mp3",
+              url: "/media/audio/846a25f84bf3051ca53ee0db-160.mp3",
               pic: "/2021/01/01/newYear2021/head.jpg",
               lrc: ""
             }
           });
           window.aplayers || (window.aplayers = []);
-          window.aplayers.push(ap);}if(window.APlayer)start();else window.addEventListener("player-ready",start,{once:true})})()</script>
+          window.aplayers.push(ap);return ap},true)</script>
         </div>
 
         <blockquote class="post-copyright">
@@ -520,5 +605,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

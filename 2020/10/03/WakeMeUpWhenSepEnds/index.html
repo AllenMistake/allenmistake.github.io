@@ -75,7 +75,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 
 <meta name="generator" content="Hexo 8.1.2"><link rel="stylesheet" href="/assets/css/APlayer.min.css" class="aplayer-style-marker" media="print" onload="this.media='all'">
 <script class="aplayer-script-marker" async fetchpriority="low" src="/assets/js/APlayer.min.js" onload="window.dispatchEvent(new Event('player-ready'))"></script>
-</head>
+<style>.desk-audio-state{font-size:13px;color:#626675;text-align:center}.desk-audio-state button{background:none;color:#3f51b5;border:0;cursor:pointer;margin-left:8px}</style><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -218,7 +218,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 
         </div>
         <div class="post-content" id="post-content" itemprop="postContent">
-            <figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2020/10/03/WakeMeUpWhenSepEnds/fall.jpg" alt="It&#39;s time to welcome fall"></div><div class="image-caption">It's time to welcome fall</div></figure>
+            <figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/4b0e94c444c6bba3a3ad785b-640.webp 640w, /media/img/4b0e94c444c6bba3a3ad785b-1200.webp 1200w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="3504" height="2336" src="/2020/10/03/WakeMeUpWhenSepEnds/fall.jpg" alt="It&#39;s time to welcome fall"></picture></div><div class="image-caption">It's time to welcome fall</div></figure>
 <p>一场秋雨一场凉，提醒大家注意天气变化，不要像我一样，闹完嗓子接着感冒。</p>
 <h2 id="培养爱好"><a href="#培养爱好" class="headerlink" title="培养爱好"></a>培养爱好</h2><p>九月份找完工作就开始学习摄影了，可惜没有什么机会拍人像，只能拍一拍风景，其实关于拍照学习的东西还有很多，目前也只是简单的看了一下大概的摄像参数，之后的</p>
 <ul>
@@ -227,29 +227,114 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <li>后期的色调与主题的呼应</li>
 </ul>
 <p>都是需要去学习的，争取在过年前把这些系统学习一下，如果情况顺利的话我可能会把我的学习过程记录在这里。</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2020/10/03/WakeMeUpWhenSepEnds/%E8%A5%BF%E5%AE%89.jpg" alt="之前比较随笔拍的一张，仔细看图片还有点发虚"></div><div class="image-caption">之前比较随笔拍的一张，仔细看图片还有点发虚</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/2be91d2d69a26d23c04a07ad-640.webp 640w, /media/img/2be91d2d69a26d23c04a07ad-1200.webp 1200w"><img data-desk-photo loading="lazy" decoding="async" width="6000" height="3376" src="/2020/10/03/WakeMeUpWhenSepEnds/%E8%A5%BF%E5%AE%89.jpg" alt="之前比较随笔拍的一张，仔细看图片还有点发虚"></picture></div><div class="image-caption">之前比较随笔拍的一张，仔细看图片还有点发虚</div></figure>
 <h2 id="Wake-Me-Up"><a href="#Wake-Me-Up" class="headerlink" title="Wake Me Up"></a>Wake Me Up</h2><p>既然工作已经确定了，那剩下就要好好搞论文了~</p>
 <p>争取在放假之前把论文前三章写出来，应该问题不大。</p>
 <p>还是应该读书了，十月份至少读一本书吧，其实九月份看了《乌合之众》，但是并没有看完，这个前言实在是很劝退，但是我觉得分析得很中肯，其实《乌合之众》更像是一种观察报告，译者强调了一点，他无法对未来有很强的预见作用并用《资本论》来对比，诚然《乌合之众》有它自身的魅力，不然不可能被大家推荐来推荐去，就算现在问我的态度，我还是推荐的，但我更推荐大家去批判性的看，要有自己的思考，这本书有很强的局限性。</p>
 
-        <div id="aplayer-qMQILGhH" class="aplayer aplayer-tag-marker" style="margin-bottom: 20px;">
+        <div id="aplayer-uHmDAAmR" class="aplayer aplayer-tag-marker" style="margin-bottom: 20px;">
             <pre class="aplayer-lrc-content"></pre>
         </div>
-        <script>(function(){function start(){var ap = new APlayer({preload: "none",
-            element: document.getElementById("aplayer-qMQILGhH"),
+        <script>(function deskPlayer(element,create,automatic){
+ if(!element)return
+ const status=document.createElement('div')
+ status.className='desk-audio-state'
+ status.setAttribute('role','status')
+ element.after(status)
+ let initialized=false,slow
+ function message(text,retry){
+   status.textContent=text
+   if(!retry)return
+   const button=document.createElement('button')
+   button.type='button'
+   button.textContent='重试'
+   button.onclick=retry
+   status.appendChild(button)
+ }
+ function scriptFailed(){
+   if(initialized)return
+   message('播放器加载较慢。',()=>{
+     if(window.APlayer)return start()
+     message('正在加载播放器…')
+     const script=document.createElement('script')
+     script.src='/assets/js/APlayer.min.js'
+     script.onload=()=>window.dispatchEvent(new Event('player-ready'))
+     script.onerror=scriptFailed
+     document.head.appendChild(script)
+     clearTimeout(slow)
+     slow=setTimeout(scriptFailed,12000)
+   })
+ }
+ function start(){
+   if(initialized||!window.APlayer)return
+   initialized=true
+   clearTimeout(slow)
+   const player=create(),audio=player.audio
+   const ready=()=>message('')
+   const retry=()=>{
+     message('重新缓冲中…')
+     audio.preload='auto'
+     audio.load()
+     if(wantsPlay)player.play()
+   }
+   let wantsPlay=!!player.options.autoplay
+   audio.addEventListener('play',()=>{wantsPlay=true})
+   audio.addEventListener('pause',()=>{if(!audio.error)wantsPlay=false})
+   audio.addEventListener('error',()=>message('音乐加载失败。',retry))
+   audio.addEventListener('waiting',()=>message('正在缓冲…',retry))
+   audio.addEventListener('stalled',()=>{if(audio.readyState<3)message('连接较慢。',retry)})
+   for(const event of ['playing','canplay','ended'])audio.addEventListener(event,ready)
+   ready()
+   if(!automatic)return
+   function afterPaint(){
+     if(audio.error)return
+     if(!audio.paused||audio.readyState>=3){audio.preload='auto';return}
+     audio.preload='metadata'
+     let observer,timer
+     function buffer(){
+       observer?.disconnect()
+       clearTimeout(timer)
+       if(audio.error)return
+       audio.preload='auto'
+       if(audio.readyState<3)message('正在缓冲…')
+     }
+     // Begin even if the reader stays at the top. Never call play() during prefetch.
+     timer=setTimeout(buffer,2200)
+     if('IntersectionObserver' in window){
+       observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))buffer()},{rootMargin:'650px'})
+       observer.observe(element)
+     }
+   }
+   function schedule(){
+     let started=false
+     const run=()=>{if(!started){started=true;afterPaint()}}
+     requestAnimationFrame(()=>requestAnimationFrame(run))
+     setTimeout(run,450)
+   }
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true})
+   else schedule()
+ }
+ if(window.APlayer)start()
+ else{
+   message('正在加载播放器…')
+   window.addEventListener('player-ready',start,{once:true})
+   slow=setTimeout(scriptFailed,10000)
+ }
+})(document.getElementById("aplayer-uHmDAAmR"),function(){var ap = new APlayer({preload: "none",
+            element: document.getElementById("aplayer-uHmDAAmR"),
             narrow: false,
             autoplay: true,
             showlrc: false,
             music: {
               title: "Wake Me up When September Ends",
               author: "Green Day",
-              url: "September.mp3",
+              url: "/media/audio/83ce0cb152afc4ff40d876d2-160.mp3",
               pic: "/2020/10/03/WakeMeUpWhenSepEnds/September.jpg",
               lrc: ""
             }
           });
           window.aplayers || (window.aplayers = []);
-          window.aplayers.push(ap);}if(window.APlayer)start();else window.addEventListener("player-ready",start,{once:true})})()</script>
+          window.aplayers.push(ap);return ap},true)</script>
 
         </div>
 
@@ -519,5 +604,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

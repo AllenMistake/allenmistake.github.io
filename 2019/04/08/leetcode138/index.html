@@ -75,7 +75,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -220,7 +220,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
         <div class="post-content" id="post-content" itemprop="postContent">
             <h2 id="题目"><a href="#题目" class="headerlink" title="题目"></a>题目</h2><p>给定一个链表，每个节点包含一个额外增加的随机指针，该指针可以指向链表中的任何节点或空节点。</p>
 <p>要求返回这个链表的深拷贝。</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/04/08/leetcode138/138.png" alt="示意图"></div><div class="image-caption">示意图</div></figure><br><strong>示例</strong>：</p>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/edaf6a1c3ba96b09728ca790-375.webp 375w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="375" height="129" src="/2019/04/08/leetcode138/138.png" alt="示意图"></picture></div><div class="image-caption">示意图</div></figure><br><strong>示例</strong>：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">输入：</span><br><span class="line">&#123;&quot;$id&quot;:&quot;1&quot;,&quot;next&quot;:&#123;&quot;$id&quot;:&quot;2&quot;,&quot;next&quot;:null,&quot;random&quot;:&#123;&quot;$ref&quot;:&quot;2&quot;&#125;,&quot;val&quot;:2&#125;,&quot;random&quot;:&#123;&quot;$ref&quot;:&quot;2&quot;&#125;,&quot;val&quot;:1&#125;</span><br><span class="line"></span><br><span class="line">解释：</span><br><span class="line">节点 1 的值是 1，它的下一个指针和随机指针都指向节点 2 。</span><br><span class="line">节点 2 的值是 2，它的下一个指针指向 null，随机指针指向它自己。</span><br></pre></td></tr></table></figure>
 
 <p>节点数据结构如下</p>
@@ -233,7 +233,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <p>作为一个优化的解决方案，我们可以将空间复杂度降低到常数。想法是将原始节点与其副本节点关联在一个链接列表中。这样，我们不需要额外的空间来跟踪新节点。</p>
 <p>该算法由以下三个步骤组成，也是三轮迭代。</p>
 <p>迭代原始列表并复制每个节点。每个节点的副本会立即跟随其原始副本。迭代新列表，并为每个复制的节点分配随机指针。恢复原始列表并提取重复的节点。该算法实现图示如下:</p>
-<p><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/04/08/leetcode138/138-1.jpg" alt="示意图1"></div><div class="image-caption">示意图1</div></figure><br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/04/08/leetcode138/138-2.png" alt="示意图2"></div><div class="image-caption">示意图2</div></figure>
+<p><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/d82b4cd5358289c5d6b92a62-640.webp 640w, /media/img/d82b4cd5358289c5d6b92a62-702.webp 702w"><img data-desk-photo loading="lazy" decoding="async" width="702" height="219" src="/2019/04/08/leetcode138/138-1.jpg" alt="示意图1"></picture></div><div class="image-caption">示意图1</div></figure><br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/0185d6efbbb9008bd0d38b14-640.webp 640w, /media/img/0185d6efbbb9008bd0d38b14-674.webp 674w"><img data-desk-photo loading="lazy" decoding="async" width="674" height="386" src="/2019/04/08/leetcode138/138-2.png" alt="示意图2"></picture></div><div class="image-caption">示意图2</div></figure>
 <h2 id="代码2：常数空间复杂度"><a href="#代码2：常数空间复杂度" class="headerlink" title="代码2：常数空间复杂度"></a>代码2：常数空间复杂度</h2><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">Node</span> <span class="title function_">copyRandomList</span><span class="params">(Node head)</span> &#123;</span><br><span class="line">    <span class="keyword">if</span> (head == <span class="literal">null</span>) <span class="keyword">return</span> <span class="literal">null</span>;</span><br><span class="line">    <span class="type">Node</span> <span class="variable">cur</span> <span class="operator">=</span> head;</span><br><span class="line">    <span class="comment">//第一步：copy一份，并放在原版后面</span></span><br><span class="line">    <span class="keyword">while</span> (cur != <span class="literal">null</span>) &#123;</span><br><span class="line">        <span class="type">Node</span> <span class="variable">next</span> <span class="operator">=</span> cur.next;</span><br><span class="line">        cur.next = <span class="keyword">new</span> <span class="title class_">Node</span>(cur.val, next, <span class="literal">null</span>);</span><br><span class="line">        cur = next;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="comment">//第二步：令copy的随机指针指向应该指向的copy</span></span><br><span class="line">    cur = head;</span><br><span class="line">    <span class="keyword">while</span> (cur != <span class="literal">null</span>) &#123;</span><br><span class="line">        <span class="keyword">if</span> (cur.random != <span class="literal">null</span>)</span><br><span class="line">            cur.next.random = cur.random.next;</span><br><span class="line">        cur = cur.next.next;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="comment">//第三步：把cpoy分离出来</span></span><br><span class="line">    cur = head;</span><br><span class="line">    <span class="type">Node</span> <span class="variable">copyHead</span> <span class="operator">=</span> head.next;</span><br><span class="line">    <span class="keyword">while</span> (cur != <span class="literal">null</span>) &#123;</span><br><span class="line">        <span class="type">Node</span> <span class="variable">next</span> <span class="operator">=</span> cur.next.next;</span><br><span class="line">        <span class="type">Node</span> <span class="variable">copy</span> <span class="operator">=</span> cur.next;</span><br><span class="line">        cur.next = next;</span><br><span class="line">        <span class="keyword">if</span> (next != <span class="literal">null</span>)</span><br><span class="line">            copy.next = next.next;</span><br><span class="line">        cur = next;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> copyHead;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <h2 id="更多关于链表的问题"><a href="#更多关于链表的问题" class="headerlink" title="更多关于链表的问题"></a>更多关于链表的问题</h2><p>更多关于链表的问题请转到<a target="_blank" rel="noopener" href="https://allenmistake.github.io/tags/%E9%93%BE%E8%A1%A8/">链表标签</a></p>
@@ -529,5 +529,39 @@ MathJax.Hub.Queue(function() {
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

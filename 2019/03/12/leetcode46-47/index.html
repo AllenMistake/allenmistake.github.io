@@ -73,7 +73,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -216,7 +216,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 
         </div>
         <div class="post-content" id="post-content" itemprop="postContent">
-            <figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/03/12/leetcode46-47/maze.jpg" alt="回溯与迷宫"></div><div class="image-caption">回溯与迷宫</div></figure>
+            <figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/aa1b9efdf62f1169fa197195-640.webp 640w, /media/img/aa1b9efdf62f1169fa197195-1200.webp 1200w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="3069" height="2010" src="/2019/03/12/leetcode46-47/maze.jpg" alt="回溯与迷宫"></picture></div><div class="image-caption">回溯与迷宫</div></figure>
 <h2 id="46排列组合1"><a href="#46排列组合1" class="headerlink" title="46排列组合1"></a>46排列组合1</h2><h3 id="题目"><a href="#题目" class="headerlink" title="题目"></a>题目</h3><p>Given a collection of distinct integers, return all possible permutations.</p>
 <p><strong>Example:</strong></p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Input: [1,2,3]</span><br><span class="line">Output:</span><br><span class="line">[</span><br><span class="line">  [1,2,3],</span><br><span class="line">  [1,3,2],</span><br><span class="line">  [2,1,3],</span><br><span class="line">  [2,3,1],</span><br><span class="line">  [3,1,2],</span><br><span class="line">  [3,2,1]</span><br><span class="line">]</span><br></pre></td></tr></table></figure>
@@ -243,7 +243,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <li>搜索空间均可以表示成树的样子</li>
 </ul>
 <h2 id="用回溯思想解决问题"><a href="#用回溯思想解决问题" class="headerlink" title="用回溯思想解决问题"></a>用回溯思想解决问题</h2><h3 id="回到问题"><a href="#回到问题" class="headerlink" title="回到问题"></a>回到问题</h3><h4 id="排列组合1"><a href="#排列组合1" class="headerlink" title="排列组合1"></a>排列组合1</h4><p>首先，我们来看，这是一种不需要剪枝的问题，得到的所有解一定唯一，那我们看一看程序是怎么实现回溯的：</p>
-<p>图示:<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/03/12/leetcode46-47/%E5%9B%9E%E6%BA%AF%E7%AE%97%E6%B3%95.png" alt="回溯算法"></div><div class="image-caption">回溯算法</div></figure></p>
+<p>图示:<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/32abba0b4113deb1499224d5-640.webp 640w, /media/img/32abba0b4113deb1499224d5-945.webp 945w"><img data-desk-photo loading="lazy" decoding="async" width="945" height="775" src="/2019/03/12/leetcode46-47/%E5%9B%9E%E6%BA%AF%E7%AE%97%E6%B3%95.png" alt="回溯算法"></picture></div><div class="image-caption">回溯算法</div></figure></p>
 <ol>
 <li>首先明确回溯是一个递归性质的问题，这道题模型是传一个待排列数组和原数组。</li>
 <li>从0位置依次加入待排列数组，由于每次递归都要从0位置开始判断，所以传入之后要先判断这个数组是否已经出现过这个位置上的数，如果不曾出现，把这个数加入到数组中，再次递归。</li>
@@ -536,5 +536,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

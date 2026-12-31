@@ -75,7 +75,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -228,10 +228,10 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 
 <h3 id="92-代码分析"><a href="#92-代码分析" class="headerlink" title="92-代码分析"></a>92-代码分析</h3><p>首先，我们利用给的 M ，找出第M个元素的位置，并将 M-1 位置标记为 pre ，M 标记为 start ，M+1 位置标记为 then ，然后执行第二个循环。<br>第二个循环的逻辑是交换节点，但是，我们并不是交换相邻的两个元素，而是将 <code>then</code> 换到 <code>pre.next</code> 的位置，这样才能达到翻转部分链表的目的：</p>
 <ol>
-<li>循环找到第 M 个元素<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/04/01/leetcode92-206/92-1.jpg" alt="第一次循环后"></div><div class="image-caption">第一次循环后</div></figure></li>
-<li>将 <code>then</code> 换到 <code>pre.next</code><br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/04/01/leetcode92-206/92-2.jpg" alt="第二个循环执行一次"></div><div class="image-caption">第二个循环执行一次</div></figure></li>
-<li>将<code>then</code>后移一个<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/04/01/leetcode92-206/92-3.jpg" alt="后移"></div><div class="image-caption">后移</div></figure></li>
-<li>继续循环<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/04/01/leetcode92-206/92-4.jpg" alt="第二个循环执行两次"></div><div class="image-caption">第二个循环执行两次</div></figure></li>
+<li>循环找到第 M 个元素<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/9e9dc911aa08f8ff471e460c-640.webp 640w, /media/img/9e9dc911aa08f8ff471e460c-648.webp 648w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="648" height="328" src="/2019/04/01/leetcode92-206/92-1.jpg" alt="第一次循环后"></picture></div><div class="image-caption">第一次循环后</div></figure></li>
+<li>将 <code>then</code> 换到 <code>pre.next</code><br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/72328f89ab2b8f0b7db85428-636.webp 636w"><img data-desk-photo loading="lazy" decoding="async" width="636" height="276" src="/2019/04/01/leetcode92-206/92-2.jpg" alt="第二个循环执行一次"></picture></div><div class="image-caption">第二个循环执行一次</div></figure></li>
+<li>将<code>then</code>后移一个<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/c7fae7fed2243b0ffdfb7ee6-620.webp 620w"><img data-desk-photo loading="lazy" decoding="async" width="620" height="271" src="/2019/04/01/leetcode92-206/92-3.jpg" alt="后移"></picture></div><div class="image-caption">后移</div></figure></li>
+<li>继续循环<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/a4269a4d027181e69778a6f7-631.webp 631w"><img data-desk-photo loading="lazy" decoding="async" width="631" height="277" src="/2019/04/01/leetcode92-206/92-4.jpg" alt="第二个循环执行两次"></picture></div><div class="image-caption">第二个循环执行两次</div></figure></li>
 </ol>
 <p>为了达到这个目的，我们要声明三个指针</p>
 <ul>
@@ -522,5 +522,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

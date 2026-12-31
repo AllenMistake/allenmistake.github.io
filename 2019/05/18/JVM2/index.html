@@ -72,7 +72,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -220,7 +220,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <li>检查这个符号引用代表的类是否已经被加载，解析和初始化过。如果没有，那必须先执行响应的类加载过程；</li>
 <li>在类加载检查功通过后，为新生对象分配内存。对象所需的内存大小在类加载完成后便可完全确定。</li>
 </ol>
-<h2 id="从源文件到字节码"><a href="#从源文件到字节码" class="headerlink" title="从源文件到字节码"></a>从源文件到字节码</h2><h3 id="过程"><a href="#过程" class="headerlink" title="过程"></a>过程</h3><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/05/18/JVM2/%E8%BF%87%E7%A8%8B.png" alt="源码转化成字节码的过程"></div><div class="image-caption">源码转化成字节码的过程</div></figure>
+<h2 id="从源文件到字节码"><a href="#从源文件到字节码" class="headerlink" title="从源文件到字节码"></a>从源文件到字节码</h2><h3 id="过程"><a href="#过程" class="headerlink" title="过程"></a>过程</h3><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/2bf6dee332eb9fba31d9d4aa-640.webp 640w, /media/img/2bf6dee332eb9fba31d9d4aa-1032.webp 1032w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="1032" height="518" src="/2019/05/18/JVM2/%E8%BF%87%E7%A8%8B.png" alt="源码转化成字节码的过程"></picture></div><div class="image-caption">源码转化成字节码的过程</div></figure>
 <h3 id="分析"><a href="#分析" class="headerlink" title="分析"></a>分析</h3><p>词法解析是通过空格分割出单词、操作符、控制符符等信息，将其形成 token 信息流， 传递给语法解析器；在语法解析时，把词法解析得到的 token 信息流按照  Java 语法规则组装成一颗语法树，如图虚线框所示；在语义分析阶段，需要检查关键字的使用是否合理、类型是否匹配、作用域是否正确等；当语义分析完成之后，即可生成字节码。</p>
 <p>字节码必须通过类加载过程加载到 JVM 环境，才可以执行。执行有三种模式：第一，解释执行；第二，JIT编译执行；第三，JIT 编译与解释混合执行（主流JVM默认执行模式）。混合执行模式的优势在于解释器<strong>在启动时先解释执行</strong>，省去编译时间。随着时间推进，JVM 通过热点代码统计分析，识别高频的方法调用、循环体、公共模块等，<strong>基于强大的 JIT 动态编译技术，将热点代码转换成机器码，直接交给 CPU 执行</strong>。<br>JIT 的作用是将 Java 字节码动态的编译成可以直接发送给处理器指令执行的机器码。</p>
 
@@ -492,5 +492,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

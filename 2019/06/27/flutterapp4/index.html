@@ -28,7 +28,7 @@
     <meta name="theme-color" content="#3F51B5">
     
     
-    <meta name="keywords" content="Flutter,开源项目">
+    <meta name="keywords" content="开源项目,Flutter">
     <meta name="description" content="Dart是一个单线程的语言，遇到有延迟的运算（比如IO操作、延时执行）时，线程中按顺序执行的运算就会阻塞，用户就会感觉到卡顿，于是通常用异步处理来解决这个问题。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="dart中的异步初级+获取firebase数据">
@@ -73,7 +73,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -221,7 +221,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> <span class="string">&#x27;dart:async&#x27;</span>;</span><br><span class="line"></span><br><span class="line"><span class="title class_">Future</span>&lt;<span class="keyword">void</span>&gt; <span class="title function_">printDailyNewsDigest</span>() <span class="keyword">async</span> &#123;</span><br><span class="line">  <span class="keyword">var</span> newsDigest = <span class="keyword">await</span> <span class="title function_">gatherNewsReports</span>();</span><br><span class="line">  <span class="title function_">print</span>(newsDigest);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="title function_">main</span>() &#123;</span><br><span class="line">  <span class="title function_">printDailyNewsDigest</span>();</span><br><span class="line">  <span class="title function_">printWinningLotteryNumbers</span>();</span><br><span class="line">  <span class="title function_">printWeatherForecast</span>();</span><br><span class="line">  <span class="title function_">printBaseballScore</span>();</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="title function_">printWinningLotteryNumbers</span>() &#123;</span><br><span class="line">  <span class="title function_">print</span>(<span class="string">&#x27;Winning lotto numbers: [23, 63, 87, 26, 2]&#x27;</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="title function_">printWeatherForecast</span>() &#123;</span><br><span class="line">  <span class="title function_">print</span>(<span class="string">&quot;Tomorrow&#x27;s forecast: 70F, sunny.&quot;</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="title function_">printBaseballScore</span>() &#123;</span><br><span class="line">  <span class="title function_">print</span>(<span class="string">&#x27;Baseball score: Red Sox 10, Yankees 0&#x27;</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> news = <span class="string">&#x27;&lt;gathered news goes here&gt;&#x27;</span>;</span><br><span class="line"><span class="keyword">const</span> oneSecond = <span class="title class_">Duration</span>(seconds: <span class="number">1</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// Imagine that this function is more complex and slow. :)</span></span><br><span class="line"><span class="title class_">Future</span>&lt;<span class="title class_">String</span>&gt; <span class="title function_">gatherNewsReports</span>() =&gt;</span><br><span class="line">    <span class="title class_">Future</span>.<span class="title function_">delayed</span>(oneSecond, () =&gt; news);</span><br></pre></td></tr></table></figure>
 
 <p>其中，gatherNewsReport 执行耗时操作，如果不将这个函数进行异步处理，代码执行将会受到阻塞。当使用了异步处理之后，执行顺序如下图所示：</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/06/27/flutterapp4/async-await.png" alt="异步程序执行顺序"></div><div class="image-caption">异步程序执行顺序</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="677" height="279" src="/2019/06/27/flutterapp4/async-await.png" alt="异步程序执行顺序"></picture></div><div class="image-caption">异步程序执行顺序</div></figure>
 <p>可以看到，程序的执行顺序如下</p>
 <ol>
 <li>程序开始执行</li>
@@ -557,5 +557,39 @@ MathJax.Hub.Queue(function() {
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

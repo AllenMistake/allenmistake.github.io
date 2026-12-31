@@ -73,7 +73,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -219,11 +219,11 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
             <p>好久没有更新通信相关的博客了，最近在做关于维特比译码的相关工作，这两周也是把维特比算法摸了个门清，下面来简单说一下维特比译码的关键思想，重要步骤。</p>
 <h2 id="维特比译码"><a href="#维特比译码" class="headerlink" title="维特比译码"></a>维特比译码</h2><p>首先，我们要对维特比译码有个大概的认识。</p>
 <p>维特比算法是基于状态转移的一种算法。在我的程序中，涉及到的是相位状态，对于CPM（连续相位调制）信号，相位是随着时间连续变化的，这边是一种状态转移，由于这种状态是具有记忆性的，我们在译码的时候，便可以利用这种记忆性，从前向后，或者从后向前译码。通过找到<strong>最优路径</strong>，来将信号恢复。</p>
-<p>在CPM信号的译码中，我们可以画出这样一种状态转移网格图<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/11/10/viterbi/%E7%8A%B6%E6%80%81%E8%BD%AC%E7%A7%BB.png" alt="状态转移网格图"></div><div class="image-caption">状态转移网格图</div></figure></p>
+<p>在CPM信号的译码中，我们可以画出这样一种状态转移网格图<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/c52a8b4951560ff071dd7cf8-580.webp 580w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="580" height="538" src="/2019/11/10/viterbi/%E7%8A%B6%E6%80%81%E8%BD%AC%E7%A7%BB.png" alt="状态转移网格图"></picture></div><div class="image-caption">状态转移网格图</div></figure></p>
 <p>其中，纵坐标代表的是状态，横坐标代表每个时刻的符号。第 n 时刻输入的符号不同，对应的状态也就不同。</p>
 <h2 id="约束长度"><a href="#约束长度" class="headerlink" title="约束长度"></a>约束长度</h2><p>在网格中，对于某些路径，Viterbi 算法递归地累积直到 k 个符号间隔分支量，并选择具有最大路径度量的路径。这个k便为约束长度。理想的情况下，约束长度等于信号长度，但是时间复杂度是O(2^N)，对于通信中的信号来说，复杂度太高，且难于实现，所以，在实际中约束长度一般不会等于信号长度。在我的程序中，约束长度等于2。</p>
 <h2 id="简化状态"><a href="#简化状态" class="headerlink" title="简化状态"></a>简化状态</h2><p>我们可以看，在上面的网格图中，有 4 种状态，计算起来复杂度比较高。我的项目中采取了简化状态的方法，通过观察状态转移网格，偶数时刻的状态只有两种情况，0 和 π。如下图所示</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/11/10/viterbi/%E7%AE%80%E5%8C%96.png" alt="状态简化"></div><div class="image-caption">状态简化</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/e9b8c0d16cb03ce790775265-608.webp 608w"><img data-desk-photo loading="lazy" decoding="async" width="608" height="443" src="/2019/11/10/viterbi/%E7%AE%80%E5%8C%96.png" alt="状态简化"></picture></div><div class="image-caption">状态简化</div></figure>
 <h2 id="状态与分支度量"><a href="#状态与分支度量" class="headerlink" title="状态与分支度量"></a>状态与分支度量</h2><p>说了那么多，到底是如何找到这个最优路径的呢？对接收到的信号，对于第 n 个时刻，下一种状态对应的所有可能分支状态进行相关计算，我们把得到的这个量成为<strong>分支度量</strong>，我们比较使第 n 个时刻的分支度量最大的分支状态，保存下来。假设 n 时刻可能有两种状态，每种状态对应 2 种分支（我的项目中是4种），所以每个时刻要计算的度量总共有4个。</p>
 <p>我们把最大似然分支找到之后，保存下来，然后往后进行递推，保存的分支数即为约束长度。</p>
 <p>提前祝大家双十一快乐！</p>
@@ -496,5 +496,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

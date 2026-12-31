@@ -72,7 +72,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -215,7 +215,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 
         </div>
         <div class="post-content" id="post-content" itemprop="postContent">
-            <h2 id="渲染流程"><a href="#渲染流程" class="headerlink" title="渲染流程"></a>渲染流程</h2><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2020/04/16/flutter-ui/ui.jpg" alt="UI渲染流程"></div><div class="image-caption">UI渲染流程</div></figure>
+            <h2 id="渲染流程"><a href="#渲染流程" class="headerlink" title="渲染流程"></a>渲染流程</h2><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/628b27522db74712c759dd45-640.webp 640w, /media/img/628b27522db74712c759dd45-705.webp 705w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="705" height="445" src="/2020/04/16/flutter-ui/ui.jpg" alt="UI渲染流程"></picture></div><div class="image-caption">UI渲染流程</div></figure>
 <h2 id="Weight"><a href="#Weight" class="headerlink" title="Weight"></a>Weight</h2><p>Weight 在Flutter 中是必不可少的存在，翻译过来是控件的意思，Flutter中的每一种都是一个Weight。<br>Widget里面存储了一个视图的配置信息，包括布局、属性等待。所以它只是一份轻量的，可直接使用的数据结构。在构建为结构树，甚至重新创建和销毁结构树时都不存在明显的性能问题。</p>
 <p>而对于渲染问题，并不是由 Weight 直接管理，而是通过State这个对象来管理状态。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/// If you wish to associate mutable state with a widget, consider using a</span></span><br><span class="line"><span class="comment">/// [StatefulWidget], which creates a [State] object (via</span></span><br><span class="line"><span class="comment">/// [StatefulWidget.createState]) whenever it is inflated into an element and</span></span><br><span class="line"><span class="comment">/// incorporated into the tree.</span></span><br><span class="line"></span><br><span class="line"><span class="comment">/**</span></span><br><span class="line"><span class="comment">* Widget会被填充到Element,并由Element管理底层渲染树。</span></span><br><span class="line"><span class="comment">* Widget本身没有可变状态（所有的字段必须是final）。</span></span><br><span class="line"><span class="comment">* 如果想要把可变状态与Widget关联起来，可以使用StatefulWidget，</span></span><br><span class="line"><span class="comment">* StatefulWidget通过使用StatefulWidget.createState方法创建State对象，</span></span><br><span class="line"><span class="comment">* 并将之扩充到Element以及合并到树中；</span></span><br><span class="line"><span class="comment">*/</span></span><br></pre></td></tr></table></figure>
@@ -497,5 +497,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

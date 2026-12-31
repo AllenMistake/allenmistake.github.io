@@ -72,7 +72,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -217,7 +217,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
         <div class="post-content" id="post-content" itemprop="postContent">
             <h2 id="SharePreference应用"><a href="#SharePreference应用" class="headerlink" title="SharePreference应用"></a>SharePreference应用</h2><p>在App中，需要暂时存储的，我们可以利用SharePreference，我们把存储的轻量级数据，例如一个字符串，一个数字，写入shared preferences。当我们需要数据，再从中读取</p>
 <h2 id="何为-sharedPreference"><a href="#何为-sharedPreference" class="headerlink" title="何为 sharedPreference"></a>何为 sharedPreference</h2><p>shared preferences本质上就是文件系统中的文件，可使用SharedPreferences类读写它。<br>SharedPreferences实例用起来更像一个键值对仓库（类似于Bundle），但它可以通过<strong>持久化</strong>存储保存数据。（也就意味着应用关闭之后仍然有效）键值对中的键为字符串，而值是原子数据类型。进一步查看shared preferences文件可知，它们实际上是一种简单的 XML 文件，但SharedPreferences类已屏蔽了读写文件的实现细节。shared preferences文件保存在应用沙盒中，所以，不应用它保存类似密码这样的敏感信息。</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/09/28/sharepreference/sp.png" alt="XML文件格式"></div><div class="image-caption">XML文件格式</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/206869a951d65897fae30600-640.webp 640w, /media/img/206869a951d65897fae30600-804.webp 804w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="804" height="361" src="/2019/09/28/sharepreference/sp.png" alt="XML文件格式"></picture></div><div class="image-caption">XML文件格式</div></figure>
 <h2 id="使用"><a href="#使用" class="headerlink" title="使用"></a>使用</h2><p>请看下面代码</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">QueryPreferences</span> &#123;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">final</span> <span class="type">String</span> <span class="variable">PREF_SEARCH_QUERY</span> <span class="operator">=</span> <span class="string">&quot;searchQuery&quot;</span>;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">String</span> <span class="title function_">getStoredQuery</span><span class="params">(Context context)</span>&#123;</span><br><span class="line">        <span class="keyword">return</span> PreferenceManager.getDefaultSharedPreferences(context)</span><br><span class="line">                .getString(PREF_SEARCH_QUERY, <span class="literal">null</span>);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="title function_">setStoredQuery</span><span class="params">(Context context, String query)</span>&#123;</span><br><span class="line">        PreferenceManager.getDefaultSharedPreferences(context)</span><br><span class="line">                .edit()</span><br><span class="line">                .putString(PREF_SEARCH_QUERY, query)</span><br><span class="line">                .apply();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
@@ -497,5 +497,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

@@ -72,7 +72,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -256,7 +256,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <h2 id="其他感悟"><a href="#其他感悟" class="headerlink" title="其他感悟"></a>其他感悟</h2><p>说了那么多正经的，下面聊一点不是那么正式的。前两天看了《新喜剧之王》、重温了一下《飞驰人生》。</p>
 <p>先说《新》吧，一开始过年的时候我是没有去看它的，因为宣传实在太 low 了，而且女主长得实在喜欢不起来，不过现在回头看，感觉还是有点意思的，王宝宝的搞笑实力还是有点。影片更多的还是对小人物的刻画，众人皆为咸鱼，如何翻身？片中的女主最后成为影后我觉得有点理想化，但是努力肯定还是有用的，在这个社会上不断挣扎吧，从中找到乐趣。</p>
 <p>韩寒的电影我是每次都会去看的，这次他终于拍了完全关于赛车的电影，这次的飞驰人生是一个喜剧片，但是喜剧往往是有着悲剧内核的，张弛一行人的中年危机，呼应着片子最后的《奉献》，很是感触，不知道我们到了4、50岁会不会有这些疑问。对自我存在的价值发生怀疑，但是你我都是片中20多岁的林臻东，年轻真好，我们可以不考虑以后，只管往前冲。</p>
-<p><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/03/31/monthlysummary/car.jpg" alt="剧照"></div><div class="image-caption">剧照</div></figure><br>就像片中两个人的对话<br>“你就这么想赢么”<br>“我不是想赢，我是不想输”<br>这句话看似没什么区别，但是可以感受到中年人开始有了负担，他害怕失败，而我们，还可以失败。</p>
+<p><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/b393f0e9f61854bada191c8f-640.webp 640w, /media/img/b393f0e9f61854bada191c8f-1200.webp 1200w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="1920" height="752" src="/2019/03/31/monthlysummary/car.jpg" alt="剧照"></picture></div><div class="image-caption">剧照</div></figure><br>就像片中两个人的对话<br>“你就这么想赢么”<br>“我不是想赢，我是不想输”<br>这句话看似没什么区别，但是可以感受到中年人开始有了负担，他害怕失败，而我们，还可以失败。</p>
 <p>以上，与诸君共勉。</p>
 
         </div>
@@ -525,5 +525,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

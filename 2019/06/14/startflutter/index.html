@@ -73,7 +73,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -241,7 +241,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 
 <p>这个代码中 ListTile 和 Text 都是 widget 他们各自的属性用括号括起来，记住，每个属性写完之后要加逗号，这个很容易忘。</p>
 <h2 id="二阶段：加入Icon和跳转页面"><a href="#二阶段：加入Icon和跳转页面" class="headerlink" title="二阶段：加入Icon和跳转页面"></a>二阶段：加入Icon和跳转页面</h2><p>我们看一下最终结构关系图</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/06/14/startflutter/construction.png" alt="第二阶段结构图"></div><div class="image-caption">第二阶段结构图</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/48c11368918e94aa81a073d1-640.webp 640w, /media/img/48c11368918e94aa81a073d1-1073.webp 1073w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="1073" height="648" src="/2019/06/14/startflutter/construction.png" alt="第二阶段结构图"></picture></div><div class="image-caption">第二阶段结构图</div></figure>
 <p>来看看第二阶段学习了哪些内容吧</p>
 <h3 id="在-stateful-widget-上添加交互"><a href="#在-stateful-widget-上添加交互" class="headerlink" title="在 stateful widget 上添加交互"></a>在 stateful widget 上添加交互</h3><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="title class_">Widget</span> <span class="title function_">_buildRow</span>(<span class="title class_">WordPair</span> pair) &#123;</span><br><span class="line">    <span class="keyword">final</span> <span class="built_in">bool</span> alreadySaved = _saved.<span class="title function_">contains</span>(pair);</span><br><span class="line">    <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">ListTile</span>(</span><br><span class="line">      title: <span class="keyword">new</span> <span class="title class_">Text</span>(</span><br><span class="line">        pair.asPascalCase,</span><br><span class="line">        style: _biggerFont,</span><br><span class="line">      ),</span><br><span class="line">      trailing: <span class="keyword">new</span> <span class="title class_">Icon</span>(</span><br><span class="line">        alreadySaved ? <span class="title class_">Icons</span>.favorite : <span class="title class_">Icons</span>.favorite_border,</span><br><span class="line">        color: alreadySaved ? <span class="title class_">Colors</span>.red : <span class="keyword">null</span>,</span><br><span class="line">      ),</span><br><span class="line">      onTap: () &#123;</span><br><span class="line">        <span class="title function_">setState</span>(() &#123;</span><br><span class="line">          <span class="keyword">if</span> (alreadySaved) &#123;</span><br><span class="line">            _saved.<span class="title function_">remove</span>(pair);</span><br><span class="line">          &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            _saved.<span class="title function_">add</span>(pair);</span><br><span class="line">          &#125;</span><br><span class="line">        &#125;);</span><br><span class="line">      &#125;,</span><br><span class="line">    );</span><br><span class="line">  &#125;</span><br></pre></td></tr></table></figure>
 
@@ -257,7 +257,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <p>接下来，添加 MaterialPageRoute 及其 builder。 现在，添加生成 ListTile 行的代码，ListTile 的 <code>divideTiles()</code> 方法在每个 ListTile 之间添加 1 像素的分割线。 该 <code>divided</code> 变量持有最终的列表项，并通过 <code>toList()</code> 方法非常方便的转换成列表显示。</p>
 <p>builder 返回一个 Scaffold，其中包含名为”Saved Suggestions”的新路由的应用栏。新路由的body 由包含 ListTiles 行的 ListView 组成；每行之间通过一个分隔线分隔。</p>
 <p>最终，我们可以通过 Flutter Inspector 查看 Widget Tree 具体结构</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/06/14/startflutter/inspector.png" alt="Widget Tree"></div><div class="image-caption">Widget Tree</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/94198cf93883fcefc21bc967-387.webp 387w"><img data-desk-photo loading="lazy" decoding="async" width="387" height="454" src="/2019/06/14/startflutter/inspector.png" alt="Widget Tree"></picture></div><div class="image-caption">Widget Tree</div></figure>
 
         </div>
 
@@ -527,5 +527,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

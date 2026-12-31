@@ -76,7 +76,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -237,7 +237,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <li>obj：用户指定，随消息发送的对象</li>
 <li>target：处理消息的 Handler</li>
 </ul>
-<h3 id="剖析-Handler"><a href="#剖析-Handler" class="headerlink" title="剖析 Handler"></a>剖析 Handler</h3><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/09/21/handler/handler1.png" alt="结构图"></div><div class="image-caption">结构图</div></figure>
+<h3 id="剖析-Handler"><a href="#剖析-Handler" class="headerlink" title="剖析 Handler"></a>剖析 Handler</h3><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/35b375e5894851d1d54656b3-383.webp 383w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="383" height="316" src="/2019/09/21/handler/handler1.png" alt="结构图"></picture></div><div class="image-caption">结构图</div></figure>
 <p>作用：创建、发布、处理 Message</p>
 <p>我们来说一下 Handler 使用时的流程，结合一下代码分析。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">void</span> <span class="title function_">queueThumbnail</span><span class="params">(T target, String url)</span>&#123;</span><br><span class="line">    Log.i(TAG, <span class="string">&quot;Got a URL: &quot;</span>+url);</span><br><span class="line">    <span class="keyword">if</span>(url == <span class="literal">null</span>)&#123;</span><br><span class="line">        mRequestMap.remove(target);</span><br><span class="line">    &#125;<span class="keyword">else</span>&#123;</span><br><span class="line">        <span class="comment">// 使用一个标记下载请求的T类型作为key，</span></span><br><span class="line">        <span class="comment">// 我们可以存取和请求关联的URL下载链接</span></span><br><span class="line">        <span class="comment">// 这个标记对象是PhotoHolder， 下载结果就能很方便的发送给显示图片的UI元素</span></span><br><span class="line">        mRequestMap.put(target, url);</span><br><span class="line">        <span class="comment">// 将下载消息添加到后台线程的消息队列中</span></span><br><span class="line">        mRequestHandler.obtainMessage(MESSAGE_DOWNLOAD, target)</span><br><span class="line">            .sendToTarget();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
@@ -246,15 +246,15 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <li>我们在obtainMessage(…)  方法获取消息，紧接着用让这个Message调用 sendToTarget() 方法将其发送给它的Handler，Handler 会将这个Message放置在 Looper 消息队列的尾部。</li>
 <li>Looper 取得消息队列中的Message后，会将他发送给消息的目标Handler去处理。消息一般实在目标 Handler 的 Handler.handleMessage(…) 实现方法中进行处理的。</li>
 </ol>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/09/21/handler/handler2.png" alt="Handler创建、发送Message"></div><div class="image-caption">Handler创建、发送Message</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/1d3c53078ae5501b71f67245-640.webp 640w, /media/img/1d3c53078ae5501b71f67245-838.webp 838w"><img data-desk-photo loading="lazy" decoding="async" width="838" height="318" src="/2019/09/21/handler/handler2.png" alt="Handler创建、发送Message"></picture></div><div class="image-caption">Handler创建、发送Message</div></figure>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Override</span></span><br><span class="line"><span class="keyword">protected</span> <span class="type">void</span> <span class="title function_">onLooperPrepared</span><span class="params">()</span> &#123;</span><br><span class="line">    mRequestHandler = <span class="keyword">new</span> <span class="title class_">Handler</span>()&#123;</span><br><span class="line">        <span class="meta">@Override</span></span><br><span class="line">        <span class="keyword">public</span> <span class="type">void</span> <span class="title function_">handleMessage</span><span class="params">(<span class="meta">@NonNull</span> Message msg)</span> &#123;</span><br><span class="line">            <span class="keyword">if</span>(msg.what == MESSAGE_DOWNLOAD)&#123;</span><br><span class="line">                <span class="type">T</span> <span class="variable">target</span> <span class="operator">=</span> (T)msg.obj;</span><br><span class="line">                Log.i(TAG, <span class="string">&quot;Got a request for URL: &quot;</span> + mRequestMap.get(target));</span><br><span class="line">                <span class="comment">// 获取图片的耗时操作</span></span><br><span class="line">                handleRequest(target);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>上述代码中，我们是在 <code>onLooperPrepared()</code> 方法里实现 <code>Handler.handleMessage(...)</code> 方法的。HandlerThread.onLooperPrepared() 是在Looper首次检查消息队列之前调用，所以该方法是创建Handler实现的好地方。</p>
 <p>在Handler.handleMessage(…)方法中，首先检查<strong>消息类型</strong>(what)，再获取<strong>obj</strong>值（T类型下载请求），然后将其传递给handleRequest(…)方法处理。（前面说过，队列中的下载消息取出并可以处理时，就会触发调用Handler.handleMessage(…)方法。handleRequest() 方法是下载执行的地方。在这里，确认URL有效后，就将它传递给FlickrFetchr新实例。确切地说，此处使用的是<a href="https://allenmistake.top/2019/09/17/httpurlconnection/">Android网络库之HttpURLConnection与数据解析</a>中创建的FlickrFetchr.getUrlBytes(…)方法。</p>
 <h3 id="传递-Handler"><a href="#传递-Handler" class="headerlink" title="传递 Handler"></a>传递 Handler</h3><p>我们使用 mRequestHandler，已经可以从主线程安排后台任务。</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/09/21/handler/handler3.png" alt="从主线程安排 ThumbnailDownloader 上的任务"></div><div class="image-caption">从主线程安排 ThumbnailDownloader 上的任务</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/14c3109a6055cd3eb5aa3deb-640.webp 640w, /media/img/14c3109a6055cd3eb5aa3deb-668.webp 668w"><img data-desk-photo loading="lazy" decoding="async" width="668" height="334" src="/2019/09/21/handler/handler3.png" alt="从主线程安排 ThumbnailDownloader 上的任务"></picture></div><div class="image-caption">从主线程安排 ThumbnailDownloader 上的任务</div></figure>
 <p>反过来，也可以从后台线程使用与主线程关联的Handler，安排主线任务</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/09/21/handler/handler4.png" alt="从ThumbnailDownloader线程上规划主线程任务"></div><div class="image-caption">从ThumbnailDownloader线程上规划主线程任务</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/ed71d999fde35c67583dfc9d-640.webp 640w, /media/img/ed71d999fde35c67583dfc9d-706.webp 706w"><img data-desk-photo loading="lazy" decoding="async" width="706" height="369" src="/2019/09/21/handler/handler4.png" alt="从ThumbnailDownloader线程上规划主线程任务"></picture></div><div class="image-caption">从ThumbnailDownloader线程上规划主线程任务</div></figure>
 <p>主线程是一个拥有 handler 和 Looper 的消息循环。主线程上创建的 Handler 会自动与它的 Looper 相关联。主线程上创建的这个  Handler 也可以传递给另一线程。传递出去的 Handler 与创建它的线程 Looper 始终保持着联系。因此，已传出 Handler 负责处理的所有消息都将在主线程的消息队列中处理。</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// HandlerThread 文件</span></span><br><span class="line"><span class="comment">// 来自主线程的 Handler</span></span><br><span class="line"><span class="keyword">private</span> Handler mResponseHandler;</span><br><span class="line"><span class="keyword">private</span> ThumbnailDownloadListener&lt;T&gt; mThumbnailDownloadListener;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 新增监听器接口 响应下载请求</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">interface</span> <span class="title class_">ThumbnailDownloadListener</span>&lt;T&gt;&#123;</span><br><span class="line">    <span class="type">void</span> <span class="title function_">onThumbnailDownloaded</span><span class="params">(T target, Bitmap bitmap)</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="type">void</span> <span class="title function_">setThumbnailDownloadListener</span><span class="params">(ThumbnailDownloadListener&lt;T&gt; listener)</span>&#123;</span><br><span class="line">    mThumbnailDownloadListener = listener;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">public</span> <span class="title function_">ThumbnailDownloader</span><span class="params">(Handler responseHandler)</span>&#123;</span><br><span class="line">    <span class="built_in">super</span>(TAG);</span><br><span class="line">    mResponseHandler = responseHandler;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
@@ -278,7 +278,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <li>最后，从requestMap中删除配对的PhotoHolder-URL，然后将位图设置到目标PhotoHolder上。</li>
 </ul>
 <h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>最后，我们做一个流程总结，当然，很多细节我没有写在里面，例如mResponse的监听器接口、清理队列、处理完一个Handler之后在Map中删除相应的target，仅供参考。</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/09/21/handler/handler5.png" alt="流程总结"></div><div class="image-caption">流程总结</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/4e531ffce9ac12f853d8a122-640.webp 640w, /media/img/4e531ffce9ac12f853d8a122-971.webp 971w"><img data-desk-photo loading="lazy" decoding="async" width="971" height="681" src="/2019/09/21/handler/handler5.png" alt="流程总结"></picture></div><div class="image-caption">流程总结</div></figure>
 <p>之后会从源码的角度继续分析Android的Handler机制。</p>
 
         </div>
@@ -549,5 +549,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

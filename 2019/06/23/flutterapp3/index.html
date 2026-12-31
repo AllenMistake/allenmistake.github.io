@@ -28,7 +28,7 @@
     <meta name="theme-color" content="#3F51B5">
     
     
-    <meta name="keywords" content="Flutter,开源项目">
+    <meta name="keywords" content="开源项目,Flutter">
     <meta name="description" content="我们首先在 State 类里声明 Animation 类型和 AnimationControler 类型， Animation 是负责产生变化值的控件，而 Controler 是 负责动画的生成的。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="自己动手Flutter——动画初步">
@@ -73,7 +73,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -226,7 +226,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <h2 id="在控件中应用动画"><a href="#在控件中应用动画" class="headerlink" title="在控件中应用动画"></a>在控件中应用动画</h2><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="title class_">AnimatedBuilder</span>(</span><br><span class="line">    animation: controller,</span><br><span class="line">    builder: (<span class="title class_">BuildContext</span> context, <span class="title class_">Widget</span> child) &#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="title class_">Transform</span>(</span><br><span class="line">            transform: <span class="title class_">Matrix4</span>.<span class="title function_">translationValues</span>(</span><br><span class="line">                animationAI.value * width, <span class="number">0.0</span>, <span class="number">0.0</span>),</span><br><span class="line">            child: <span class="keyword">new</span> <span class="title class_">Center</span>(</span><br><span class="line">                child: <span class="title class_">Container</span>(</span><br><span class="line">                    padding: <span class="keyword">const</span> <span class="title class_">EdgeInsets</span>.<span class="title function_">only</span>(top: <span class="number">16.0</span>),</span><br><span class="line">                    width: <span class="number">100.0</span>,</span><br><span class="line">                    height: <span class="number">100.0</span>,</span><br><span class="line">                    child: <span class="title class_">Image</span>(</span><br><span class="line">                        image: <span class="title class_">ExactAssetImage</span>(<span class="string">&quot;<span class="subst">$aiPicPath</span>&quot;</span>),</span><br><span class="line">                        width: <span class="number">40</span>,</span><br><span class="line">                        height: <span class="number">40</span>,</span><br><span class="line">                    ),</span><br><span class="line">                ),</span><br><span class="line">            ),</span><br><span class="line">        );</span><br><span class="line">    &#125;</span><br><span class="line">),</span><br></pre></td></tr></table></figure>
 
 <p>在要使用动画的控件位置，首先要声明一个 AnimationBuilder ，并且首先定义它的 animation属性，将这个控件的动画发生与 control 绑定在一起，最后再builder 返回一个动画类型，我的 App 里返回的是一个 Transform 类似于平移的一个动画，核心代码是 <code>transform: Matrix4.translationValues(animationAI.value * width, 0.0, 0.0),</code> 此段代码效果则是产生平移效果。效果如下</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/06/23/flutterapp3/transform.gif" alt="平移动画效果"></div><div class="image-caption">平移动画效果</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="1080" height="2160" src="/2019/06/23/flutterapp3/transform.gif" alt="平移动画效果"></picture></div><div class="image-caption">平移动画效果</div></figure>
 <h3 id="重置、开启动画"><a href="#重置、开启动画" class="headerlink" title="重置、开启动画"></a>重置、开启动画</h3><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">controller.<span class="title function_">reset</span>();</span><br><span class="line">controller.<span class="title function_">forward</span>();</span><br></pre></td></tr></table></figure>
 
 <p>我们将以上两行代码添加到 onPressed 属性中，这样每次点击按钮的时候都会重置并且播放动画。</p>
@@ -501,5 +501,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

@@ -28,7 +28,7 @@
     <meta name="theme-color" content="#3F51B5">
     
     
-    <meta name="keywords" content="贪心算法,回溯,动态规划">
+    <meta name="keywords" content="回溯,贪心算法,动态规划">
     <meta name="description" content="给定一个非负整数数组，你最初位于数组的第一个位置。 数组中的每个元素代表你在该位置可以跳跃的最大长度。 判断你是否能够到达最后一个位置。 示例 1: 示例 2: 这是一个动态规划问题，通常，解决并完全理解动态规划问题需要以下 4 步： 从递归回溯解决方案开始 通过使用带有记忆属性的表进行优化(自上…">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Leetcode日记：55.跳跃游戏 &amp; 动态规划">
@@ -74,7 +74,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -217,7 +217,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 
         </div>
         <div class="post-content" id="post-content" itemprop="postContent">
-            <figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/04/20/leetcode55dp/jump.jpg" alt="jump"></div><div class="image-caption">jump</div></figure>
+            <figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/377df016a9015729910c312c-640.webp 640w, /media/img/377df016a9015729910c312c-1200.webp 1200w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="1920" height="2880" src="/2019/04/20/leetcode55dp/jump.jpg" alt="jump"></picture></div><div class="image-caption">jump</div></figure>
 <h2 id="题目"><a href="#题目" class="headerlink" title="题目"></a>题目</h2><p>给定一个非负整数数组，你最初位于数组的第一个位置。</p>
 <p>数组中的每个元素代表你在该位置可以跳跃的最大长度。</p>
 <p>判断你是否能够到达最后一个位置。</p>
@@ -713,5 +713,39 @@ MathJax.Hub.Queue(function() {
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

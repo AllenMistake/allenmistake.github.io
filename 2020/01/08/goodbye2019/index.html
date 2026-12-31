@@ -73,7 +73,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -216,7 +216,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 
         </div>
         <div class="post-content" id="post-content" itemprop="postContent">
-            <h2 id="地久天长"><a href="#地久天长" class="headerlink" title="地久天长"></a>地久天长</h2><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2020/01/08/goodbye2019/solong.jpg" alt="电影名"></div><div class="image-caption">电影名</div></figure>
+            <h2 id="地久天长"><a href="#地久天长" class="headerlink" title="地久天长"></a>地久天长</h2><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/d7c94bb4cb96a13c4dd4a0d7-640.webp 640w, /media/img/d7c94bb4cb96a13c4dd4a0d7-1200.webp 1200w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="1920" height="1080" src="/2020/01/08/goodbye2019/solong.jpg" alt="电影名"></picture></div><div class="image-caption">电影名</div></figure>
 <p>其实一开始并不知道《地久天长》这部电影，只是好奇柏林影帝影后是怎样的演技，看完之后感觉，确实，这种在平凡之中所蕴藏在心底的悲伤，被演员悄无声息地蔓延开来，扑向屏幕外的观众。</p>
 <p>3个小时的电影，电影采用闪回的方式，观众需要对闪回内容发生的时间进行分析。我想了想，为什么电影要用闪回，大概正如年纪大的人回首往事，一幕幕回忆涌上心头，尽管持续的时间不强，但是感情强烈。</p>
 <p>每个人，只能陪你走一段路，这是我当时看完《山河故人》的最有印象的台词，那也是一部看完了全篇就好像过完一生的电影。而《地久天长》拍的更好，我很喜欢电影的英文名，So Long，My Son。So long 有如此之长，也有再见的意思，片中主角家庭很早就失去了他们的儿子，他们用自己的一生来为孩子告别。这是So long的双层含义。不得不说，很妙。</p>
@@ -224,7 +224,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <p>正如歌里面唱的那样：</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">我们曾经终日游荡</span><br><span class="line">在故乡的青山上</span><br><span class="line">我们也曾历尽苦辛</span><br><span class="line">到处奔波流浪</span><br><span class="line">...</span><br><span class="line">我们也曾终日逍遥</span><br><span class="line">荡桨在绿波上</span><br><span class="line">但如今却劳燕分飞</span><br><span class="line">远隔大海重洋</span><br></pre></td></tr></table></figure>
 
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2020/01/08/goodbye2019/music.jpg" alt="电影宣传曲封面"></div><div class="image-caption">电影宣传曲封面</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/725292a16161766c271952ba-640.webp 640w, /media/img/725292a16161766c271952ba-1080.webp 1080w"><img data-desk-photo loading="lazy" decoding="async" width="1080" height="1716" src="/2020/01/08/goodbye2019/music.jpg" alt="电影宣传曲封面"></picture></div><div class="image-caption">电影宣传曲封面</div></figure>
 <h2 id="2019回顾"><a href="#2019回顾" class="headerlink" title="2019回顾"></a>2019回顾</h2><p>说了半天电影的故事，现在才正式对2019年进行一个回顾。其实也没什么好回顾的，整个2019没做什么重要的事，简单列举一下</p>
 <ul>
 <li>智能管家，对于 <strong>Android</strong> 各个组件使用慢慢熟悉</li>
@@ -509,5 +509,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

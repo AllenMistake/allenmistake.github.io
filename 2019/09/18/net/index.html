@@ -74,7 +74,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -242,7 +242,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 </li>
 </ul>
 <h3 id="五层协议"><a href="#五层协议" class="headerlink" title="五层协议"></a>五层协议</h3><p>我们重点了解现在的五层模型，在七层模型的基础上，将数据链路层和物理层合并为网络接口层，应用层、表示层、会话层合并为应用层。</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/09/18/net/mod.png" alt="HTTP协议传输时报文内容结构变化"></div><div class="image-caption">HTTP协议传输时报文内容结构变化</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/49377ccb996b0e28e100149a-640.webp 640w, /media/img/49377ccb996b0e28e100149a-651.webp 651w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="651" height="624" src="/2019/09/18/net/mod.png" alt="HTTP协议传输时报文内容结构变化"></picture></div><div class="image-caption">HTTP协议传输时报文内容结构变化</div></figure>
 <p>下面我们专门说几个重点的层级、协议</p>
 <h2 id="数据链路层"><a href="#数据链路层" class="headerlink" title="数据链路层"></a>数据链路层</h2><p>这一层其实没什么可说的， 他们把上一层（网络层）数据报加头和尾，封装成帧， 其中包含源 MAC 地址 和目的 MAC 地址。<br>这里的差错控制方式基本没有，只有差错检验(CRC)， 那么数据链路层是怎么知道目的地址的 MAC 地址呢？<br>这就要说到网络层的 ARP 和 RARP 协议</p>
 <h2 id="网络层"><a href="#网络层" class="headerlink" title="网络层"></a>网络层</h2><h3 id="ARP-和-RARP协议"><a href="#ARP-和-RARP协议" class="headerlink" title="ARP 和 RARP协议"></a>ARP 和 RARP协议</h3><p>ARP（地址解析）协议是一种解析协议，本来主机是完全不知道这个IP对应的是哪个主机的哪个接口，当主机要发送一个IP包的时候，会首先查一下自己的ARP高速缓存（就是一个IP-MAC地址对应表缓存）。</p>
@@ -250,8 +250,8 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <p>而广播主机拿到ARP包后会更新自己的ARP缓存（就是存放IP-MAC对应表的地方）。发送广播的主机就会用新的ARP缓存数据准备好数据链路层的的数据包发送工作。</p>
 <p>RARP协议的工作与此相反，不做赘述。</p>
 <h3 id="IP-协议"><a href="#IP-协议" class="headerlink" title="IP 协议"></a>IP 协议</h3><p>注意，IP 是不可靠传输协议，他并没有提供数据传达以后的差错控制机制。</p>
-<h3 id="TCP、UDP"><a href="#TCP、UDP" class="headerlink" title="TCP、UDP"></a>TCP、UDP</h3><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/09/18/net/tcpudp.bmp" alt="TCP、UDP"></div><div class="image-caption">TCP、UDP</div></figure>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/09/18/net/%E5%8D%8F%E8%AE%AE.jpg" alt="TCP、UDP相应应用层协议"></div><div class="image-caption">TCP、UDP相应应用层协议</div></figure>
+<h3 id="TCP、UDP"><a href="#TCP、UDP" class="headerlink" title="TCP、UDP"></a>TCP、UDP</h3><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/1a94d98cad552a7156b290ca-640.webp 640w, /media/img/1a94d98cad552a7156b290ca-680.webp 680w"><img data-desk-photo loading="lazy" decoding="async" width="680" height="429" src="/2019/09/18/net/tcpudp.bmp" alt="TCP、UDP"></picture></div><div class="image-caption">TCP、UDP</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/2fd6d9cac69faf64a880d4db-640.webp 640w, /media/img/2fd6d9cac69faf64a880d4db-680.webp 680w"><img data-desk-photo loading="lazy" decoding="async" width="680" height="529" src="/2019/09/18/net/%E5%8D%8F%E8%AE%AE.jpg" alt="TCP、UDP相应应用层协议"></picture></div><div class="image-caption">TCP、UDP相应应用层协议</div></figure>
 <p>什么时候应该使用TCP？<br>当对网络通讯质量有要求的时候，比如：整个数据要准确无误的传递给对方，这往往用于一些要求可靠的应用，比如HTTP、HTTPS、FTP等传输文件的协议，POP、SMTP等邮件传输的协议。</p>
 <p>什么时候应该使用UDP？<br>当对网络通讯质量要求不高的时候，要求网络通讯速度能尽量的快，这时就可以使用UDP。<br>例如：QQ电话、QQ视频</p>
 <h2 id="TCP连接的建立与终止"><a href="#TCP连接的建立与终止" class="headerlink" title="TCP连接的建立与终止"></a>TCP连接的建立与终止</h2><h3 id="三次握手"><a href="#三次握手" class="headerlink" title="三次握手"></a>三次握手</h3><ol>
@@ -544,5 +544,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

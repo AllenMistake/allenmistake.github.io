@@ -73,7 +73,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -229,7 +229,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Override</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">void</span> <span class="title function_">onCreate</span><span class="params">(<span class="meta">@Nullable</span> Bundle savedInstanceState)</span> &#123;</span><br><span class="line">    <span class="built_in">super</span>.onCreate(savedInstanceState);</span><br><span class="line">    setRetainInstance(<span class="literal">true</span>);</span><br><span class="line">    <span class="keyword">new</span> <span class="title class_">FetchItemsTask</span>().execute();</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>调用 <code>execute()</code> 方法会启动 AsyncTask， 进而触发后台线程并调用 <code>doInBackground(...)</code>方法。</p>
-<h2 id="Android中的线程"><a href="#Android中的线程" class="headerlink" title="Android中的线程"></a>Android中的线程</h2><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/09/17/httpurlconnection/%E7%BA%BF%E7%A8%8B.png" alt="Android中的线程"></div><div class="image-caption">Android中的线程</div></figure>
+<h2 id="Android中的线程"><a href="#Android中的线程" class="headerlink" title="Android中的线程"></a>Android中的线程</h2><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/0cce42c076775a38db29e13c-568.webp 568w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="568" height="358" src="/2019/09/17/httpurlconnection/%E7%BA%BF%E7%A8%8B.png" alt="Android中的线程"></picture></div><div class="image-caption">Android中的线程</div></figure>
 <p>关于线程的详细说明，会在下一篇中展开介绍，JSON解析有待补充</p>
 <h2 id="网络中-JSON-解析"><a href="#网络中-JSON-解析" class="headerlink" title="网络中 JSON 解析"></a>网络中 JSON 解析</h2><p>当浏览器向服务器请求数据时，成功之后服务器会返回数据，这个数据的格式多种多样，其中有XML，HTML，JSON，在这里面我们用 JSON 举个例子。请看下面代码</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">List</span>&lt;GalleryItem&gt; <span class="title function_">fetchItems</span><span class="params">()</span>&#123;</span><br><span class="line">    <span class="type">List</span>&lt;GalleryItem&gt; <span class="variable">items</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;();</span><br><span class="line">    <span class="keyword">try</span>&#123;</span><br><span class="line">        <span class="type">String</span> <span class="variable">url</span> <span class="operator">=</span> Uri.parse(<span class="string">&quot;https://api.flickr.com/services/rest/&quot;</span>)</span><br><span class="line">                .buildUpon()</span><br><span class="line">                .appendQueryParameter(<span class="string">&quot;method&quot;</span>, <span class="string">&quot;flickr.photos.getRecent&quot;</span>)</span><br><span class="line">                .appendQueryParameter(<span class="string">&quot;api_key&quot;</span>, API_KEY)</span><br><span class="line">                .appendQueryParameter(<span class="string">&quot;format&quot;</span>, <span class="string">&quot;json&quot;</span>)</span><br><span class="line">                .appendQueryParameter(<span class="string">&quot;nojsoncallback&quot;</span>, <span class="string">&quot;1&quot;</span>)</span><br><span class="line">                .appendQueryParameter(<span class="string">&quot;extras&quot;</span>, <span class="string">&quot;url_s&quot;</span>)</span><br><span class="line">                .build().toString();</span><br><span class="line">        <span class="type">String</span> <span class="variable">jsonString</span> <span class="operator">=</span> getUrlString(url);</span><br><span class="line">        Log.i(TAG, <span class="string">&quot;Received JSON: &quot;</span> + jsonString);</span><br><span class="line">        <span class="type">JSONObject</span> <span class="variable">jsonBody</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">JSONObject</span>(jsonString);</span><br><span class="line">        parseItems(items, jsonBody);</span><br><span class="line">    &#125;<span class="keyword">catch</span> (IOException ioe)&#123;</span><br><span class="line">        Log.e(TAG, <span class="string">&quot;Failed to fetch items？？？&quot;</span>, ioe);</span><br><span class="line">    &#125; <span class="keyword">catch</span> (JSONException je) &#123;</span><br><span class="line">        Log.e(TAG, <span class="string">&quot;Failed to parse&quot;</span>, je);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> items;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
@@ -238,7 +238,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <p>当然，我们现在获取的 JSON 是乱糟糟的一坨，我们需要从这里面找到我们真正需要的数据，请看下面代码</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//将读到的json分name解析</span></span><br><span class="line"><span class="keyword">private</span> <span class="type">void</span> <span class="title function_">parseItems</span><span class="params">(List&lt;GalleryItem&gt; items, JSONObject jsonBody)</span></span><br><span class="line">    <span class="keyword">throws</span> IOException, JSONException&#123;</span><br><span class="line">    <span class="comment">// 通过JSON解析，注意JSON获取的是对象树结构，详细结构参考下图</span></span><br><span class="line">    <span class="type">JSONObject</span> <span class="variable">photosJsonObject</span> <span class="operator">=</span> jsonBody.getJSONObject(<span class="string">&quot;photos&quot;</span>);</span><br><span class="line">    <span class="type">JSONArray</span> <span class="variable">photoJsonArray</span> <span class="operator">=</span> photosJsonObject.getJSONArray(<span class="string">&quot;photo&quot;</span>);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">0</span>; i &lt; photoJsonArray.length(); i++)&#123;</span><br><span class="line">        <span class="comment">// 获取JSONArray中每一个成员，加入List</span></span><br><span class="line">        <span class="type">JSONObject</span> <span class="variable">photoJsonObject</span> <span class="operator">=</span> photoJsonArray.getJSONObject(i);</span><br><span class="line"></span><br><span class="line">        <span class="type">GalleryItem</span> <span class="variable">item</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">GalleryItem</span>();</span><br><span class="line">        item.setId(photoJsonObject.getString(<span class="string">&quot;id&quot;</span>));</span><br><span class="line">        item.setCaption(photoJsonObject.getString(<span class="string">&quot;title&quot;</span>));</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span>(!photoJsonObject.has(<span class="string">&quot;url_s&quot;</span>))&#123;</span><br><span class="line">            <span class="keyword">continue</span>;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        item.setUrl(photoJsonObject.getString(<span class="string">&quot;url_s&quot;</span>));</span><br><span class="line">        items.add(item);</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/09/17/httpurlconnection/json%E8%A7%A3%E6%9E%90.png" alt="JSON数据解析过程"></div><div class="image-caption">JSON数据解析过程</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/8c92529c2af01808b8765b8c-640.webp 640w, /media/img/8c92529c2af01808b8765b8c-655.webp 655w"><img data-desk-photo loading="lazy" decoding="async" width="655" height="513" src="/2019/09/17/httpurlconnection/json%E8%A7%A3%E6%9E%90.png" alt="JSON数据解析过程"></picture></div><div class="image-caption">JSON数据解析过程</div></figure>
 
         </div>
 
@@ -508,5 +508,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

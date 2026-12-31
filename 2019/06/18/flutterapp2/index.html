@@ -28,7 +28,7 @@
     <meta name="theme-color" content="#3F51B5">
     
     
-    <meta name="keywords" content="Flutter,开源项目">
+    <meta name="keywords" content="开源项目,Flutter">
     <meta name="description" content="暂时是这个思路，预计如果时间充裕的话，一个月之内到第二阶段是没有问题的，至于联机方面，心里比较没底。 还有一个问题是今天投了西瓜的移动端开发，在大厂里面实习感觉会尽可能的提升自己敲代码的能力。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="自己动手Flutter——项目三步走">
@@ -73,7 +73,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -216,7 +216,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 
         </div>
         <div class="post-content" id="post-content" itemprop="postContent">
-            <h2 id="项目的三步走策略"><a href="#项目的三步走策略" class="headerlink" title="项目的三步走策略"></a>项目的三步走策略</h2><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/06/18/flutterapp2/stage.png" alt="三步走"></div><div class="image-caption">三步走</div></figure>
+            <h2 id="项目的三步走策略"><a href="#项目的三步走策略" class="headerlink" title="项目的三步走策略"></a>项目的三步走策略</h2><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/9adc8705b13acb62029ac2c7-640.webp 640w, /media/img/9adc8705b13acb62029ac2c7-885.webp 885w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="885" height="512" src="/2019/06/18/flutterapp2/stage.png" alt="三步走"></picture></div><div class="image-caption">三步走</div></figure>
 <p>暂时是这个思路，预计如果时间充裕的话，一个月之内到第二阶段是没有问题的，至于联机方面，心里比较没底。</p>
 <p>还有一个问题是今天投了西瓜的移动端开发，在大厂里面实习感觉会尽可能的提升自己敲代码的能力。</p>
 <h2 id="最近的问题及解决方案"><a href="#最近的问题及解决方案" class="headerlink" title="最近的问题及解决方案"></a>最近的问题及解决方案</h2><h3 id="onPressed"><a href="#onPressed" class="headerlink" title="onPressed"></a>onPressed</h3><p>如果点击事件涉及到当前页面的UI更新，onPressed: (){<br>}函数里面一定要定义<code>setState()</code>函数，在这个函数中进行 UI 相关参数修改，不然系统不会即时刷新 UI</p>
@@ -497,5 +497,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

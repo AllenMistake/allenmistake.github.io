@@ -75,7 +75,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -219,7 +219,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
         </div>
         <div class="post-content" id="post-content" itemprop="postContent">
             <h2 id="S-C算法"><a href="#S-C算法" class="headerlink" title="S&amp;C算法"></a>S&amp;C算法</h2><p>S&amp;C 算法是 Schimidl&amp;Cox 同步算法的简称，是一种基于训练序列的同步估计算法，它是由 Schimidl 和 Cox 提出的。它是最经典的一种基于训练序列的同步估计算法，后续的 Minn 算法和 Park 算法都在它基础上做改进的。 S&amp;C 算法的训练序列的结构图如图 3-2 所示。</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/06/10/classictiming/sc.png" alt="S&amp;C训练序列结构图"></div><div class="image-caption">S&amp;C训练序列结构图</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/c1dc8321ea631030bbf951c6-640.webp 640w, /media/img/c1dc8321ea631030bbf951c6-1046.webp 1046w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="1046" height="355" src="/2019/06/10/classictiming/sc.png" alt="S&amp;C训练序列结构图"></picture></div><div class="image-caption">S&amp;C训练序列结构图</div></figure>
 <p>如图 3-2 所示，训练序列 1 由两个长度为 N&#x2F; 2 训练序列 A 组成，这两个 A 是完全一样的序列；训练序列 2 由长度为 N 的训练序列 B 组成。训练序列 1 通常是用来完成符号定时估计和小数倍载波偏移估计。训练序列 1 的 N 个子载波的频域特性表现为，在偶数子载波上放置一个长度为 N&#x2F; 2 的1PN 序列，在奇数子载波上全部置零，然后进行 N 点的 IFFT 变换，就能够创造出前后 N&#x2F;2 个点值一样的训练序列 1。具体实现的时候，可以使用 N&#x2F;2 个点的 PN 序列，进行 IFFT 之后，得到序列 A，把 A 重复放置一次就能得到训练序列 1。训练序列 2 通常是和训练序列 1一起来完成整数倍载波偏移估计的。训练序列 2 的 N 个子载波的频域特性表现为，在奇数子载波上放置一个长度为 N&#x2F; 2 的其他序列，在偶数子载波上放置一个长度为 N&#x2F; 2 的2PN 序列，然后进行 N 点的 IFFT 变换，就可以得到训练序列 2，其中，2PN 序列与1PN 序列的有一个差分关系，如下式所示，</p>
 <p>$v(k)&#x3D;\frac{P N_{2}(k)}{P N_{1}(k)} \qquad k&#x3D;1,2, \cdots N &#x2F; 2$</p>
 <p>从训练序列 1 的第一个采样值开始，将前后对应的数据共轭相乘相加，可以得到相关函数，如下式所示：</p>
@@ -230,18 +230,18 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <p>$M(d)&#x3D;\frac{|P(d)|^{2}}{R^{2}(d)}$</p>
 <p>使得 $M(d)$ 取得最大值的 d 就是估计出的符号起始位置，一般把这个位置记为 $\hat{d}$ ，如下式所示：</p>
 <p>$\hat{d}&#x3D;\arg \max (M(d))$</p>
-<h2 id="Minn-算法"><a href="#Minn-算法" class="headerlink" title="Minn 算法"></a>Minn 算法</h2><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/06/10/classictiming/minn.png" alt="Minn算法训练序列结构图"></div><div class="image-caption">Minn算法训练序列结构图</div></figure>
+<h2 id="Minn-算法"><a href="#Minn-算法" class="headerlink" title="Minn 算法"></a>Minn 算法</h2><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/8ee766523bfa604b8c41ea74-640.webp 640w, /media/img/8ee766523bfa604b8c41ea74-1105.webp 1105w"><img data-desk-photo loading="lazy" decoding="async" width="1105" height="245" src="/2019/06/10/classictiming/minn.png" alt="Minn算法训练序列结构图"></picture></div><div class="image-caption">Minn算法训练序列结构图</div></figure>
 <p>从图 3-4 中可以看到，Minn 算法由 4 个训练符号构成，第一个和第二个训练符号都是 A，第三个和第四个训练符号都是 -A，其中，A 和 -A 互为相反数，A 是由伪随机 PN 序列进行 IFFT 之后得到的。 Minn 算法的运算过程和 S&amp;C 算法的运算过程基本一致，只是由于训练序列结构的改变，导致了相关函数和能量函数也一起发生了变化，具体变化如下式所示：</p>
 <p>$P(d)&#x3D;\sum_{k&#x3D;0}^{1} \sum_{m&#x3D;0}^{N &#x2F; 4-1} r^{*}\left(d+\frac{N \cdot k}{2}+m\right) \cdot r\left(d+\frac{N \cdot k}{2}+m+\frac{N}{4}\right)$</p>
 <p>$R(d)&#x3D;\sum_{k&#x3D;0}^{1} \sum_{m&#x3D;0}^{N &#x2F; 4-1}\left|r\left(d+\frac{N \cdot k}{2}+m+\frac{N}{4}\right)\right|^{2}$</p>
 <p>$M(d)&#x3D;\frac{|P(d)|^{2}}{R^{2}(d)}$</p>
-<h2 id="Park-算法"><a href="#Park-算法" class="headerlink" title="Park 算法"></a>Park 算法</h2><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/06/10/classictiming/park.png" alt="Park算法训练序列结构图"></div><div class="image-caption">Park算法训练序列结构图</div></figure>
+<h2 id="Park-算法"><a href="#Park-算法" class="headerlink" title="Park 算法"></a>Park 算法</h2><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/e055d2d433dde898fc4b4214-640.webp 640w, /media/img/e055d2d433dde898fc4b4214-1107.webp 1107w"><img data-desk-photo loading="lazy" decoding="async" width="1107" height="254" src="/2019/06/10/classictiming/park.png" alt="Park算法训练序列结构图"></picture></div><div class="image-caption">Park算法训练序列结构图</div></figure>
 <p>从图 3-5 中可以看出一个 Park 算法的训练序列由四个训练符号构成的。其中 A 是由长度为 N&#x2F;4 的伪随机 PN 序列经过 IFFT 得到的，B 是 A 的逆向排列，A*是A 的共轭，B*是 B 的共轭。 Park 算法的相关函数，能量函数和定时测度函数定义为：</p>
 <p>$P(d)&#x3D;\sum_{k&#x3D;0}^{N &#x2F; 2-1} r(d+k) \cdot r(d-k-1)$</p>
 <p>$R(d)&#x3D;\sum_{k&#x3D;0}^{N &#x2F; 2-1}|r(d+k)|^{2}$</p>
 <p>$M(d)&#x3D;\frac{|P(d)|^{2}}{R^{2}(d)}$</p>
 <p>Park 算法的训练序列虽然前后也是对称的，但是并没有利用前后对称这一特性，而是利用了训练序列中心共轭对称这个更难得的性质。从中间两个值向两边依次进行相关运算，才能够达到唯一的相关峰值，排除 CP 的干扰。而且使得归一化后的符号定时测度函数 $M(\hat{d})$ 达到最大的 $\hat{d}$ 对应的并不是 FFT 窗开始的位置，而是训练序列的中点。Park 算法的相关函数的运算过程如图 3-6 所示，</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/06/10/classictiming/process.png" alt="Park相关函数运算过程"></div><div class="image-caption">Park相关函数运算过程</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/b2f5072a107c2a2b2bac2478-640.webp 640w, /media/img/b2f5072a107c2a2b2bac2478-1096.webp 1096w"><img data-desk-photo loading="lazy" decoding="async" width="1096" height="362" src="/2019/06/10/classictiming/process.png" alt="Park相关函数运算过程"></picture></div><div class="image-caption">Park相关函数运算过程</div></figure>
 <h2 id="三种算法效果"><a href="#三种算法效果" class="headerlink" title="三种算法效果"></a>三种算法效果</h2><p>以上这三种方法在AWGN信道下表现良好<br>对于 S&amp;C 算法，S&amp;C 算法在各种信道下，在找出理想的 FFT 窗附近都存在着一个“平台”。<br>对于 Minn 算法和 Park 算法，在 ETU 信道（一种多径干扰模型）下，随着多径衰落、时延和频偏的增加，定时测度函数峰值被削弱，且幅度变化较大，也有可能出现“双峰”的情况，造成定时同步判断的错误。</p>
 
         </div>
@@ -534,5 +534,39 @@ MathJax.Hub.Queue(function() {
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

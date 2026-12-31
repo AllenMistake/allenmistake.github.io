@@ -28,7 +28,7 @@
     <meta name="theme-color" content="#3F51B5">
     
     
-    <meta name="keywords" content="Flutter,开源项目">
+    <meta name="keywords" content="开源项目,Flutter">
     <meta name="description" content="有着上次对 Flutter 的认识，于是我马不停蹄的着手开发了一个基于 Flutter 的 App，一开始真的是很难，Flutter 对于我来说简直就是未知的领域。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="自己动手Flutter——View初步">
@@ -75,7 +75,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -219,10 +219,10 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
         </div>
         <div class="post-content" id="post-content" itemprop="postContent">
             <p>有着上次对 Flutter 的认识，于是我马不停蹄的着手开发了一个基于 Flutter 的 App，一开始真的是很难，Flutter 对于我来说简直就是未知的领域。</p>
-<h2 id="所做的工作"><a href="#所做的工作" class="headerlink" title="所做的工作"></a>所做的工作</h2><h3 id="界面展示"><a href="#界面展示" class="headerlink" title="界面展示"></a>界面展示</h3><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/06/16/flutterapp1/main.png" alt="主界面"></div><div class="image-caption">主界面</div></figure>
+<h2 id="所做的工作"><a href="#所做的工作" class="headerlink" title="所做的工作"></a>所做的工作</h2><h3 id="界面展示"><a href="#界面展示" class="headerlink" title="界面展示"></a>界面展示</h3><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/41854c51dcb458b96e4a76dc-370.webp 370w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="370" height="740" src="/2019/06/16/flutterapp1/main.png" alt="主界面"></picture></div><div class="image-caption">主界面</div></figure>
 <p>主界面含有一个 Drawer 实现设置页面(SetPage)和关于界面(AboutPage)的跳转</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/06/16/flutterapp1/side.png" alt="drawer"></div><div class="image-caption">drawer</div></figure>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/06/16/flutterapp1/about.png" alt="关于作者"></div><div class="image-caption">关于作者</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/fbdbb56c355fe7255592f4bf-370.webp 370w"><img data-desk-photo loading="lazy" decoding="async" width="370" height="740" src="/2019/06/16/flutterapp1/side.png" alt="drawer"></picture></div><div class="image-caption">drawer</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/27e93583f0860926e7d46200-370.webp 370w"><img data-desk-photo loading="lazy" decoding="async" width="370" height="740" src="/2019/06/16/flutterapp1/about.png" alt="关于作者"></picture></div><div class="image-caption">关于作者</div></figure>
 <h3 id="图片的引入"><a href="#图片的引入" class="headerlink" title="图片的引入"></a>图片的引入</h3><p>pubspec.yaml这个文件中 assets 部分进行声明，再在类中调用即可。<br>注意，调用本地图片用 ExactAssetImage 函数。</p>
 <h3 id="页面跳转"><a href="#页面跳转" class="headerlink" title="页面跳转"></a>页面跳转</h3><p>页面路由 <code>Navigator</code> 的使用</p>
 <h2 id="遇到的问题"><a href="#遇到的问题" class="headerlink" title="遇到的问题"></a>遇到的问题</h2><p>第一天开发认识了关于 Text 的属性，对于 Row 和 Column 的 children 布局稍有掌握（毕竟这俩用的情形还是很多的）</p>
@@ -503,5 +503,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

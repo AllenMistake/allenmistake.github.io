@@ -75,7 +75,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -234,7 +234,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 </ul>
 <h4 id="举个例子——棋盘问题"><a href="#举个例子——棋盘问题" class="headerlink" title="举个例子——棋盘问题"></a>举个例子——棋盘问题</h4><p>一个机器人从4*4的棋盘的左上角走到右下角，每次走一个，且只能向下或向右，每个格子有自己的权值，请问怎样走权值总和最小？</p>
 <p>这就完全符合上述的情况（每走一格就代表一个阶段，每个阶段对应一个状态集合，最优路径一定由最优子路径组成；我们不关心来的路线，只关心经过路线的权值和；不同路径在相同阶段会有重复）</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/11/20/dp/01.jpg" alt="棋盘问题"></div><div class="image-caption">棋盘问题</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/3e9feb715d8214241602129d-640.webp 640w, /media/img/3e9feb715d8214241602129d-736.webp 736w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="736" height="398" src="/2019/11/20/dp/01.jpg" alt="棋盘问题"></picture></div><div class="image-caption">棋盘问题</div></figure>
 <h3 id="两种解题思路"><a href="#两种解题思路" class="headerlink" title="两种解题思路"></a>两种解题思路</h3><ol>
 <li><p>状态转移表法</p>
 <p> 我们先画出一个状态表。状态表一般都是二维的，所以你可以把它想象成二维数组。其中，每个状态包含三个变量，行、列、数组值。我们根据决策的先后过程，从前往后，根据递推关系，分阶段填充状态表中的每个状态。最后，我们将这个递推填表的过程，翻译成代码，就是动态规划代码了。</p>
@@ -275,7 +275,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <ol>
 <li><p><code>walk</code>函数中，可变参数<code>cur</code>, <code>rest</code>一旦确定，返回值也就确定了。</p>
 </li>
-<li><p>如果可变参数<code>cur</code>和 <code>rest</code>组合的所有可能情况组成一张表，这张表便装下了所有的返回值。如下图所示<br>  <figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/11/20/dp/1.1.png" alt="二维数组"></div><div class="image-caption">二维数组</div></figure></p>
+<li><p>如果可变参数<code>cur</code>和 <code>rest</code>组合的所有可能情况组成一张表，这张表便装下了所有的返回值。如下图所示<br>  <figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/33d6d159d31c7fd25841cee7-477.webp 477w"><img data-desk-photo loading="lazy" decoding="async" width="477" height="482" src="/2019/11/20/dp/1.1.png" alt="二维数组"></picture></div><div class="image-caption">二维数组</div></figure></p>
 </li>
 <li><p>最终要求的位置，标出来。在这里我们最终位置是dp[9][4]，我们已经用星号在上图标出来了位置。</p>
 </li>
@@ -284,7 +284,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 </ol>
   <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span>(reset == <span class="number">0</span>)&#123;</span><br><span class="line">    <span class="keyword">return</span> cur == P ? <span class="number">1</span> : <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/11/20/dp/2.png" alt="base case"></div><div class="image-caption">base case</div></figure><br>5. 那么剩下的代码对应的就是非base case，那么如何填写呢？我们要找到下一行是怎样计算得到的，很明显，是有旁边的两个格子相加得出来的（边界条件除外），很容易得出下表<br>  <figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/11/20/dp/3.png" alt="计算"></div><div class="image-caption">计算</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/30b4197f4469f1983f4bcf9c-470.webp 470w"><img data-desk-photo loading="lazy" decoding="async" width="470" height="491" src="/2019/11/20/dp/2.png" alt="base case"></picture></div><div class="image-caption">base case</div></figure><br>5. 那么剩下的代码对应的就是非base case，那么如何填写呢？我们要找到下一行是怎样计算得到的，很明显，是有旁边的两个格子相加得出来的（边界条件除外），很容易得出下表<br>  <figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/ba134610684b4d032877444e-467.webp 467w"><img data-desk-photo loading="lazy" decoding="async" width="467" height="479" src="/2019/11/20/dp/3.png" alt="计算"></picture></div><div class="image-caption">计算</div></figure>
 <h4 id="代码"><a href="#代码" class="headerlink" title="代码"></a>代码</h4><p>最后，我们来看一下动态规划的代码</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">int</span> <span class="title function_">ways2</span><span class="params">(<span class="type">int</span> N, <span class="type">int</span> M, <span class="type">int</span> K, <span class="type">int</span> P)</span>&#123;</span><br><span class="line">   <span class="comment">// 参数无效直接返回0</span></span><br><span class="line">   <span class="keyword">if</span>(N &lt; <span class="number">2</span> || K &lt; <span class="number">1</span> || M &lt; <span class="number">1</span> ||M &gt; N || P &lt; <span class="number">1</span> || P &gt; N )</span><br><span class="line">       <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">   <span class="type">int</span>[][] <span class="variable">dp</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">int</span>[K + <span class="number">1</span>][N + <span class="number">1</span>];</span><br><span class="line">   dp[<span class="number">0</span>][M] = <span class="number">1</span>;</span><br><span class="line">   <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> <span class="number">1</span>;i &lt;= K; i++)&#123;</span><br><span class="line">       <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">j</span> <span class="operator">=</span> <span class="number">1</span>; j &lt;= N; j++)&#123;</span><br><span class="line">           <span class="keyword">if</span>(j == <span class="number">1</span>)</span><br><span class="line">               dp[i][j] = dp[i - <span class="number">1</span>][<span class="number">2</span>];</span><br><span class="line">           <span class="keyword">else</span> <span class="keyword">if</span>(j == N)</span><br><span class="line">               dp[i][j] = dp[i - <span class="number">1</span>][N - <span class="number">1</span>];</span><br><span class="line">           <span class="keyword">else</span></span><br><span class="line">               dp[i][j] = dp[i - <span class="number">1</span>][j - <span class="number">1</span>] + dp[i - <span class="number">1</span>][j + <span class="number">1</span>];</span><br><span class="line">       &#125;</span><br><span class="line">   &#125;</span><br><span class="line">   <span class="keyword">return</span> dp[K][P];</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
@@ -564,5 +564,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

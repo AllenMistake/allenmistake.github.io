@@ -72,7 +72,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -222,7 +222,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <p>但有的是时候还是要浇一盆冷水给自己，因为越到后面，我们的选择的容错率越低。</p>
 <p>只要我们还年轻，我们还有的是机会，我们是后浪。</p>
 <h2 id="后浪"><a href="#后浪" class="headerlink" title="后浪"></a>后浪</h2><p>前些日子，何冰老师和bilibili联合出品的《后浪》在青年节上发布了，我满怀激情的看完了这份演讲，朋友圈也都大量转发，感悟其实有很多，那种未来就在自我掌控之中的豪情，还有广阔天地，大有作为的澎湃，前浪对我们说，尽情驰骋吧，后浪！</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2020/05/07/2020May/wave.jpg" alt="bilibili献给新一代的演讲《后浪》"></div><div class="image-caption">bilibili献给新一代的演讲《后浪》</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/a4f1eadfe42bcb36719fe8b1-640.webp 640w, /media/img/a4f1eadfe42bcb36719fe8b1-923.webp 923w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="923" height="506" src="/2020/05/07/2020May/wave.jpg" alt="bilibili献给新一代的演讲《后浪》"></picture></div><div class="image-caption">bilibili献给新一代的演讲《后浪》</div></figure>
 <p>但是，大家在转发的时候，还是引用了不同的句子，我喜欢古文，我朋友圈发的是</p>
 <p><strong>“君子美美与共，和而不同”，加油，致后浪，致我们。</strong></p>
 <p>于是抱着兼收并蓄，看看众人如何理解的心态，我去知乎，发现这里竟然大多数对这部演讲有着一些或者很多的抵触情绪。</p>
@@ -499,5 +499,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

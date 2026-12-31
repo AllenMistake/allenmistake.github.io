@@ -73,7 +73,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -247,12 +247,12 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 
 <p>!(leetcode141-3.png)</p>
 <h3 id="142题目分析"><a href="#142题目分析" class="headerlink" title="142题目分析"></a>142题目分析</h3><p>这道题在141的基础上多了一个找出环的初始位置，这个需要用到一个常识或者说小技巧，我们要知道。<br>快慢指针相遇的位置和环起点的位置，以及链表头节点位置关系：</p>
-<p><strong>第一次碰撞点Pos到连接点Join的距离&#x3D;头指针到连接点Join的距离</strong>，因此，分别从第一次碰撞点 Pos、头指针 head 开始走，相遇的那个点就是连接点。<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/03/30/leetcode141-142/circle.png" alt="circle"></div><div class="image-caption">circle</div></figure></p>
+<p><strong>第一次碰撞点Pos到连接点Join的距离&#x3D;头指针到连接点Join的距离</strong>，因此，分别从第一次碰撞点 Pos、头指针 head 开始走，相遇的那个点就是连接点。<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/980dce6be304170361de5da2-387.webp 387w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="387" height="165" src="/2019/03/30/leetcode141-142/circle.png" alt="circle"></picture></div><div class="image-caption">circle</div></figure></p>
 <p>在环上相遇后，记录第一次相遇点为 Pos，连接点为 Join，假设头结点到连接点的长度为LenA，连接点到第一次相遇点的长度为x，环长为 R。<br>第一次相遇时，slow 走的长度 S &#x3D; LenA + x;<br>第一次相遇时，fast 走的长度 2S &#x3D; LenA + n*R + x;<br>所以可以知道，LenA + x &#x3D;  n*R;　　LenA &#x3D; n*R -x;</p>
 <h3 id="142代码"><a href="#142代码" class="headerlink" title="142代码"></a>142代码</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">ListNode</span> <span class="title function_">detectCycle</span><span class="params">(ListNode head)</span> &#123;</span><br><span class="line">                <span class="type">ListNode</span> <span class="variable">slow</span> <span class="operator">=</span> head;</span><br><span class="line">                <span class="type">ListNode</span> <span class="variable">fast</span> <span class="operator">=</span> head;</span><br><span class="line">    <span class="keyword">while</span> (fast!=<span class="literal">null</span> &amp;&amp; fast.next!=<span class="literal">null</span>)&#123;</span><br><span class="line">        fast = fast.next.next;</span><br><span class="line">        slow = slow.next;</span><br><span class="line">        <span class="comment">//相遇之后，从头节点出发</span></span><br><span class="line">        <span class="keyword">if</span> (fast == slow)&#123;</span><br><span class="line">            <span class="type">ListNode</span> <span class="variable">slow2</span> <span class="operator">=</span> head;</span><br><span class="line">            <span class="keyword">while</span> (slow2 != slow)&#123;</span><br><span class="line">                slow = slow.next;</span><br><span class="line">                slow2 = slow2.next;</span><br><span class="line">            &#125;</span><br><span class="line">            <span class="keyword">return</span> slow;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="literal">null</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>补充：求有环单链表的环长</p>
-<p>在环上相遇后，记录第一次相遇点为Pos，之后指针slow继续每次走1步，fast每次走2步。在下次相遇的时候fast比slow正好又多走了一圈，也就是多走的距离等于环长。<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/03/30/leetcode141-142/circle.png" alt="circle"></div><div class="image-caption">circle</div></figure></p>
+<p>在环上相遇后，记录第一次相遇点为Pos，之后指针slow继续每次走1步，fast每次走2步。在下次相遇的时候fast比slow正好又多走了一圈，也就是多走的距离等于环长。<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/980dce6be304170361de5da2-387.webp 387w"><img data-desk-photo loading="lazy" decoding="async" width="387" height="165" src="/2019/03/30/leetcode141-142/circle.png" alt="circle"></picture></div><div class="image-caption">circle</div></figure></p>
 <p>设从第一次相遇到第二次相遇，设slow走了len步，则fast走了 2*len 步，相遇时多走了一圈：环长 &#x3D; 2*len-len。</p>
 <h2 id="更多关于链表的问题"><a href="#更多关于链表的问题" class="headerlink" title="更多关于链表的问题"></a>更多关于链表的问题</h2><p>更多关于链表的问题请转到<a target="_blank" rel="noopener" href="https://allenmistake.github.io/tags/%E9%93%BE%E8%A1%A8/">链表标签</a></p>
 
@@ -524,5 +524,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

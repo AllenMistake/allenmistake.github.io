@@ -72,7 +72,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 
 <meta name="generator" content="Hexo 8.1.2"><link rel="stylesheet" href="/assets/css/APlayer.min.css" class="aplayer-style-marker" media="print" onload="this.media='all'">
 <script class="aplayer-script-marker" async fetchpriority="low" src="/assets/js/APlayer.min.js" onload="window.dispatchEvent(new Event('player-ready'))"></script>
-</head>
+<style>.desk-audio-state{font-size:13px;color:#626675;text-align:center}.desk-audio-state button{background:none;color:#3f51b5;border:0;cursor:pointer;margin-left:8px}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -225,24 +225,109 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <p>给自己定个小目标吧，小年是哪天来着？控制好学习、娱乐之间的平衡吧</p>
 <p>还有一本好不容易带回家的《日本史》，这个寒假不知道能不能读完</p>
 
-        <div id="aplayer-UIyQbMRd" class="aplayer aplayer-tag-marker" style="margin-bottom: 20px;">
+        <div id="aplayer-BbRLeXmG" class="aplayer aplayer-tag-marker" style="margin-bottom: 20px;">
             <pre class="aplayer-lrc-content"></pre>
         </div>
-        <script>(function(){function start(){var ap = new APlayer({preload: "none",
-            element: document.getElementById("aplayer-UIyQbMRd"),
+        <script>(function deskPlayer(element,create,automatic){
+ if(!element)return
+ const status=document.createElement('div')
+ status.className='desk-audio-state'
+ status.setAttribute('role','status')
+ element.after(status)
+ let initialized=false,slow
+ function message(text,retry){
+   status.textContent=text
+   if(!retry)return
+   const button=document.createElement('button')
+   button.type='button'
+   button.textContent='重试'
+   button.onclick=retry
+   status.appendChild(button)
+ }
+ function scriptFailed(){
+   if(initialized)return
+   message('播放器加载较慢。',()=>{
+     if(window.APlayer)return start()
+     message('正在加载播放器…')
+     const script=document.createElement('script')
+     script.src='/assets/js/APlayer.min.js'
+     script.onload=()=>window.dispatchEvent(new Event('player-ready'))
+     script.onerror=scriptFailed
+     document.head.appendChild(script)
+     clearTimeout(slow)
+     slow=setTimeout(scriptFailed,12000)
+   })
+ }
+ function start(){
+   if(initialized||!window.APlayer)return
+   initialized=true
+   clearTimeout(slow)
+   const player=create(),audio=player.audio
+   const ready=()=>message('')
+   const retry=()=>{
+     message('重新缓冲中…')
+     audio.preload='auto'
+     audio.load()
+     if(wantsPlay)player.play()
+   }
+   let wantsPlay=!!player.options.autoplay
+   audio.addEventListener('play',()=>{wantsPlay=true})
+   audio.addEventListener('pause',()=>{if(!audio.error)wantsPlay=false})
+   audio.addEventListener('error',()=>message('音乐加载失败。',retry))
+   audio.addEventListener('waiting',()=>message('正在缓冲…',retry))
+   audio.addEventListener('stalled',()=>{if(audio.readyState<3)message('连接较慢。',retry)})
+   for(const event of ['playing','canplay','ended'])audio.addEventListener(event,ready)
+   ready()
+   if(!automatic)return
+   function afterPaint(){
+     if(audio.error)return
+     if(!audio.paused||audio.readyState>=3){audio.preload='auto';return}
+     audio.preload='metadata'
+     let observer,timer
+     function buffer(){
+       observer?.disconnect()
+       clearTimeout(timer)
+       if(audio.error)return
+       audio.preload='auto'
+       if(audio.readyState<3)message('正在缓冲…')
+     }
+     // Begin even if the reader stays at the top. Never call play() during prefetch.
+     timer=setTimeout(buffer,2200)
+     if('IntersectionObserver' in window){
+       observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))buffer()},{rootMargin:'650px'})
+       observer.observe(element)
+     }
+   }
+   function schedule(){
+     let started=false
+     const run=()=>{if(!started){started=true;afterPaint()}}
+     requestAnimationFrame(()=>requestAnimationFrame(run))
+     setTimeout(run,450)
+   }
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true})
+   else schedule()
+ }
+ if(window.APlayer)start()
+ else{
+   message('正在加载播放器…')
+   window.addEventListener('player-ready',start,{once:true})
+   slow=setTimeout(scriptFailed,10000)
+ }
+})(document.getElementById("aplayer-BbRLeXmG"),function(){var ap = new APlayer({preload: "none",
+            element: document.getElementById("aplayer-BbRLeXmG"),
             narrow: false,
             autoplay: true,
             showlrc: false,
             music: {
               title: "双门洞/惠化洞（口琴版）",
               author: "Tenholes蓝调口琴/园园",
-              url: "双门洞.mp3",
+              url: "/media/audio/977efe27b582224d1616e9c3-160.mp3",
               pic: "/2021/01/31/BackHome/dong.jpg",
               lrc: ""
             }
           });
           window.aplayers || (window.aplayers = []);
-          window.aplayers.push(ap);}if(window.APlayer)start();else window.addEventListener("player-ready",start,{once:true})})()</script>
+          window.aplayers.push(ap);return ap},true)</script>
 
         </div>
 

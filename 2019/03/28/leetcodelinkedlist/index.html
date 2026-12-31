@@ -73,7 +73,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -224,7 +224,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <p>答案是肯定的。请看下面代码：</p>
 <h3 id="19代码"><a href="#19代码" class="headerlink" title="19代码"></a>19代码</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">ListNode</span> <span class="title function_">removeNthFromEnd</span><span class="params">(ListNode head, <span class="type">int</span> n)</span> &#123;</span><br><span class="line">    <span class="type">ListNode</span> <span class="variable">start</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ListNode</span>(<span class="number">0</span>);</span><br><span class="line">    <span class="type">ListNode</span> <span class="variable">slow</span> <span class="operator">=</span> start, fast = start;</span><br><span class="line">    slow.next = head;</span><br><span class="line">    <span class="comment">//Move fast in front so that the gap between slow and fast becomes n</span></span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">i</span><span class="operator">=</span><span class="number">1</span>; i&lt;=n+<span class="number">1</span>; i++)   &#123;</span><br><span class="line">        fast = fast.next;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="comment">//Move fast to the end, maintaining the gap</span></span><br><span class="line">    <span class="keyword">while</span>(fast != <span class="literal">null</span>) &#123;</span><br><span class="line">        slow = slow.next;</span><br><span class="line">        fast = fast.next;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="comment">//Skip the desired node</span></span><br><span class="line">    slow.next = slow.next.next;</span><br><span class="line">    <span class="keyword">return</span> start.next;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<h3 id="19代码分析"><a href="#19代码分析" class="headerlink" title="19代码分析"></a>19代码分析</h3><p>这里用到了一个很巧妙的方法，我将它命名为“双指针分离法”，主要思想就是先让这两个指针岔开n个元素，然后两个指针同时向前步进。当前面的元素到最后时，后面那个元素刚好指向倒数第n个元素。<br>算法示意图：<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/03/28/leetcodelinkedlist/leetcode19.png" alt="双指针分离法示意图"></div><div class="image-caption">双指针分离法示意图</div></figure></p>
+<h3 id="19代码分析"><a href="#19代码分析" class="headerlink" title="19代码分析"></a>19代码分析</h3><p>这里用到了一个很巧妙的方法，我将它命名为“双指针分离法”，主要思想就是先让这两个指针岔开n个元素，然后两个指针同时向前步进。当前面的元素到最后时，后面那个元素刚好指向倒数第n个元素。<br>算法示意图：<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/a7918d4475de4888fec242b3-533.webp 533w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="533" height="748" src="/2019/03/28/leetcodelinkedlist/leetcode19.png" alt="双指针分离法示意图"></picture></div><div class="image-caption">双指针分离法示意图</div></figure></p>
 <h2 id="24-成对交换节点"><a href="#24-成对交换节点" class="headerlink" title="24.成对交换节点"></a>24.成对交换节点</h2><h3 id="24题目"><a href="#24题目" class="headerlink" title="24题目"></a>24题目</h3><p>Given a linked list, swap every two adjacent nodes and return its head.</p>
 <p>You may not modify the values in the list’s nodes, only nodes itself may be changed.</p>
 <p><strong>Example:</strong></p>
@@ -234,7 +234,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <h3 id="24代码"><a href="#24代码" class="headerlink" title="24代码"></a>24代码</h3><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">ListNode</span> <span class="title function_">swapPairs</span><span class="params">(ListNode head)</span> &#123;</span><br><span class="line">    <span class="keyword">if</span> ((head == <span class="literal">null</span>)||(head.next == <span class="literal">null</span>))</span><br><span class="line">        <span class="keyword">return</span> head;</span><br><span class="line">    <span class="type">ListNode</span> <span class="variable">n</span> <span class="operator">=</span> head.next;</span><br><span class="line">    head.next = swapPairs(head.next.next);</span><br><span class="line">    n.next = head;</span><br><span class="line">    <span class="keyword">return</span> n;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <h3 id="24代码分析"><a href="#24代码分析" class="headerlink" title="24代码分析"></a>24代码分析</h3><p>这里采用了递归，是因为如果从前往后交换的话，前面一对链接的一定要是已经交换好的下一对，所以程序的运行顺序是先将最后的交换好，然后逐渐往回过渡。</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/03/28/leetcodelinkedlist/leetcode24.jpg" alt="成对交换"></div><div class="image-caption">成对交换</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/4e91d48c4bdec9fb7d3d2355-640.webp 640w, /media/img/4e91d48c4bdec9fb7d3d2355-1200.webp 1200w"><img data-desk-photo loading="lazy" decoding="async" width="1366" height="573" src="/2019/03/28/leetcodelinkedlist/leetcode24.jpg" alt="成对交换"></picture></div><div class="image-caption">成对交换</div></figure>
 <p>如图所示，每一层递归，我们都会创建<code>new</code>一个新节点，这个节点首先保存为<code>head.next</code>的信息，然后进行递归，递归返回输入链表的交换后的头节点，随后将返回的头节点设置为<code>head.next</code>。最后，将<code>n.next</code>指向<code>head</code>完成交换，此时原来的head.next完全被隔离，被系统回收。</p>
 <p>这道题看似容易，实际上还是需要一番思考的。</p>
 <h2 id="82-删除链表重复元素II"><a href="#82-删除链表重复元素II" class="headerlink" title="82.删除链表重复元素II"></a>82.删除链表重复元素II</h2><h3 id="82题目"><a href="#82题目" class="headerlink" title="82题目"></a>82题目</h3><p>Given a sorted linked list, delete all nodes that have duplicate numbers, leaving only distinct numbers from the original list.</p>
@@ -535,5 +535,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

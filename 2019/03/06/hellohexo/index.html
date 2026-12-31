@@ -72,7 +72,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -215,7 +215,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 
         </div>
         <div class="post-content" id="post-content" itemprop="postContent">
-            <h1 id="你好，Hexo"><a href="#你好，Hexo" class="headerlink" title="你好，Hexo"></a>你好，Hexo</h1><h1 id="hexo的使用技巧"><a href="#hexo的使用技巧" class="headerlink" title="hexo的使用技巧"></a>hexo的使用技巧</h1><h2 id="插入图片"><a href="#插入图片" class="headerlink" title="插入图片"></a>插入图片</h2><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/03/06/hellohexo/coffee1.jpg" alt="喝杯咖啡休息一下"></div><div class="image-caption">喝杯咖啡休息一下</div></figure>
+            <h1 id="你好，Hexo"><a href="#你好，Hexo" class="headerlink" title="你好，Hexo"></a>你好，Hexo</h1><h1 id="hexo的使用技巧"><a href="#hexo的使用技巧" class="headerlink" title="hexo的使用技巧"></a>hexo的使用技巧</h1><h2 id="插入图片"><a href="#插入图片" class="headerlink" title="插入图片"></a>插入图片</h2><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/541c0b565633c393c57657a3-640.webp 640w, /media/img/541c0b565633c393c57657a3-1052.webp 1052w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="1052" height="700" src="/2019/03/06/hellohexo/coffee1.jpg" alt="喝杯咖啡休息一下"></picture></div><div class="image-caption">喝杯咖啡休息一下</div></figure>
 <h2 id="评论"><a href="#评论" class="headerlink" title="评论"></a>评论</h2><h1 id="来日方长"><a href="#来日方长" class="headerlink" title="来日方长"></a>来日方长</h1>
         </div>
 
@@ -485,5 +485,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

@@ -76,7 +76,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -227,21 +227,21 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <h3 id="动态规划"><a href="#动态规划" class="headerlink" title="动态规划"></a>动态规划</h3><ol>
 <li><p>找可变参数，如果看了回溯的代码，马上能确定分别是：硬币面值<code>coins[i]</code>、剩下的钱<code>rest</code>。</p>
 </li>
-<li><p>构建表，二维数组的行代表硬币面值，列代表兑换面值，如下图所示。注意，为了构建base case，我们必须要创建0硬币面值，以及0兑换钱数，因为我把0面值放在了数组最后，所以我们运算方向是自下向上的<br> <figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/11/21/CoinChange/1.jpg" alt="二维数组"></div><div class="image-caption">二维数组</div></figure></p>
+<li><p>构建表，二维数组的行代表硬币面值，列代表兑换面值，如下图所示。注意，为了构建base case，我们必须要创建0硬币面值，以及0兑换钱数，因为我把0面值放在了数组最后，所以我们运算方向是自下向上的<br> <figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/809c5ac041bd2745d18911d5-640.webp 640w, /media/img/809c5ac041bd2745d18911d5-1024.webp 1024w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="1024" height="387" src="/2019/11/21/CoinChange/1.jpg" alt="二维数组"></picture></div><div class="image-caption">二维数组</div></figure></p>
 </li>
 <li><p>随后我们对base case进行初始赋值，当0面值时。只有当兑换钱总数为0，数量才是0，其他都是-1(不可达)</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/11/21/CoinChange/1.1.jpg" alt="base case"></div><div class="image-caption">base case</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/bd244c1cb5b254264cc7d8b2-640.webp 640w, /media/img/bd244c1cb5b254264cc7d8b2-1016.webp 1016w"><img data-desk-photo loading="lazy" decoding="async" width="1016" height="367" src="/2019/11/21/CoinChange/1.1.jpg" alt="base case"></picture></div><div class="image-caption">base case</div></figure>
 </li>
 <li><p>最为关键的一步，如何填写非base case，我们要梳理清楚逻辑关系，首先赋值-1，然后我们考虑此时的<code>coin[i]</code>能否构成，不能构成（coin[i] &gt; rest）我们肯定不可达，如果coins[i] &lt; rest ，这是就要看 rest - coins[i] 是否可达，如果不可达，那rest也不可达，如果可达，我们就要和之前没有coins[i]参与的面值组成的rest比一比，谁更小。</p>
 </li>
 </ol>
 <p>以上这段文字需要细细品味，如果你觉得想起来有点吃力，请看下面两张图：</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/11/21/CoinChange/2.png" alt="注意红字得到的过程"></div><div class="image-caption">注意红字得到的过程</div></figure><br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/11/21/CoinChange/3.png" alt="黄字在图中标出了比较过程"></div><div class="image-caption">黄字在图中标出了比较过程</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/7d0faba54d61cf330a14a7a6-640.webp 640w, /media/img/7d0faba54d61cf330a14a7a6-1014.webp 1014w"><img data-desk-photo loading="lazy" decoding="async" width="1014" height="367" src="/2019/11/21/CoinChange/2.png" alt="注意红字得到的过程"></picture></div><div class="image-caption">注意红字得到的过程</div></figure><br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/d1e6261ef4a6a2b33df1acb0-640.webp 640w, /media/img/d1e6261ef4a6a2b33df1acb0-1012.webp 1012w"><img data-desk-photo loading="lazy" decoding="async" width="1012" height="375" src="/2019/11/21/CoinChange/3.png" alt="黄字在图中标出了比较过程"></picture></div><div class="image-caption">黄字在图中标出了比较过程</div></figure>
 <p>这两张图中，我希望你搞清楚红色数字的来由，</p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">int</span> <span class="title function_">minCoins</span><span class="params">(<span class="type">int</span>[] coins, <span class="type">int</span> amount)</span>&#123;</span><br><span class="line">    <span class="keyword">if</span>(coins == <span class="literal">null</span> || coins.length == <span class="number">0</span> || amount &lt; <span class="number">1</span>)&#123;</span><br><span class="line">        <span class="keyword">return</span> -<span class="number">1</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="type">int</span> <span class="variable">N</span> <span class="operator">=</span> coins.length;</span><br><span class="line">    <span class="type">int</span>[][] <span class="variable">dp</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">int</span>[N + <span class="number">1</span>][amount + <span class="number">1</span>];</span><br><span class="line">    <span class="comment">// base case初始化</span></span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">col</span> <span class="operator">=</span> <span class="number">1</span>; col &lt;= amount; col++)&#123;</span><br><span class="line">        dp[N][col] = -<span class="number">1</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">i</span> <span class="operator">=</span> N - <span class="number">1</span>; i &gt;= <span class="number">0</span>; i--)&#123;</span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> <span class="variable">rest</span> <span class="operator">=</span> <span class="number">0</span>; rest &lt;= amount; rest++)&#123;</span><br><span class="line">            dp[i][rest] = -<span class="number">1</span>;</span><br><span class="line">            <span class="keyword">if</span>(dp[i + <span class="number">1</span>][rest] != -<span class="number">1</span>)</span><br><span class="line">                dp[i][rest] = dp[i + <span class="number">1</span>][rest];</span><br><span class="line">            <span class="keyword">if</span>(rest - coins[i] &gt;= <span class="number">0</span> &amp;&amp; dp[i][rest - coins[i]] != -<span class="number">1</span>)&#123;</span><br><span class="line">                <span class="keyword">if</span>(dp[i][rest] == -<span class="number">1</span>)</span><br><span class="line">                    dp[i][rest] = dp[i][rest - coins[i]] + <span class="number">1</span>;</span><br><span class="line">                <span class="keyword">else</span></span><br><span class="line">                    dp[i][rest] = Math.min(dp[i][rest - coins[i]] + <span class="number">1</span>, dp[i][rest]);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> dp[<span class="number">0</span>][amount];</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>最后，欢迎大家来我的公众号看一看，周更一些算法总结和Java基础巩固~</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="https://img-blog.csdnimg.cn/20191121221835471.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L20wXzM3ODQ3NjM5,size_16,color_FFFFFF,t_70" alt="微信关注安知窝"></div><div class="image-caption">微信关注安知窝</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><img data-desk-photo loading="lazy" decoding="async" src="https://img-blog.csdnimg.cn/20191121221835471.jpg?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L20wXzM3ODQ3NjM5,size_16,color_FFFFFF,t_70" alt="微信关注安知窝"></picture></div><div class="image-caption">微信关注安知窝</div></figure>
 
         </div>
 
@@ -511,5 +511,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

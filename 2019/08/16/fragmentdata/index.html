@@ -74,7 +74,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -217,15 +217,15 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 
         </div>
         <div class="post-content" id="post-content" itemprop="postContent">
-            <h2 id="项目中的逻辑结构图"><a href="#项目中的逻辑结构图" class="headerlink" title="项目中的逻辑结构图"></a>项目中的逻辑结构图</h2><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/08/16/fragmentdata/%E5%AF%B9%E8%AF%9D.png" alt="CrimeFragment 和 DatePickerFragment间的对话"></div><div class="image-caption">CrimeFragment 和 DatePickerFragment间的对话</div></figure>
+            <h2 id="项目中的逻辑结构图"><a href="#项目中的逻辑结构图" class="headerlink" title="项目中的逻辑结构图"></a>项目中的逻辑结构图</h2><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/7792fe956a18d9f62f2f892e-532.webp 532w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="532" height="210" src="/2019/08/16/fragmentdata/%E5%AF%B9%E8%AF%9D.png" alt="CrimeFragment 和 DatePickerFragment间的对话"></picture></div><div class="image-caption">CrimeFragment 和 DatePickerFragment间的对话</div></figure>
 <p>主要思想：</p>
 <ul>
 <li>要传递crime 的日期给DatePickerFragment，需新建一个newInstance(Date)方法，然后将Date作为 argument 附加给 fragment。</li>
 <li>要将新日期返回给CrimeFragment， 并更新模型层以及对应的视图，需将日期打包为extra并附加到Intent，然后调用CrimeFragment.onActivityResult(…)方法，并传入准备好的Intent参数</li>
 </ul>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/08/16/fragmentdata/%E4%BA%8B%E4%BB%B6%E6%B5%81.png" alt="CrimeFragment 和 DatePickerFragment间的事件流"></div><div class="image-caption">CrimeFragment 和 DatePickerFragment间的事件流</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/b23a01e2470ea96055c9d84c-568.webp 568w"><img data-desk-photo loading="lazy" decoding="async" width="568" height="306" src="/2019/08/16/fragmentdata/%E4%BA%8B%E4%BB%B6%E6%B5%81.png" alt="CrimeFragment 和 DatePickerFragment间的事件流"></picture></div><div class="image-caption">CrimeFragment 和 DatePickerFragment间的事件流</div></figure>
 <h2 id="argument回顾"><a href="#argument回顾" class="headerlink" title="argument回顾"></a>argument回顾</h2><p>在之前Activity 和 Fragment 传值的过程中，我们使用了 Argument，下面我们回顾一下我们是如何使用它的。</p>
-<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/08/16/fragmentdata/args.png" alt="Argument使用"></div><div class="image-caption">Argument使用</div></figure>
+<figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/09f6f9c92c76f088be7a1e6f-580.webp 580w"><img data-desk-photo loading="lazy" decoding="async" width="580" height="319" src="/2019/08/16/fragmentdata/args.png" alt="Argument使用"></picture></div><div class="image-caption">Argument使用</div></figure>
 <p>为满足以上要求，通常添加名为 newInstance() 的静态方法给 Fragment类。使用该方法，完成fragment实例及Bundle对象的创建，然后将argument 放入bundle中，最后附加给fragment。</p>
 <p>托管activity需要fragment实例时，转而调用newInstance() 方法，而非直接调用其构造函数。并且，为满足fragment创建argument的要求，activity可给newInstance()传入任何需要的参数</p>
 <h2 id="传值"><a href="#传值" class="headerlink" title="传值"></a>传值</h2><p>那么，fragment之间传值同样也需要借助argument</p>
@@ -522,5 +522,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>

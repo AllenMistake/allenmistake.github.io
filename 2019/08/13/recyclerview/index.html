@@ -73,7 +73,7 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
     <!-- custom head -->
     
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+<meta name="generator" content="Hexo 8.1.2"><style>img[data-desk-photo]{max-width:100%;height:auto;background:#eef0f455}img.desk-ready{background:transparent}.desk-retry{display:block;margin:8px auto;padding:6px 12px;border:1px solid #ddd;border-radius:6px;background:white;color:#3f51b5;cursor:pointer}</style></head>
 
 <body>
     <div id="loading" class="active"></div>
@@ -221,9 +221,9 @@ a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow
 <p>Adapter 是一个控制器对象， 从模型层获取数据， 然后提供给 RecyclerView 显示，是沟通的桥梁。 他负责：</p>
 <ol>
 <li>创建必要的 ViewHolder</li>
-<li>绑定 ViewHolder 至模型层数据<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/08/13/recyclerview/adapter.png" alt="Adpater 与 RecyclerView 之间的桥梁"></div><div class="image-caption">Adpater 与 RecyclerView 之间的桥梁</div></figure></li>
+<li>绑定 ViewHolder 至模型层数据<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/a0f3ce4afae72034a8af25c2-435.webp 435w"><img data-desk-photo loading="eager" fetchpriority="high" decoding="async" width="435" height="490" src="/2019/08/13/recyclerview/adapter.png" alt="Adpater 与 RecyclerView 之间的桥梁"></picture></div><div class="image-caption">Adpater 与 RecyclerView 之间的桥梁</div></figure></li>
 </ol>
-<p>ViewHolder 负责容纳 View 视图<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><img src="/2019/08/13/recyclerview/%E6%A1%A5%E6%A2%81.png" alt="ViewHolder 配合 RecyclerView 使用"></div><div class="image-caption">ViewHolder 配合 RecyclerView 使用</div></figure></p>
+<p>ViewHolder 负责容纳 View 视图<br><figure class="image-bubble"><div class="img-lightbox"><div class="overlay"></div><picture><source type="image/webp" sizes="(max-width: 700px) 94vw, 850px" srcset="/media/img/0899faf9906ebf20f1d97045-511.webp 511w"><img data-desk-photo loading="lazy" decoding="async" width="511" height="276" src="/2019/08/13/recyclerview/%E6%A1%A5%E6%A2%81.png" alt="ViewHolder 配合 RecyclerView 使用"></picture></div><div class="image-caption">ViewHolder 配合 RecyclerView 使用</div></figure></p>
 <h2 id="使用-RecyclerView"><a href="#使用-RecyclerView" class="headerlink" title="使用 RecyclerView"></a>使用 RecyclerView</h2><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">mCrimeRecyclerView = view.findViewById(R.id.crime_recycler_view);</span><br><span class="line">mCrimeRecyclerView.setLayoutManager(<span class="keyword">new</span> <span class="title class_">LinearLayoutManager</span>(getActivity()));</span><br></pre></td></tr></table></figure>
 
 <p>当我们创建一个 RecyclerView 时， 我们首先要对他进行布局加载， 更要注意的是托管给 LayoutManager。没有 LayoutManager 的支持， 不仅 RecyclerView 无法正常工作， 还会导致应用崩溃。这是为什么呢？实际上， RecyclerView 不会亲自摆放屏幕上的列表项， 摆放的任务委托给了 LayoutManager。 LayoutManager 还负责定义屏幕上的滚动行为（竖着滚还是横着滚等等） </p>
@@ -509,5 +509,39 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 
-</body>
+<script>(function pictureEvents(){
+ const images=document.querySelectorAll('img[data-desk-photo]')
+ images.forEach(img=>{
+   const picture=img.parentElement,source=picture.querySelector('source')
+   let button
+   function loaded(){
+     img.classList.add('desk-ready')
+     if(button)button.remove()
+   }
+   function failed(){
+     if(button?.isConnected)return
+     button=document.createElement('button')
+     button.className='desk-retry'
+     button.textContent='加载失败 · 重试图片'
+     button.type='button'
+     button.onclick=e=>{
+       e.stopPropagation()
+       button.remove()
+       img.loading='eager'
+       if(source)source.remove()
+       img.src=img.getAttribute('src')
+     }
+     picture.after(button)
+   }
+   img.addEventListener('load',loaded)
+   img.addEventListener('error',failed)
+   if(img.complete&&img.naturalWidth)loaded()
+   else if(img.complete&&img.currentSrc)failed()
+   if(source)img.addEventListener('click',()=>{
+     if(img.closest('a'))return
+     source.remove()
+     img.loading='eager'
+   },{once:true})
+ })
+})()</script></body>
 </html>
