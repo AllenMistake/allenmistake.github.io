@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <script>window.afterRead=function(src){setTimeout(function(){var s=document.createElement("script");s.async=true;s.fetchPriority="low";s.src=src;document.head.appendChild(s)},1800)}</script>
     
 
     
@@ -8,7 +9,7 @@
     
 <!-- Baidu Tongji -->
 <script>var _hmt = _hmt || []</script>
-<script async src="//hm.baidu.com/hm.js?68fbde2c94f001e66a6b9c8800f7dd5b"></script>
+<script>window.afterRead("https://hm.baidu.com/hm.js?68fbde2c94f001e66a6b9c8800f7dd5b")</script>
 <!-- End Baidu Tongji -->
 
 
@@ -49,7 +50,26 @@
         <link rel="alternate" type="application/atom+xml" title="AllenMistake的小屋" href="/atom.xml">
     
     <link rel="shortcut icon" href="/img/favicon.ico">
-    <link rel="stylesheet" href="/css/style.css?v=1.7.2">
+    
+<style id="initial-layout">
+@layer readerBase {
+*{box-sizing:border-box}body{margin:0;background:#f6f6f6;color:#212121;font:15px/1.7 "Microsoft Yahei",sans-serif}
+#menu,.post-widget,.top-header,.page-modal,.global-share,.page-share,.search-panel,.post-header .container,.reward,.post-share-fab,#mask,.aplayer-lrc-content{display:none}
+a{color:#3f51b5;text-decoration:none}img{max-width:100%;height:auto}pre{overflow:auto}h1,h2,h3,h5,ul{margin:0;padding:0}
+.content-header{min-height:210px;background:#3f51b5;color:white;padding:104px 16px 40px}
+.container{max-width:960px;margin:auto}.body-wrap{padding:30px 0 40px}.post-list{list-style:none}
+.article-card,.post-card{padding:16px 20px;margin:0 0 24px;background:white;box-shadow:0 2px 8px #0002;border-radius:4px}
+.post-card{padding:35px;margin-top:-150px;overflow-wrap:anywhere}.post-card-title{font-size:32px}.post-title{font-size:24px;margin:8px 0}
+.post-meta,.image-caption{color:#757575;font-size:14px}.post-meta ul,.post-meta li,.post-footer li{display:inline-block;margin-right:8px}
+.post-footer{margin-top:12px}.image-caption{text-align:center}.image-bubble{margin:16px auto;text-align:center}
+.post-article .post-content{padding-top:20px}.post-content{line-height:1.8}.post-content img{display:block;margin:auto}
+@media(min-width:1241px){#menu:not(.hide)+#main{padding-left:240px}#menu:not(.hide){display:block;position:fixed;width:240px;height:100vh;overflow:auto;background:#fff}#menu .brand{background:#3f51b5aa;color:#fff;padding:40px 20px 30px}#menu .brand a{color:white}.avatar img{width:80px;border-radius:100%}.nav{padding:16px 36px;line-height:44px;list-style:none}.post-widget+.post-article{width:80%;padding-right:30px}}
+@media(max-width:1040px){.body-wrap{padding:20px 16px}}@media(max-width:760px){.content-header{min-height:110px;padding:64px 16px 20px}.post-card{margin-top:-72px;padding:18px}.post-card-title{font-size:24px}}
+}
+</style>
+<link rel="stylesheet" href="/css/style.css?v=1.7.2-r4" media="print" fetchpriority="high" onload="this.media='all';document.getElementById('initial-layout')?.remove();requestAnimationFrame(function(){window.dispatchEvent(new Event('indigo-styled'))})">
+<noscript><link rel="stylesheet" href="/css/style.css?v=1.7.2-r4"></noscript>
+
     <script>window.lazyScripts=[]</script>
 
     <!-- custom head -->
@@ -425,20 +445,20 @@
 <div class="page-modal wx-share" id="wxShare">
     <a class="close" href="javascript:;"><i class="icon icon-close"></i></a>
     <p>扫一扫，分享到微信</p>
-    <img src="//api.qrserver.com/v1/create-qr-code/?data=https://allenmistake.top/2019/04/08/leetcode138/" alt="微信分享二维码">
+    <img data-src="//api.qrserver.com/v1/create-qr-code/?data=https://allenmistake.top/2019/04/08/leetcode138/" alt="微信分享二维码">
 </div>
 
 
 
 
-    <script src="/js/waves.min.js"></script>
+    <script async fetchpriority="low" onload="window.dispatchEvent(new Event('waves-ready'))" src="/js/waves.min.js"></script>
 <script>
 var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 
 
 </script>
 
-<script src="/js/main.min.js?v=1.7.2"></script>
+<script defer src="/js/main.min.js?v=1.7.2-r4"></script>
 
 
 <div class="search-panel" id="search-panel">
@@ -458,7 +478,7 @@ var BLOG = { ROOT: '/', SHARE: true, REWARD: false };
 </li>
 </template>
 
-<script src="/js/search.min.js?v=1.7.2" async></script>
+<script defer src="/js/search.min.js?v=1.7.2-r4"></script>
 
 
 
@@ -486,7 +506,7 @@ MathJax.Hub.Queue(function() {
 
 
 
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>window.afterRead("https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js")</script>
 
 
 
